@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>福祉・介護DX見学会｜QRコード一覧シート</title>
+  <style>
+    body {
+      margin: 0; padding: 20px; background: #F6F4EE; color: #232A31;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", sans-serif;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    h1 { font-size: 20px; margin: 0 0 6px; color: #2B6E68; }
+    .sub { font-size: 13px; color: #58626E; margin: 0 0 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .card {
+      background: #FFFFFF; border: 1px solid #DFDACD; border-radius: 14px;
+      padding: 18px; text-align: center; box-shadow: 0 2px 8px rgba(35,42,49,0.06);
+    }
+    .tag {
+      display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 10px;
+      border-radius: 999px; margin-bottom: 8px;
+    }
+    .tag.venue { background: #E8F3F1; color: #2B6E68; }
+    .tag.mobile { background: #FDF1EB; color: #C56233; }
+    h2 { font-size: 16px; margin: 0 0 6px; }
+    .desc { font-size: 12.5px; color: #58626E; margin: 0 0 12px; line-height: 1.5; }
+    .qr { width: 210px; height: 210px; border-radius: 10px; border: 1px solid #DFDACD; }
+    .url {
+      margin-top: 10px; font-size: 11px; color: #2B6E68; word-break: break-all;
+      background: #F6F4EE; padding: 6px 8px; border-radius: 6px; font-family: monospace;
+    }
+    @media print { body { background: #FFFFFF; padding: 0; } .card { box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>福祉・介護DX見学会｜スマホ診断＆導入動画 QRコードシート</h1>
+    <p class="sub">GitHub Pages（<code>aco-care/welfare-dx-90min</code>）公開後にそのまま印刷・スライド投影して使えます。</p>
+    <div class="grid">
+      <div class="card">
+        <span class="tag venue">① 会場プロジェクター用（基本運用）</span>
+        <h2>動画のあとに「6問チェック」へ直行</h2>
+        <p class="desc">会場の大画面で導入動画を見た直後に読み取るQRです。<br>※動画 Cut 7 の木製イーゼルにもこのQRを合成済み。</p>
+        <img class="qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAewAAAHsAQMAAAAq5AwjAAAABlBMVEUcJCv39e979FWQAAAAAnRSTlP//8i138cAAAAJcEhZcwAACxIAAAsSAdLdfvwAAAJdSURBVHic7dhBbuswDIRh3sD3v6VvoPcSkcORA3TTTRn8QlE4Nj96NaGUWL9aAYfD4fC/z0Prel2vO6//X7ye6iKexXD4VH5VAN4X3Wd1N/U8i+Hwqbwf3e/KiomHRQmyPnD4eB5R0ai1G6oJHP5lPKPxCM775vEKOHw430t8w6ypeXG8YsHhk7nWTsTPf1YMhw/lx7KfenZx93/zc8HhU3lmYdfbXMjpUIeCOM/CcPhcXh/PPiu7KSnZatX2CQ6fy2u3/9j866liEtodweFzuX7bOa/jsjs1NXpYLDh8LK/ijIzPhc9zQfX8nDJw+BQeOgKsisY6s1NKr/AxAYfP41fVWJ9d6SHqMj2Cw4fyqJisrj+mgw0Ljw8cPpTraz/7qNIzEvaiW8mCw0fyfPq5O1q5QYroMu8Jh0/lulnjYC9Ph1TmCw4fzc2+rqpD1tyhR5oXjzEBhw/j0fVLp927bVz2CA6fz3vV7qjL9k3fNV15Jy44fCrfO51HOhxqjkSdC+Dw0fzIyN0NW3V9hwgOn8szKWciXgVh26TKUUS/EQ4fypft89VBH8MHh48MOHwsV0FogxTnUHjAiCqAw0fyjkztf7ybb5bUpHrC4SN5nFujVdPhgNoseZrg8JnclxLRHewUoElR4YLDR/LQqpjkKquPHi44fDCvr/39KCeCHQqijsAdmfwPh0/luzK5DYKo/ZL+7wWHfw3PuaCDgHpqg2S/DsHhX8AzEtdHB/0EdP+YODh8CN+rI1M3Q4NDMbnDyuDwmVzrfNodomJSF8eYgMOn8V8sOBwOh/9x/g/trAjfDz+aOAAAAABJRU5ErkJggg==" alt="会場用QRコード" />
+        <div class="url">https://aco-care.github.io/welfare-dx-90min/</div>
+      </div>
+      <div class="card">
+        <span class="tag mobile">② 持ち帰り・同僚共有・時間押し用</span>
+        <h2>スマホ1台で「77秒動画 → 6問チェック」完結</h2>
+        <p class="desc">開くとまず導入動画が表示され、見終わるとそのまま6問チェックへ進めます。自施設への持ち帰りや欠席者共有に最適です。</p>
+        <img class="qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAhwAAAIcAQMAAACHMOU/AAAABlBMVEUcJCv39e979FWQAAAAAnRSTlP//8i138cAAAAJcEhZcwAACxIAAAsSAdLdfvwAAALGSURBVHic7dhBbuQwDERR3kD3v2XfQEGHZKnkJJgAkx2/0GjYFvm8KkhW7D8YAQICAgIC8nskNNb7er/swm9zvJ4tICBzkdVB6t4q/mw//+28y6wFBGQyUunL2S+5k6wabwEBAYmOlUY+cf9oICAg/kT7ur5+agECAnIQVXqNNntV8Doh9RYQkLmIRi9S//5ZCwjIWMRHaO93nzBUKu8VTU0gIGMRT18Jq57Xf59CuP8IIAjIOMTOtHVRK9Ta3h4aWsJAQCYju88Zem2KO3fHj1MWWuZAQMYiLiiD+6oMbQI9ldkFAjIZ8fVLLf19FHbCoOKsBwEZjXhXhy4bj6zGCJldDAIyFekoRe/09PDMRrc/yjYIyFzkBCof2VFD/ZRHtbUPAjIaCYtYdO5sZPvJncsLBGQukreVJn0NRWXwTFlZvq0XOBCQocip99EbPGWtW7bAvgUBmYqsE6jL9A2hfyV12RVAEJB5SDpqV++T7cbdo1kQkKGIL0yh7yNFLM4+0P0aCwRkLrL7yyjLtGzllJYtdUlTEEFAZiKa8sqrPafWubinQECGIv68kpU1dtSwdZRnI00QkLnIq48OevvnZVcGI/SKZwBBQAYij+WpF6bKnaUvtOvLd1UeQUCmIr7Hi8O+Hy17RVwh/T7FICCTkJzaCuC2W9sEVpn2fp1HEJDRSFM/Xe8O4PnPAQIyG3nMSqiU2ZPy7UsKBGQ0El/i1oi3XNHrLSIIyGSkbu7QRe8DI86ZQ976LAjIWMSHYlUXnb5Hu974+Q8CMhQJjX4efc6gteyAfc6g14GAzEXuxSt7sz0rQ2FcdhABAgJi2zwPV9g+8Lzim+8mEBCQXrb0pAMYdwbzVzkFAQFZp96DtjNmed3HdzYFAjIXqbIOV3TcSltn5dr9MVUgCMhkRONG1O6zJ4NLbwcBGYr89wABAQEBAfnl+ACMFAmHTLDsvgAAAABJRU5ErkJggg==" alt="スマホ完結用QRコード" />
+        <div class="url">https://aco-care.github.io/welfare-dx-90min/?mode=video</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
