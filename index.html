@@ -1169,20 +1169,20 @@
     <!-- 0. 導入動画画面（?mode=video でスマホ1台完結／1タップで横向き全画面） -->
     <section id="screen-video" class="screen" aria-label="導入動画">
       <div class="video-header">
-        <div class="start-kicker">福祉・介護DX見学会｜導入動画（約1分17秒）</div>
+        <div class="start-kicker">福祉・介護DX見学会｜導入動画（約1分22秒）</div>
         <h1 class="start-title" style="font-size:23px;">なんのために90分空ける？</h1>
       </div>
 
       <div class="video-stage">
         <div class="video-frame-wrap">
           <video id="intro-video-el" controls playsinline preload="metadata">
-            <source src="./intro_video.mp4" type="video/mp4" />
+            <source src="./intro_video.mp4?v=dining5" type="video/mp4" />
             お使いのブラウザは動画再生に対応していません。
           </video>
           <button type="button" class="video-play-overlay" id="btn-video-overlay-play" aria-label="横画面・全画面で動画を再生する">
             <span class="play-circle" aria-hidden="true">▶</span>
             <span class="play-overlay-label">横画面（全画面）で再生する</span>
-            <span class="play-overlay-sub">タップすると自動で横向き全画面になります</span>
+            <span class="play-overlay-sub">食堂の映像が5秒流れてから音声が始まります</span>
           </button>
         </div>
         <div class="video-stage-bar">
@@ -1194,7 +1194,7 @@
 
       <div class="card video-info-card">
         <p class="video-hint" id="video-status-hint">
-          ※再生すると自動で横向き全画面になります（スマホを横に傾けても大きく見られます）。音が出せない環境では、無音のまま字幕だけでも完結します。
+          横向きに切り替わらないときは、スマホを横に傾けてください。音声なしでも字幕でご覧いただけます。
         </p>
         <button type="button" class="btn-primary-cta" id="btn-video-to-quiz">
           見終えたら「6問チェック」へ進む →
@@ -1233,7 +1233,7 @@
 
         <div class="video-link-bar">
           <button type="button" class="btn-video-link" id="btn-open-video">
-            ▶ 導入動画（約1分17秒）を横画面で見る
+            ▶ 導入動画（約1分22秒）を横画面で見る
           </button>
         </div>
       </div>
@@ -1892,9 +1892,10 @@
     async function enterLandscapeAndPlay(videoEl, overlayEl) {
       if (!videoEl) return;
       if (overlayEl) overlayEl.classList.add("hidden");
-      try {
-        await videoEl.play();
-      } catch (_) {}
+      // 再生の準備中に全画面を要求し、冒頭の食堂のカット中に案内が出るようにする。
+      videoEl.play().catch(() => {
+        if (videoEl.paused && overlayEl) overlayEl.classList.remove("hidden");
+      });
 
       try {
         if (videoEl.requestFullscreen) {
