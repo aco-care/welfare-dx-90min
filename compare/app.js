@@ -3,9 +3,12 @@ const $=id=>document.getElementById(id);
 const icon=n=>'<svg class="ic" aria-hidden="true"><use href="#'+n+'"/></svg>';
 const url=new URL('./',location.href).href;
 const {makers,themes}=catalog;
+const topicKey=new URLSearchParams(location.search).get('theme');
+const chips=(w,limit=Infinity)=>'<span class="chips" aria-label="使用技術とツール">'+(w.tags||[]).slice(0,limit).map(t=>'<span>'+t+'</span>').join('')+'</span>';
 const works=catalog.works.map(w=>({...w,...{ai:makers[w.maker]}}));
 const frames=new Map(),seen=new Set();
 let company='',tool='',theme='',visible=[],active=-1,originY=0;
+if(works.some(w=>w.theme===topicKey))theme=topicKey;
 function shuffle(){
  for(let i=works.length-1;i>0;i--){
   const j=Math.floor(Math.random()*(i+1));
@@ -18,21 +21,24 @@ function meta(w){
 const provider=w=>w.ai.company+(w.ai.name!==w.ai.tool?' · '+w.ai.tool:'');
 function poster(i){
  const w=works[i],finished=seen.has(i);
- return `<article class="poster ${w.skin||'ink'}">
- <button class="work" data-index="${i}" aria-label="${w.ai.name}・${w.name}を開く　${meta(w)}${finished?'　体験済み':''}">
+ return `<article data-work="${w.id}" class="poster ${w.skin||'ink'}">
+ <button class="work" data-index="${i}" aria-label="${w.ai.name}・${w.name}を開く　${meta(w)}${w.external?'　別タブで開く':''}　${(w.tags||[]).join('、')}${finished?(w.external?'　表示済み':'　体験済み'):''}">
  <span class="art" aria-hidden="true">
  ${w.wordmark?'<img class="type" src="art/'+w.wordmark+'" alt="">':'<b class="altType">'+(w.posterText||w.ai.name)+'</b>'}
  <img class="actor" src="art/${w.character||'char-boss.webp'}" alt="">
  <span class="go">${icon(w.external?'arrow':'play')}</span>
  </span>
  <span class="copy"><span class="maker">${w.ai.name}</span><span class="provider">${provider(w)}</span>
- <strong>${w.name}</strong><span class="meta">${meta(w)}</span></span>
+ <strong>${w.name}</strong><span class="meta">${meta(w)}${w.external?'　↗ 別タブ':''}</span>${chips(w,4)}</span>
  </button>
  <button class="detail" data-about="${i}" aria-label="${w.ai.name}・${w.name}の制作詳細">制作詳細 ${icon('arrow')}</button>
- ${finished?'<span class="status">'+icon('done')+'体験済み</span>':''}</article>`;
+ ${finished?'<span class="status">'+icon('done')+(w.external?'表示済み':'体験済み')+'</span>':''}</article>`;
 }
 function cards(){
  visible=[];
+ const address=new URL(location.href);
+ if(theme)address.searchParams.set('theme',theme);else address.searchParams.delete('theme');
+ if(address.href!==location.href)history.replaceState(history.state,'',address.href);
  $('cards').innerHTML=Object.entries(themes).map(([key,t])=>{
   const group=works.map((w,i)=>i).filter(i=>{
    const w=works[i];
@@ -41,8 +47,8 @@ function cards(){
   if(!group.length)return '';
   visible.push(...group);
   const count=group.filter(i=>seen.has(i)).length;
-  return `<section class="collection">
-   <div class="topic"><span class="tag">${t.title}</span><span class="progress">${count} / ${group.length} 体験済み</span></div>
+  return `<section class="collection" id="topic-${key}">
+   <div class="topic"><span class="tag">${t.title}</span><span class="progress">${count} / ${group.length} ${group.some(i=>works[i].external)?'表示済み':'体験済み'}</span></div>
    <h2>${t.question}</h2><p class="intro">${t.intro.split('、').map((line,k,all)=>'<span>'+line+(k<all.length-1?'、':'')+'</span>').join('')}</p>
    <div class="grid">${group.map(poster).join('')}</div>
    </section>`;
@@ -55,9 +61,10 @@ function cards(){
  $('reset').hidden=!frames.size&&!seen.size;
 }
 function nextIndex(){
- const current=visible.indexOf(active);
- for(let n=1;n<visible.length;n++){
-  const i=visible[(current+n)%visible.length];if(!seen.has(i))return i;
+ const peers=visible.filter(i=>works[i].theme===works[active].theme);
+ const current=peers.indexOf(active);
+ for(let n=1;n<peers.length;n++){
+  const i=peers[(current+n)%peers.length];if(!seen.has(i))return i;
  }
  return -1;
 }
@@ -154,20 +161,26 @@ function dialog(title,content){
 }
 function details(index){
  const w=works[index];
- dialog('制作の詳細',`<div class="tabs">${visible.map(i=>`<button data-tab="${i}" aria-pressed="${i===index}">${works[i].ai.name}</button>`).join('')}</div>
+ const peers=visible.filter(i=>works[i].theme===w.theme);
+ dialog('制作の詳細',`<div class="scope">${themes[w.theme].title}</div><div class="tabs">${peers.map(i=>`<button data-tab="${i}" aria-pressed="${i===index}">${works[i].ai.name}${peers.some(k=>k!==i&&works[k].maker===works[i].maker)?' · '+works[i].name:''}</button>`).join('')}</div>
   <div class="bio">${w.still?'<img src="'+w.still+'" alt="">':''}<div><small>${provider(w)}</small><h3>${w.name}</h3><p>${meta(w)}</p></div></div>
-  <p class="specs">${w.specs||''}</p>
+  ${chips(w)}${w.specs?'<p class="specs">'+w.specs+'</p>':''}
   <dl>${(w.notes||[]).map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')}</dl>
   <button id="try" class="solid">${active===index?'作品に戻る':w.ai.name+'の作品を開く'} ${icon('arrow')}</button>`);
  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{details(+b.dataset.tab);document.querySelector('[aria-pressed="true"]').focus({preventScroll:true})});
  $('try').onclick=()=>active===index?$('sheet').close():openWork(index);
 }
-$('authors').onclick=()=>details(visible[0]);
+$('authors').onclick=()=>{
+ const keys=[...new Set(visible.map(i=>works[i].theme))];
+ if(keys.length<2)return details(visible[0]);
+ dialog('どのお題を見比べる？',keys.map(k=>'<button class="solid" data-scope="'+k+'">'+themes[k].title+icon('arrow')+'</button>').join(''));
+ document.querySelectorAll('[data-scope]').forEach(b=>b.onclick=()=>details(visible.find(i=>works[i].theme===b.dataset.scope)));
+};
 $('filter').onclick=()=>{
  const list=(items,val,title)=>'<option value="">'+title+'</option>'+[...new Set(items)].map(v=>'<option '+(v===val?'selected':'')+'>'+v+'</option>').join('');
  dialog('作品を絞り込む',`<div class="filters"><label>会社<select id="org">${list(works.map(w=>w.ai.company),company,'すべての会社')}</select></label>
  <label>制作ツール<select id="tool"></select></label>
- <label ${Object.keys(themes).length<2?'hidden':''}>お題<select id="theme"><option value="">すべてのお題</option>${Object.entries(themes).map(([k,v])=>'<option value="'+k+'" '+(theme===k?'selected':'')+'>'+v.title+'</option>').join('')}</select></label>
+ <label ${new Set(works.map(w=>w.theme)).size<2?'hidden':''}>お題<select id="theme"><option value="">すべてのお題</option>${Object.entries(themes).filter(([k])=>works.some(w=>w.theme===k)).map(([k,v])=>'<option value="'+k+'" '+(theme===k?'selected':'')+'>'+v.title+'</option>').join('')}</select></label>
  <button class="solid" id="apply"></button><button id="all">すべての作品を表示</button></div>`);
  const byOrg=()=>works.filter(w=>(!$('org').value||w.ai.company===$('org').value)&&(!$('theme').value||w.theme===$('theme').value));
  function count(){const n=byOrg().filter(w=>!$('tool').value||w.ai.tool===$('tool').value).length;$('apply').disabled=!n;$('apply').textContent=n?n+'作品を表示':'該当する作品がありません'}

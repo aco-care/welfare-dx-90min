@@ -1,0 +1,38 @@
+{
+  "id": "pax-firstmate",
+  "theme": "pax",
+  "maker": "firstmate",
+  "name": "南シナ海編",
+  "format": "体験教材",
+  "src": "https://pax-atlas-trial-202611.web.app/ja/case/south-china-sea",
+  "external": true,
+  "tags": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Three.js",
+    "React Three Fiber",
+    "MapLibre GL",
+    "Tailwind CSS",
+    "Zod",
+    "Firebase Hosting"
+  ],
+  "notes": [
+    [
+      "体験内容",
+      "港を歩いて住民の話を聞き、立場の違いを確かめます。話し合いでどんな提案をするかによって、結末が変わります。"
+    ],
+    [
+      "制作",
+      "firstmateが3Dの港、会話や話し合いの進行、日英の教材と出典を担当。公開版の調整と配信はCodexが担当しました。"
+    ],
+    [
+      "教材について",
+      "AIが下書きした教材です。専門家による監修は受けていません。"
+    ]
+  ],
+  "skin": "ink",
+  "posterText": "PAX ATLAS",
+  "character": "fm-run.webp",
+  "specs": "Pax Atlas ― 南シナ海"
+}

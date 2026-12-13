@@ -1,0 +1,36 @@
+{
+  "id": "clay",
+  "theme": "lunch",
+  "maker": "antigravity",
+  "name": "クレイアニメ",
+  "time": "1分17秒",
+  "questions": 6,
+  "character": "char-training.webp",
+  "wordmark": "clay.svg",
+  "skin": "clay",
+  "still": "clay.jpg",
+  "src": "../?mode=video",
+  "result": "#screen-result.active",
+  "adapter": "clay",
+  "specs": "横型 16:9 ／ 1280 × 720 px",
+  "notes": [
+    [
+      "映像と音声",
+      "粘土人形のような登場人物が動く食堂を、ひと続きの日本語ナレーションと音楽で描きます。字幕だけでも追える構成です。"
+    ],
+    [
+      "スマホでの再生",
+      "JavaScriptとCSSで動画の向きと表示領域を調整します。スマホを縦に持ったままでも横長の映像を大きく映せます。"
+    ],
+    [
+      "診断のしくみ",
+      "1回答につき、中心となる視点に2点、関連する視点に1点を加算。結果は漫画のコマを追うように縦に読み進めます。"
+    ]
+  ],
+  "tags": [
+    "FFmpeg",
+    "JavaScript",
+    "HTML",
+    "CSS"
+  ]
+}

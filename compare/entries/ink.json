@@ -1,0 +1,37 @@
+{
+  "id": "ink",
+  "theme": "lunch",
+  "maker": "codex",
+  "name": "レトロな版画",
+  "time": "1分33秒",
+  "questions": 6,
+  "character": "char-engineering.webp",
+  "wordmark": "ink.svg",
+  "skin": "ink",
+  "still": "ink.jpg",
+  "src": "ink/#movie",
+  "result": ".result",
+  "adapter": "ink",
+  "specs": "縦型 4:5 ／ 864 × 1080 px",
+  "notes": [
+    [
+      "映像と音声",
+      "版画風の黒い線と赤い差し色で、食堂の変化を14の場面に分けて描きます。縦画面の下部を字幕に使い、絵と文字の重なりを避けています。"
+    ],
+    [
+      "診断のしくみ",
+      "1回答から2つの視点に1票ずつ入ります。6問の合計12票をJavaScriptで集計し、結果に応じたイラストを拡大して読めます。"
+    ],
+    [
+      "同点の扱い",
+      "全4,096通りの回答を調べ、同順位のときだけ表示順を調整。全パターンを1回ずつ試すと、8枚が各512回ずつ主役になります。実際の選択の偏りは残ります。"
+    ]
+  ],
+  "tags": [
+    "Node.js",
+    "FFmpeg",
+    "JavaScript",
+    "CSS",
+    "HTML"
+  ]
+}

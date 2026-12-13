@@ -133,3 +133,29 @@ dl{text-align:left;margin-top:8px}dt{font-size:14px;font-weight:800;margin:11px 
 }
 @media(max-width:360px){.brand{width:94px}.tools{gap:10px}.copy{padding-left:9px}.meta{font-size:10px}.detail{padding:0 9px}.status .ic{display:none}.type,.comic .type{width:61%}.provider{font-size:10px}.word p{margin-left:9%}}
 @media(min-width:801px){.status{top:-11px;left:12px;font-size:10px;padding:3px 7px}}
+/* カードと制作詳細で同じ技術名を表示 */
+.chips{display:flex;flex-wrap:wrap;gap:4px;width:100%;margin-top:6px}
+.chips span{border:1.6px solid var(--ink);background:white;border-radius:6px;padding:3px 6px;font:700 12px/1.15 ui-monospace,Menlo,Consolas,monospace;max-width:100%;overflow-wrap:anywhere;letter-spacing:-.025em}
+.scope{font-size:13px;text-align:center;margin-top:4px}
+#inside .chips{margin:14px 0 8px;gap:6px}
+#inside [data-scope]{margin-top:12px}
+.tabs button{overflow-wrap:anywhere}
+@media(min-width:801px){
+ .grid:has(>.poster:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .poster{display:flex;flex-direction:column}
+ .copy{padding-bottom:8px}
+ .detail{position:static;align-self:flex-end;margin:0 7px 4px auto}
+}
+@media(max-width:800px){
+ .chips span{font-size:11px;padding:3px 5px;border-radius:5px}
+ .actor,.comic .actor,.clay .actor{max-width:94%;object-fit:contain;object-position:bottom right}
+ .art .altType{top:20%;width:90%;font-size:clamp(21px,6vw,30px)}
+ .status{bottom:auto;top:5px;left:5px;right:auto}
+ .copy{min-width:0;padding-right:8px}
+}
+[data-work^=pax-] .altType{font:1000 clamp(28px,4vw,65px)/.86 'Arial Black',Arial,sans-serif;color:var(--yellow);letter-spacing:-.075em;-webkit-text-stroke:1.5px var(--ink);text-shadow:2px 3px var(--ink);width:54%;left:2%;transform:translateY(-50%) rotate(-11deg) skew(-6deg);word-spacing:100vw}
+[data-work^=pax-] .actor{max-width:49%;object-fit:contain}
+@media(max-width:800px){
+ [data-work^=pax-] .altType{width:85%;left:1%;top:21%;font-size:clamp(23px,8vw,41px)}
+ [data-work^=pax-] .actor{max-width:82%;height:62%}
+}

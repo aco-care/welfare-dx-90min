@@ -1,0 +1,31 @@
+{
+  "makers": {
+    "antigravity": {
+      "company": "Google",
+      "tool": "Antigravity",
+      "name": "Antigravity"
+    },
+    "codex": {
+      "company": "OpenAI",
+      "tool": "Codex",
+      "name": "Codex"
+    },
+    "firstmate": {
+      "company": "Anthropic",
+      "tool": "Claude Code",
+      "name": "firstmate"
+    }
+  },
+  "themes": {
+    "lunch": {
+      "title": "福祉・介護DX 見学会",
+      "question": "午後がまるごと空いたら？",
+      "intro": "昼食の準備や記録が自動化されたら、生まれた時間をどう使いますか？"
+    },
+    "pax": {
+      "title": "Pax Atlas",
+      "question": "違う立場から、何が見える？",
+      "intro": "舞台や役割を変えて、平和について考える体験教材です。"
+    }
+  }
+}

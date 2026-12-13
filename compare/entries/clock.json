@@ -1,0 +1,36 @@
+{
+  "id": "clock",
+  "theme": "lunch",
+  "maker": "firstmate",
+  "name": "モノクロ漫画",
+  "time": "1分10秒",
+  "questions": 6,
+  "character": "fm-run.webp",
+  "wordmark": "comic.svg",
+  "skin": "comic",
+  "still": "clock.jpg",
+  "src": "clock/",
+  "result": ".res",
+  "specs": "横型 3:2 ／ 720 × 480 px",
+  "notes": [
+    [
+      "映像の演出",
+      "モノクロの食堂に、赤いねじの時計が登場。食事の準備から空いた時間の使い方まで、表情の変わる案内役が場面をつなぎます。"
+    ],
+    [
+      "診断のしくみ",
+      "1つの選択肢が1枚のカードに対応します。視点のグループごとに票を集計し、上位3グループが同点なら、4つの見方を並べて紹介します。"
+    ],
+    [
+      "画面のつくり",
+      "HTMLとCSSで色の違う場面をつなぎ、JavaScriptでキャラクターの表情を切り替えます。結果の具体例はタップで拡大できます。"
+    ]
+  ],
+  "tags": [
+    "Python",
+    "FFmpeg",
+    "JavaScript",
+    "HTML",
+    "CSS"
+  ]
+}

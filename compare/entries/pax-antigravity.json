@@ -1,0 +1,30 @@
+{
+  "id": "pax-antigravity",
+  "theme": "pax",
+  "maker": "antigravity",
+  "name": "モスタル編",
+  "format": "体験教材",
+  "src": "https://mostar-bridge-trial.web.app/",
+  "external": true,
+  "skin": "clay",
+  "posterText": "PAX ATLAS",
+  "character": "char-training.webp",
+  "tags": [
+    "Three.js",
+    "WebGL",
+    "Vite",
+    "Web Speech API",
+    "Firebase Hosting"
+  ],
+  "notes": [
+    [
+      "体験内容",
+      "ボスニア・ヘルツェゴビナのモスタルをモデルにした3Dの町を歩きます。6人の動物ガイドの話を聞き、資料を読みながら、これからの暮らしを考えます。"
+    ],
+    [
+      "制作",
+      "Antigravityがモスタル編を担当。スマホでは指で移動したり、視点を変えたりできます。ガイドの話は字幕と音声読み上げで楽しめます。"
+    ]
+  ],
+  "specs": "橋の向こうで、また話そう ― モスタル"
+}
