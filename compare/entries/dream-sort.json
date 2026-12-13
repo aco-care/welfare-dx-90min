@@ -4,7 +4,7 @@
   "maker": "antigravity",
   "name": "DREAM SORT 〜ゆめいろクリスタル王国〜",
   "format": "色分けパズル",
-  "src": "https://aco-care.github.io/welfare-dx-90min/dream-sort/?v=e7410d45",
+  "src": "https://aco-care.github.io/welfare-dx-90min/dream-sort/?v=4edb4bc5",
   "external": true,
   "skin": "comic",
   "posterText": "DREAM SORT",
@@ -23,6 +23,10 @@
     [
       "遊び方",
       "注ぐグラスと受けるグラスを順にタップ。色をそろえながら、クラゲ宮殿から始まる6つの世界を旅します。"
+    ],
+    [
+      "おみせ",
+      "絵をタップすると、パールを使わずに試着できます。「かう」を押すと残りのパールが表示され、「かう！」で購入が決まります。"
     ],
     [
       "制作",
