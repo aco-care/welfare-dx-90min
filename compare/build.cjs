@@ -10,6 +10,10 @@ for(const [k,m] of Object.entries(makers)){assert(token.test(k));[m.company,m.to
 for(const file of fs.readdirSync('entries').filter(f=>f.endsWith('.json')).sort()){
  const w=JSON.parse(read('entries/'+file));
  assert(token.test(w.id)&&file===w.id+'.json',file);
+ const date=new Date(w.updated+'T00:00:00Z');
+ assert(typeof w.updated==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(w.updated)&&
+  Number.isFinite(date.getTime())&&date.toISOString().slice(0,10)===w.updated,
+  file+' の updated に実在する日付（YYYY-MM-DD）が必要です');
  assert(Object.hasOwn(makers,w.maker)&&Object.hasOwn(themes,w.theme),file);
  assert(Array.isArray(w.tags)&&w.tags.length>0&&new Set(w.tags).size===w.tags.length,file);
  assert(Array.isArray(w.notes)&&w.notes.length>0,file);

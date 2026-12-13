@@ -9,7 +9,7 @@
 <meta property="og:title" content="CHAOS LAND｜AI SHOWCASE">
 <meta property="og:description" content="お題ごとにAIの作品を体験し、使った技術や制作の工夫を見比べよう。">
 <link rel="icon" href="art/char-boss.webp">
-<link rel="stylesheet" href="style.css?v=507acc3e78">
+<link rel="stylesheet" href="style.css?v=11c534ec52">
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-7-7 7 7-7 7" /></symbol>
@@ -38,6 +38,13 @@
 <svg class="spark right" aria-hidden="true" viewBox="0 0 58 66"><path d="M29 2Q31 29 56 33 31 35 29 64 24 36 2 33 24 28 29 2Z"/></svg>
 </div></header>
 <div class="wrap library">
+<div class="ordering">
+ <span id="total" aria-live="polite"></span>
+ <div class="sort" role="group" aria-label="作品の並び替え">
+  <button data-sort="newest" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 12h7M4 18h4M18 5v14m-4-4 4 4 4-4"/></svg>新しい順</button>
+  <button data-sort="topic" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h7v6H3zM14 4h7v6h-7zM3 14h7v6H3zM14 14h7v6h-7z"/></svg>お題ごと</button>
+ </div>
+</div>
 <div id="summary" aria-live="polite" hidden></div>
 <div id="cards"></div>
 <noscript>作品を体験するには、ブラウザのJavaScriptを有効にしてください。</noscript>
@@ -53,6 +60,6 @@
 <form method="dialog"><button class="exit" aria-label="閉じる"><svg class="ic"><use href="#close"/></svg></button></form>
 <h2 id="dTitle"></h2><div id="inside"></div>
 </dialog>
-<script src="catalog.js?v=507acc3e78"></script>
-<script src="app.js?v=507acc3e78"></script>
+<script src="catalog.js?v=11c534ec52"></script>
+<script src="app.js?v=11c534ec52"></script>
 </body></html>

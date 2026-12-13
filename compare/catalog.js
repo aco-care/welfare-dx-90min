@@ -37,6 +37,7 @@ const catalog={
   "works": [
     {
       "id": "clay",
+      "updated": "2026-12-13",
       "theme": "lunch",
       "maker": "antigravity",
       "name": "クレイアニメ",
@@ -73,6 +74,7 @@ const catalog={
     },
     {
       "id": "clock",
+      "updated": "2026-12-13",
       "theme": "lunch",
       "maker": "firstmate",
       "name": "モノクロ漫画",
@@ -109,6 +111,7 @@ const catalog={
     },
     {
       "id": "dream-sort",
+      "updated": "2026-12-14",
       "theme": "dream-sort",
       "maker": "antigravity",
       "name": "DREAM SORT 〜ゆめいろクリスタル王国〜",
@@ -150,6 +153,7 @@ const catalog={
     },
     {
       "id": "ink",
+      "updated": "2026-12-13",
       "theme": "lunch",
       "maker": "codex",
       "name": "レトロな版画",
@@ -187,6 +191,7 @@ const catalog={
     },
     {
       "id": "pax-antigravity",
+      "updated": "2026-12-13",
       "theme": "pax",
       "maker": "antigravity",
       "name": "モスタル編",
@@ -217,6 +222,7 @@ const catalog={
     },
     {
       "id": "pax-firstmate-korea",
+      "updated": "2026-12-13",
       "theme": "pax",
       "maker": "firstmate",
       "name": "朝鮮半島編",
@@ -254,6 +260,7 @@ const catalog={
     },
     {
       "id": "pax-firstmate",
+      "updated": "2026-12-13",
       "theme": "pax",
       "maker": "firstmate",
       "name": "南シナ海編",
