@@ -27,6 +27,11 @@ const catalog={
       "title": "Pax Atlas",
       "question": "違う立場から、何が見える？",
       "intro": "舞台や役割を変えて、平和について考える体験教材です。"
+    },
+    "dream-sort": {
+      "title": "DREAM SORT",
+      "question": "どのグラスに注ぐ？",
+      "intro": "色をそろえてパールを集めたら、お部屋を飾ったり着せ替えを楽しんだり。"
     }
   },
   "works": [
@@ -101,6 +106,43 @@ const catalog={
         "HTML",
         "CSS"
       ]
+    },
+    {
+      "id": "dream-sort",
+      "theme": "dream-sort",
+      "maker": "antigravity",
+      "name": "DREAM SORT 〜ゆめいろクリスタル王国〜",
+      "format": "色分けパズル",
+      "src": "https://aco-care.github.io/welfare-dx-90min/dream-sort/",
+      "external": true,
+      "skin": "comic",
+      "posterText": "DREAM SORT",
+      "character": "dream-lumina.webp",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Web Audio API",
+        "Canvas",
+        "SVG",
+        "WebP",
+        "localStorage"
+      ],
+      "notes": [
+        [
+          "遊び方",
+          "注ぐグラスと受けるグラスを順にタップ。色をそろえながら、クラゲ宮殿から始まる6つの世界を旅します。"
+        ],
+        [
+          "制作",
+          "Antigravity制作のドールハウス版 v2。クリスタルのグラスをSVGで描き、効果音はブラウザで鳴らします。"
+        ],
+        [
+          "保存",
+          "ログイン不要。進み具合は遊んだブラウザに保存され、ほかの端末には引き継がれません。"
+        ]
+      ],
+      "specs": "DREAM SORT｜ゆめいろクリスタル王国"
     },
     {
       "id": "ink",
