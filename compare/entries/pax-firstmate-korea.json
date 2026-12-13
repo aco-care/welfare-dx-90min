@@ -1,0 +1,19 @@
+{
+  "id": "pax-firstmate-korea",
+  "theme": "pax",
+  "maker": "firstmate",
+  "name": "朝鮮半島編",
+  "format": "試作版",
+  "src": "https://pax-atlas-trial-202611.web.app/ja/case/korean-peninsula",
+  "external": true,
+  "skin": "comic",
+  "posterText": "PAX ATLAS",
+  "character": "fm-run.webp",
+  "tags": ["Next.js", "Three.js", "React", "TypeScript", "React Three Fiber", "Tailwind CSS", "Zod", "Firebase Hosting"],
+  "specs": "Pax Atlas ― 朝鮮半島の川口の町",
+  "notes": [
+    ["体験内容", "川の渡し場にある架空の町で、南側で暮らす人、北側で暮らす人、家族と離れて暮らす人の話を聞きます。年表と出典も読めます。"],
+    ["試作版について", "町と住人は架空です。AIが下書きした教材で、専門家による確認と子どもの試遊はまだです。"],
+    ["制作", "firstmateが3Dの町並みや店先、住人との対話、日英の教材を制作しました。試作版の公開と動作確認はCodexが担当しました。"]
+  ]
+}

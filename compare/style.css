@@ -159,3 +159,6 @@ dl{text-align:left;margin-top:8px}dt{font-size:14px;font-weight:800;margin:11px 
  [data-work^=pax-] .altType{width:85%;left:1%;top:21%;font-size:clamp(23px,8vw,41px)}
  [data-work^=pax-] .actor{max-width:82%;height:62%}
 }
+
+.tabs button small{display:block;font-size:12px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+.tabs:has(small) button{padding:5px 2px;font-size:clamp(11px,3vw,14px)}

@@ -162,11 +162,11 @@ function dialog(title,content){
 function details(index){
  const w=works[index];
  const peers=visible.filter(i=>works[i].theme===w.theme);
- dialog('制作の詳細',`<div class="scope">${themes[w.theme].title}</div><div class="tabs">${peers.map(i=>`<button data-tab="${i}" aria-pressed="${i===index}">${works[i].ai.name}${peers.some(k=>k!==i&&works[k].maker===works[i].maker)?' · '+works[i].name:''}</button>`).join('')}</div>
+ dialog('制作の詳細',`<div class="scope">${themes[w.theme].title}</div><div class="tabs">${peers.map(i=>`<button data-tab="${i}" aria-pressed="${i===index}">${works[i].ai.name}${peers.some(k=>k!==i&&works[k].maker===works[i].maker)?'<small>'+works[i].name+'</small>':''}</button>`).join('')}</div>
   <div class="bio">${w.still?'<img src="'+w.still+'" alt="">':''}<div><small>${provider(w)}</small><h3>${w.name}</h3><p>${meta(w)}</p></div></div>
   ${chips(w)}${w.specs?'<p class="specs">'+w.specs+'</p>':''}
   <dl>${(w.notes||[]).map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')}</dl>
-  <button id="try" class="solid">${active===index?'作品に戻る':w.ai.name+'の作品を開く'} ${icon('arrow')}</button>`);
+  <button id="try" class="solid">${active===index?'作品に戻る':w.name+'を開く'} ${icon('arrow')}</button>`);
  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{details(+b.dataset.tab);document.querySelector('[aria-pressed="true"]').focus({preventScroll:true})});
  $('try').onclick=()=>active===index?$('sheet').close():openWork(index);
 }
