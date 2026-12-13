@@ -120,8 +120,15 @@
     }
 
     /* =====================================================================
-       0. 導入動画画面（スマホ向け：1タップで横画面・全画面再生／横持ち自動最適化）
+       0. 導入動画画面（ネイティブ全画面を使わないブラウザ内・横長シアター再生）
+       ※Android Chrome の「全画面表示を終了するには…」案内による字幕被りを根本回避
        ===================================================================== */
+    html.theater-lock,
+    html.theater-lock body {
+      overflow: hidden !important;
+      overscroll-behavior: none !important;
+    }
+
     #screen-video {
       min-height: calc(100dvh - 36px);
       justify-content: space-between;
@@ -144,27 +151,56 @@
       flex-direction: column;
     }
 
-    .video-frame-wrap {
+    /* 単一の <video> をDOM移動せずそのままインライン⇔ブラウザ内シアター切替 */
+    .video-theater-root {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #0D1114;
+      background: #0B0F12;
       overflow: hidden;
     }
 
-    .video-frame-wrap video {
+    .video-theater-root.is-theater {
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      aspect-ratio: auto;
+      border-radius: 0;
+      background: #080B0E;
+      touch-action: manipulation;
+    }
+
+    .video-theater-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #080B0E;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .video-theater-root.is-theater .video-theater-stage {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform-origin: center center;
+    }
+
+    .video-theater-stage video {
       width: 100%;
       height: 100%;
       display: block;
       object-fit: contain;
-      background: #0D1114;
+      background: #080B0E;
     }
 
-    /* 1タップで横画面・全画面へ導くオーバーレイ */
+    /* インライン時の再生オーバーレイ（1タップでブラウザ内横長シアター起動） */
     .video-play-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(13, 17, 20, 0.25) 0%, rgba(13, 17, 20, 0.62) 100%);
+      background: linear-gradient(180deg, rgba(11, 15, 18, 0.24) 0%, rgba(11, 15, 18, 0.66) 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -178,7 +214,9 @@
       color: #FFFFFF;
       font-family: inherit;
       transition: opacity 0.2s ease;
+      z-index: 3;
     }
+    .video-theater-root.is-theater .video-play-overlay,
     .video-play-overlay.hidden {
       opacity: 0;
       pointer-events: none;
@@ -194,21 +232,205 @@
       justify-content: center;
       font-size: 26px;
       padding-left: 4px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
     }
     .play-overlay-label {
       font-size: 16px;
       font-weight: 800;
       letter-spacing: 0.02em;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.72);
     }
     .play-overlay-sub {
       font-size: 12.5px;
       font-weight: 600;
-      background: rgba(0, 0, 0, 0.58);
+      background: rgba(0, 0, 0, 0.62);
       padding: 4px 12px;
       border-radius: 999px;
       color: #E8F3F1;
+    }
+
+    /* ブラウザ内シアター専用カスタムHUD（再生開始時は即非表示／タップ時は上下の字幕・場面名を避けて中央寄りに集約） */
+    .theater-tap-area {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      background: transparent;
+      border: none;
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+    }
+    .video-theater-root.is-theater .theater-tap-area {
+      display: block;
+    }
+
+    .theater-hud {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      transition: opacity 0.18s ease;
+    }
+    .video-theater-root.is-theater .theater-hud {
+      display: flex;
+    }
+    .video-theater-root.is-theater.hud-hidden .theater-hud {
+      opacity: 0;
+    }
+    .video-theater-root.is-theater.hud-hidden .theater-hud button,
+    .video-theater-root.is-theater.hud-hidden .theater-seek-track,
+    .video-theater-root.is-theater.hud-hidden .theater-center-dock {
+      pointer-events: none;
+    }
+
+    /* 上下の字幕・場面名（上24%・下23%）にかぶらない中央フローティング操作パネル */
+    .theater-center-dock {
+      pointer-events: auto;
+      width: min(448px, calc(100% - 28px));
+      background: rgba(14, 19, 24, 0.84);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 18px;
+      padding: 11px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
+    }
+
+    .theater-center-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+    .theater-skip-btn {
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1.5px solid rgba(255, 255, 255, 0.36);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .theater-skip-btn:active {
+      transform: scale(0.94);
+    }
+    .theater-play-btn {
+      pointer-events: auto;
+      background: rgba(31, 107, 100, 0.94);
+      border: 2px solid rgba(255, 255, 255, 0.92);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 21px;
+      font-weight: 900;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
+    }
+    .theater-play-btn:active {
+      transform: scale(0.95);
+    }
+
+    .theater-seek-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .theater-time {
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      min-width: 72px;
+      text-align: center;
+    }
+    .theater-seek-track {
+      pointer-events: auto;
+      position: relative;
+      flex: 1;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      touch-action: none;
+    }
+    .theater-seek-rail {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.34);
+      position: relative;
+      overflow: visible;
+    }
+    .theater-seek-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: #4CD4C5;
+      position: relative;
+    }
+    .theater-seek-thumb {
+      position: absolute;
+      right: -7px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 1px 5px rgba(0, 0, 0, 0.55);
+    }
+
+    .theater-actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .theater-pill-btn {
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 32px;
+      white-space: nowrap;
+    }
+    .theater-pill-btn:active {
+      background: rgba(255, 255, 255, 0.26);
+    }
+    .theater-pill-btn.cta {
+      background: var(--accent);
+      border-color: rgba(255, 255, 255, 0.42);
     }
 
     .video-stage-bar {
@@ -276,11 +498,11 @@
       box-shadow: 0 5px 16px rgba(199, 93, 44, 0.34);
     }
 
-    /* スマホを物理的に横向きにしたとき、動画を画面いっぱいに自動展開 */
+    /* スマホを物理的に横向きにしたとき、シアター未起動でも動画を画面いっぱいに自動展開 */
     @media (orientation: landscape) and (max-height: 540px) {
       body.in-video-mode {
         padding: 0;
-        background: #0D1114;
+        background: #080B0E;
       }
       body.in-video-mode #app {
         max-width: 100%;
@@ -288,7 +510,7 @@
       body.in-video-mode #screen-video {
         min-height: 100dvh;
         gap: 0;
-        background: #0D1114;
+        background: #080B0E;
       }
       body.in-video-mode .video-header,
       body.in-video-mode .video-stage-bar,
@@ -300,7 +522,7 @@
         box-shadow: none;
         flex: 1;
       }
-      body.in-video-mode .video-frame-wrap {
+      body.in-video-mode .video-theater-root:not(.is-theater) {
         aspect-ratio: auto;
         height: calc(100dvh - 54px);
       }
@@ -1166,35 +1388,97 @@
 </head>
 <body>
   <main id="app" aria-live="polite">
-    <!-- 0. 導入動画画面（?mode=video でスマホ1台完結／1タップで横向き全画面） -->
+    <!-- 0. 導入動画画面（?mode=video でスマホ1台完結／ブラウザ内・横長シアター再生） -->
     <section id="screen-video" class="screen" aria-label="導入動画">
       <div class="video-header">
-        <div class="start-kicker">福祉・介護DX見学会｜導入動画（約1分22秒）</div>
+        <div class="start-kicker">福祉・介護DX見学会｜導入動画（約1分17秒）</div>
         <h1 class="start-title" style="font-size:23px;">なんのために90分空ける？</h1>
       </div>
 
       <div class="video-stage">
-        <div class="video-frame-wrap">
-          <video id="intro-video-el" controls playsinline preload="metadata">
-            <source src="./intro_video.mp4?v=dining5" type="video/mp4" />
-            お使いのブラウザは動画再生に対応していません。
-          </video>
-          <button type="button" class="video-play-overlay" id="btn-video-overlay-play" aria-label="横画面・全画面で動画を再生する">
-            <span class="play-circle" aria-hidden="true">▶</span>
-            <span class="play-overlay-label">横画面（全画面）で再生する</span>
-            <span class="play-overlay-sub">食堂の映像が5秒流れてから音声が始まります</span>
-          </button>
+        <div class="video-theater-root" id="video-theater-root">
+          <div class="video-theater-stage" id="video-theater-stage">
+            <video
+              id="intro-video-el"
+              playsinline
+              webkit-playsinline
+              preload="metadata"
+              controlsList="nofullscreen"
+              disablePictureInPicture
+            >
+              <source src="./intro_video.mp4?v=theater77#t=0.001" type="video/mp4" />
+              お使いのブラウザは動画再生に対応していません。
+            </video>
+
+            <!-- インライン時の再生オーバーレイ -->
+            <button
+              type="button"
+              class="video-play-overlay"
+              id="btn-video-overlay-play"
+              aria-label="横向きで大きく動画を再生する"
+            >
+              <span class="play-circle" aria-hidden="true">▶</span>
+              <span class="play-overlay-label" id="video-overlay-label">横向きで大きく再生する</span>
+              <span class="play-overlay-sub">音が出せないときは字幕だけでも見られます</span>
+            </button>
+
+            <!-- シアター内のタップ領域（必要なときだけ操作パネルを呼ぶ） -->
+            <button
+              type="button"
+              class="theater-tap-area"
+              id="theater-tap-area"
+              aria-label="操作ボタンの表示を切り替え"
+            ></button>
+
+            <!-- 中央フローティング操作パネル（上下の字幕・場面名にかぶらない配置／重複タイトルなし） -->
+            <div class="theater-hud" id="theater-hud">
+              <div class="theater-center-dock">
+                <div class="theater-center-controls">
+                  <button type="button" class="theater-skip-btn" id="btn-theater-rew" aria-label="10秒戻す">-10秒</button>
+                  <button type="button" class="theater-play-btn" id="btn-theater-playpause" aria-label="再生・一時停止">⏸</button>
+                  <button type="button" class="theater-skip-btn" id="btn-theater-fwd" aria-label="10秒進める">+10秒</button>
+                </div>
+
+                <div class="theater-seek-row">
+                  <span class="theater-time" id="theater-time">0:00 / 1:17</span>
+                  <div
+                    class="theater-seek-track"
+                    id="theater-seek-track"
+                    role="slider"
+                    aria-label="再生位置"
+                    aria-valuemin="0"
+                    aria-valuemax="77"
+                    aria-valuenow="0"
+                  >
+                    <div class="theater-seek-rail">
+                      <div class="theater-seek-fill" id="theater-seek-fill">
+                        <span class="theater-seek-thumb"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="theater-actions-row">
+                  <button type="button" class="theater-pill-btn" id="btn-theater-close">← 戻る</button>
+                  <button type="button" class="theater-pill-btn" id="btn-theater-mute" aria-label="音声のオン・オフ切替">🔊 音声</button>
+                  <button type="button" class="theater-pill-btn" id="btn-theater-rotate" aria-label="縦向き・横向き表示の切替">縦で見る</button>
+                  <button type="button" class="theater-pill-btn cta" id="btn-theater-to-quiz">6問へ →</button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
+
         <div class="video-stage-bar">
           <button type="button" class="btn-landscape-fs" id="btn-video-landscape">
-            ⛶ 横画面（全画面）で大きく見る
+            ↔ 横向きで大きく見る
           </button>
         </div>
       </div>
 
       <div class="card video-info-card">
         <p class="video-hint" id="video-status-hint">
-          横向きに切り替わらないときは、スマホを横に傾けてください。音声なしでも字幕でご覧いただけます。
+          再生中に画面をタップすると、一時停止や早送りができます。音が出せないときは無音のまま字幕だけでもご覧いただけます。
         </p>
         <button type="button" class="btn-primary-cta" id="btn-video-to-quiz">
           見終えたら「6問チェック」へ進む →
@@ -1233,7 +1517,7 @@
 
         <div class="video-link-bar">
           <button type="button" class="btn-video-link" id="btn-open-video">
-            ▶ 導入動画（約1分22秒）を横画面で見る
+            ▶ 導入動画（約1分17秒）を横向きで見る
           </button>
         </div>
       </div>
@@ -1888,45 +2172,366 @@
       showScreen("start");
     }
 
-    /* スマホ向け：横画面・全画面再生ヘルパー（Android Chrome / iOS Safari 両対応） */
-    async function enterLandscapeAndPlay(videoEl, overlayEl) {
-      if (!videoEl) return;
-      if (overlayEl) overlayEl.classList.add("hidden");
-      // 再生の準備中に全画面を要求し、冒頭の食堂のカット中に案内が出るようにする。
-      videoEl.play().catch(() => {
-        if (videoEl.paused && overlayEl) overlayEl.classList.remove("hidden");
-      });
+    /* =====================================================================
+       【4. ネイティブ全画面を使わないブラウザ内・横長シアター制御】
+       Android Chrome のシステム全画面案内で字幕が隠れる問題を根本解決するため、
+       通常の再生では requestFullscreen / webkitEnterFullscreen を呼ばず、
+       ブラウザ表示領域（visualViewport）いっぱいに横長シアターを展開します。
+       ===================================================================== */
+    const theaterState = {
+      open: false,
+      isRotated: false,
+      preferPortrait: false,
+      hudTimer: null,
+      pushedHistory: false,
+      pendingBackPops: 0,
+      seeking: false
+    };
 
-      try {
-        if (videoEl.requestFullscreen) {
-          await videoEl.requestFullscreen();
-          if (screen.orientation && screen.orientation.lock) {
-            try { await screen.orientation.lock("landscape"); } catch (_) {}
-          }
-        } else if (videoEl.webkitEnterFullscreen) {
-          /* iOS Safari ネイティブ全画面プレーヤー */
-          videoEl.webkitEnterFullscreen();
-        } else if (videoEl.webkitRequestFullscreen) {
-          videoEl.webkitRequestFullscreen();
-        }
-      } catch (_) {}
+    function formatClock(sec) {
+      if (!Number.isFinite(sec) || sec < 0) sec = 0;
+      const s = Math.floor(sec);
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${r < 10 ? "0" : ""}${r}`;
     }
 
-    async function exitLandscapeFullscreen(videoEl) {
-      try {
-        if (document.fullscreenElement && document.exitFullscreen) {
-          await document.exitFullscreen();
-        } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
-          document.webkitExitFullscreen();
-        } else if (videoEl && videoEl.webkitExitFullscreen) {
-          videoEl.webkitExitFullscreen();
+    function createTheaterController() {
+      const rootEl = document.getElementById("video-theater-root");
+      const stageEl = document.getElementById("video-theater-stage");
+      const videoEl = document.getElementById("intro-video-el");
+      const overlayEl = document.getElementById("btn-video-overlay-play");
+      const overlayLabelEl = document.getElementById("video-overlay-label");
+      const btnLandscape = document.getElementById("btn-video-landscape");
+      const btnClose = document.getElementById("btn-theater-close");
+      const btnMute = document.getElementById("btn-theater-mute");
+      const btnRotate = document.getElementById("btn-theater-rotate");
+      const btnRew = document.getElementById("btn-theater-rew");
+      const btnPlayPause = document.getElementById("btn-theater-playpause");
+      const btnFwd = document.getElementById("btn-theater-fwd");
+      const btnToQuiz = document.getElementById("btn-theater-to-quiz");
+      const tapArea = document.getElementById("theater-tap-area");
+      const timeEl = document.getElementById("theater-time");
+      const seekTrack = document.getElementById("theater-seek-track");
+      const seekFill = document.getElementById("theater-seek-fill");
+
+      function clearHudTimer() {
+        if (theaterState.hudTimer) {
+          clearTimeout(theaterState.hudTimer);
+          theaterState.hudTimer = null;
         }
-      } catch (_) {}
-      try {
-        if (screen.orientation && screen.orientation.unlock) {
-          screen.orientation.unlock();
+      }
+
+      function showHud(autoHideMs) {
+        if (!rootEl) return;
+        clearHudTimer();
+        rootEl.classList.remove("hud-hidden");
+        if (autoHideMs && videoEl && !videoEl.paused && !videoEl.ended) {
+          theaterState.hudTimer = setTimeout(() => {
+            if (theaterState.open && !videoEl.paused && !theaterState.seeking) {
+              rootEl.classList.add("hud-hidden");
+            }
+          }, autoHideMs);
         }
-      } catch (_) {}
+      }
+
+      function hideHudNow() {
+        if (!rootEl) return;
+        clearHudTimer();
+        rootEl.classList.add("hud-hidden");
+      }
+
+      function layoutTheater() {
+        if (!theaterState.open || !rootEl || !stageEl) return;
+        const vv = window.visualViewport;
+        const vw = Math.max(1, Math.round(vv ? vv.width : window.innerWidth));
+        const vh = Math.max(1, Math.round(vv ? vv.height : window.innerHeight));
+        const offLeft = Math.round(vv ? vv.offsetLeft : 0);
+        const offTop = Math.round(vv ? vv.offsetTop : 0);
+
+        rootEl.style.left = offLeft + "px";
+        rootEl.style.top = offTop + "px";
+        rootEl.style.width = vw + "px";
+        rootEl.style.height = vh + "px";
+
+        const isPortrait = vh > vw;
+        const shouldRotate = isPortrait && !theaterState.preferPortrait;
+        theaterState.isRotated = shouldRotate;
+
+        if (btnRotate) {
+          btnRotate.style.display = isPortrait ? "inline-flex" : "none";
+          btnRotate.textContent = shouldRotate ? "縦で見る" : "横向きで見る";
+        }
+
+        if (shouldRotate) {
+          stageEl.style.width = vh + "px";
+          stageEl.style.height = vw + "px";
+          stageEl.style.transform = "translate(-50%, -50%) rotate(90deg)";
+        } else {
+          stageEl.style.width = vw + "px";
+          stageEl.style.height = vh + "px";
+          stageEl.style.transform = "translate(-50%, -50%)";
+        }
+      }
+
+      function syncControls() {
+        if (!videoEl) return;
+        const dur = Number.isFinite(videoEl.duration) && videoEl.duration > 0 ? videoEl.duration : 77.25;
+        const cur = Number.isFinite(videoEl.currentTime) ? videoEl.currentTime : 0;
+        const pct = Math.max(0, Math.min(100, (cur / dur) * 100));
+
+        if (timeEl) timeEl.textContent = `${formatClock(cur)} / ${formatClock(dur)}`;
+        if (seekFill) seekFill.style.width = pct.toFixed(2) + "%";
+        if (seekTrack) {
+          seekTrack.setAttribute("aria-valuemax", String(Math.round(dur)));
+          seekTrack.setAttribute("aria-valuenow", String(Math.round(cur)));
+        }
+        if (btnPlayPause) {
+          const paused = videoEl.paused || videoEl.ended;
+          btnPlayPause.textContent = paused ? "▶" : "⏸";
+          btnPlayPause.setAttribute("aria-label", paused ? "再生" : "一時停止");
+        }
+        if (btnMute) {
+          btnMute.textContent = videoEl.muted ? "🔇 無音" : "🔊 音声";
+        }
+        if (overlayLabelEl && !theaterState.open) {
+          if (videoEl.ended) {
+            overlayLabelEl.textContent = "もう一度横向きで再生する";
+          } else if (cur > 0.5) {
+            overlayLabelEl.textContent = "続きから横向きで再生する";
+          } else {
+            overlayLabelEl.textContent = "横向きで大きく再生する";
+          }
+        }
+      }
+
+      function openTheater(autoPlay) {
+        if (!rootEl || !stageEl || !videoEl) return;
+        theaterState.open = true;
+        theaterState.preferPortrait = false;
+        document.documentElement.classList.add("theater-lock");
+        rootEl.classList.add("is-theater");
+        videoEl.controls = false;
+        layoutTheater();
+        syncControls();
+
+        /* Androidの戻るジェスチャー／戻るボタンでページ離脱せずシアターだけ閉じる */
+        if (!theaterState.pushedHistory && window.history && window.history.pushState) {
+          try {
+            window.history.pushState({ dxTheater: true }, "");
+            theaterState.pushedHistory = true;
+          } catch (_) {}
+        }
+
+        if (autoPlay) {
+          if (videoEl.ended) {
+            try { videoEl.currentTime = 0; } catch (_) {}
+          }
+          /* 再生開始前からHUDを隠しておき、再生成功直後に上下の字幕・場面名へ一切重ねない */
+          hideHudNow();
+          const p = videoEl.play();
+          if (p && typeof p.then === "function") {
+            p.then(() => {
+              syncControls();
+              hideHudNow();
+            }).catch(() => {
+              syncControls();
+              showHud(0);
+            });
+          } else {
+            syncControls();
+            hideHudNow();
+          }
+        } else {
+          showHud(0);
+        }
+      }
+
+      function closeTheater(opts) {
+        const fromPopState = !!(opts && opts.fromPopState);
+        const keepPlaying = !!(opts && opts.keepPlaying);
+        if (!theaterState.open) return;
+
+        clearHudTimer();
+        theaterState.open = false;
+        theaterState.isRotated = false;
+        theaterState.seeking = false;
+
+        if (videoEl && !keepPlaying) {
+          try { videoEl.pause(); } catch (_) {}
+        }
+
+        document.documentElement.classList.remove("theater-lock");
+        if (rootEl) {
+          rootEl.classList.remove("is-theater", "hud-hidden");
+          rootEl.style.left = "";
+          rootEl.style.top = "";
+          rootEl.style.width = "";
+          rootEl.style.height = "";
+        }
+        if (stageEl) {
+          stageEl.style.width = "";
+          stageEl.style.height = "";
+          stageEl.style.transform = "";
+        }
+        if (overlayEl) {
+          overlayEl.classList.remove("hidden");
+        }
+        syncControls();
+
+        if (theaterState.pushedHistory) {
+          theaterState.pushedHistory = false;
+          if (!fromPopState && window.history && window.history.state && window.history.state.dxTheater) {
+            theaterState.pendingBackPops += 1;
+            try { window.history.back(); } catch (_) { theaterState.pendingBackPops = Math.max(0, theaterState.pendingBackPops - 1); }
+          }
+        }
+      }
+
+      function calcSeekRatio(clientX, clientY) {
+        if (!seekTrack) return 0;
+        const rect = seekTrack.getBoundingClientRect();
+        if (theaterState.isRotated) {
+          if (rect.height <= 0) return 0;
+          return Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+        }
+        if (rect.width <= 0) return 0;
+        return Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+      }
+
+      function seekFromClientPoint(clientX, clientY) {
+        if (!videoEl) return;
+        const dur = Number.isFinite(videoEl.duration) && videoEl.duration > 0 ? videoEl.duration : 77.25;
+        const ratio = calcSeekRatio(clientX, clientY);
+        try { videoEl.currentTime = ratio * dur; } catch (_) {}
+        syncControls();
+      }
+
+      if (overlayEl) {
+        overlayEl.addEventListener("click", () => openTheater(true));
+      }
+      if (btnLandscape) {
+        btnLandscape.addEventListener("click", () => openTheater(true));
+      }
+      if (btnClose) {
+        btnClose.addEventListener("click", () => closeTheater());
+      }
+      if (btnMute && videoEl) {
+        btnMute.addEventListener("click", () => {
+          videoEl.muted = !videoEl.muted;
+          syncControls();
+          showHud(videoEl.paused ? 0 : 3000);
+        });
+      }
+      if (btnRotate) {
+        btnRotate.addEventListener("click", () => {
+          theaterState.preferPortrait = !theaterState.preferPortrait;
+          layoutTheater();
+          showHud(videoEl && !videoEl.paused ? 3000 : 0);
+        });
+      }
+      if (btnPlayPause && videoEl) {
+        btnPlayPause.addEventListener("click", () => {
+          if (videoEl.paused || videoEl.ended) {
+            if (videoEl.ended) { try { videoEl.currentTime = 0; } catch (_) {} }
+            videoEl.play().then(() => {
+              syncControls();
+              hideHudNow();
+            }).catch(() => {
+              syncControls();
+              showHud(0);
+            });
+          } else {
+            videoEl.pause();
+            syncControls();
+            showHud(0);
+          }
+        });
+      }
+      if (btnRew && videoEl) {
+        btnRew.addEventListener("click", () => {
+          try { videoEl.currentTime = Math.max(0, videoEl.currentTime - 10); } catch (_) {}
+          syncControls();
+          showHud(videoEl.paused ? 0 : 3000);
+        });
+      }
+      if (btnFwd && videoEl) {
+        btnFwd.addEventListener("click", () => {
+          const dur = Number.isFinite(videoEl.duration) && videoEl.duration > 0 ? videoEl.duration : 77.25;
+          try { videoEl.currentTime = Math.min(dur - 0.1, videoEl.currentTime + 10); } catch (_) {}
+          syncControls();
+          showHud(videoEl.paused ? 0 : 3000);
+        });
+      }
+      if (tapArea && rootEl && videoEl) {
+        tapArea.addEventListener("click", () => {
+          if (!theaterState.open) return;
+          if (rootEl.classList.contains("hud-hidden")) {
+            showHud(videoEl.paused ? 0 : 3500);
+          } else if (!videoEl.paused) {
+            hideHudNow();
+          }
+        });
+      }
+      if (seekTrack) {
+        seekTrack.addEventListener("pointerdown", (e) => {
+          theaterState.seeking = true;
+          clearHudTimer();
+          if (seekTrack.setPointerCapture) {
+            try { seekTrack.setPointerCapture(e.pointerId); } catch (_) {}
+          }
+          seekFromClientPoint(e.clientX, e.clientY);
+        });
+        seekTrack.addEventListener("pointermove", (e) => {
+          if (!theaterState.seeking) return;
+          seekFromClientPoint(e.clientX, e.clientY);
+        });
+        const finishSeek = () => {
+          if (!theaterState.seeking) return;
+          theaterState.seeking = false;
+          showHud(videoEl && !videoEl.paused ? 3000 : 0);
+        };
+        seekTrack.addEventListener("pointerup", finishSeek);
+        seekTrack.addEventListener("pointercancel", finishSeek);
+      }
+      if (btnToQuiz) {
+        btnToQuiz.addEventListener("click", () => {
+          closeTheater();
+          showScreen("start");
+        });
+      }
+
+      if (videoEl) {
+        videoEl.addEventListener("loadedmetadata", syncControls);
+        videoEl.addEventListener("timeupdate", syncControls);
+        videoEl.addEventListener("play", syncControls);
+        videoEl.addEventListener("pause", () => {
+          syncControls();
+          if (theaterState.open) showHud(0);
+        });
+        videoEl.addEventListener("volumechange", syncControls);
+      }
+
+      const handleViewportChange = () => {
+        if (theaterState.open) layoutTheater();
+      };
+      window.addEventListener("resize", handleViewportChange);
+      window.addEventListener("orientationchange", handleViewportChange);
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", handleViewportChange);
+        window.visualViewport.addEventListener("scroll", handleViewportChange);
+      }
+      window.addEventListener("popstate", () => {
+        if (theaterState.pendingBackPops > 0) {
+          theaterState.pendingBackPops -= 1;
+          return;
+        }
+        if (theaterState.open) {
+          closeTheater({ fromPopState: true });
+        }
+      });
+
+      return { openTheater, closeTheater, layoutTheater, syncControls, calcSeekRatio };
     }
 
     /* 初期化 */
@@ -1935,6 +2540,8 @@
       document.getElementById("ui-title").textContent = APP_CONFIG.title;
       document.getElementById("ui-lead").textContent = APP_CONFIG.lead;
       renderCharacter("start-char");
+
+      const theater = createTheaterController();
 
       document.querySelectorAll("[data-target]").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -1963,59 +2570,41 @@
 
       /* ハイブリッド対応：?mode=video で動画から開始、通常URLは診断スタートへ直行 */
       const videoEl = document.getElementById("intro-video-el");
-      const overlayEl = document.getElementById("btn-video-overlay-play");
-      const btnLandscape = document.getElementById("btn-video-landscape");
       const btnVideoToQuiz = document.getElementById("btn-video-to-quiz");
       const btnOpenVideo = document.getElementById("btn-open-video");
       const hintEl = document.getElementById("video-status-hint");
 
-      if (overlayEl) {
-        overlayEl.addEventListener("click", () => {
-          enterLandscapeAndPlay(videoEl, overlayEl);
-        });
-      }
-      if (btnLandscape) {
-        btnLandscape.addEventListener("click", () => {
-          enterLandscapeAndPlay(videoEl, overlayEl);
-        });
-      }
       if (btnOpenVideo) {
         btnOpenVideo.addEventListener("click", () => {
           showScreen("video");
+          theater.syncControls();
         });
       }
       if (btnVideoToQuiz) {
-        btnVideoToQuiz.addEventListener("click", async () => {
+        btnVideoToQuiz.addEventListener("click", () => {
+          theater.closeTheater();
           if (videoEl) { try { videoEl.pause(); } catch (_) {} }
-          await exitLandscapeFullscreen(videoEl);
           showScreen("start");
         });
       }
       if (videoEl) {
-        videoEl.addEventListener("play", () => {
-          if (overlayEl) overlayEl.classList.add("hidden");
-        });
-        videoEl.addEventListener("ended", async () => {
-          await exitLandscapeFullscreen(videoEl);
+        videoEl.addEventListener("ended", () => {
+          theater.closeTheater();
           if (btnVideoToQuiz) {
             btnVideoToQuiz.classList.add("highlight");
             btnVideoToQuiz.textContent = "動画終了！このまま「6問チェック」へ進む →";
           }
           if (hintEl) {
-            hintEl.textContent = "ご視聴ありがとうございました。下のボタンから6問チェックへお進みください。";
+            hintEl.textContent = "ご視聴ありがとうございました。下のボタンから縦画面の6問チェックへお進みください。";
           }
+          theater.syncControls();
         });
       }
-
-      document.addEventListener("fullscreenchange", () => {
-        if (!document.fullscreenElement && screen.orientation && screen.orientation.unlock) {
-          try { screen.orientation.unlock(); } catch (_) {}
-        }
-      });
 
       const params = new URLSearchParams(window.location.search);
       if (params.get("mode") === "video") {
         showScreen("video");
+        theater.syncControls();
       }
     })();
   </script>
