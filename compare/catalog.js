@@ -113,7 +113,7 @@ const catalog={
       "maker": "antigravity",
       "name": "DREAM SORT 〜ゆめいろクリスタル王国〜",
       "format": "色分けパズル",
-      "src": "https://aco-care.github.io/welfare-dx-90min/dream-sort/",
+      "src": "https://aco-care.github.io/welfare-dx-90min/dream-sort/?v=e7410d45",
       "external": true,
       "skin": "comic",
       "posterText": "DREAM SORT",
