@@ -181,3 +181,12 @@ dl{text-align:left;margin-top:8px}dt{font-size:14px;font-weight:800;margin:11px 
 
 .tabs button small{display:block;font-size:12px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
 .tabs:has(small) button{padding:5px 2px;font-size:clamp(11px,3vw,14px)}
+
+/* DREAM SORT の紹介カード。縦長の絵枠ではロゴとプリンセスを上下に配置。 */
+[data-work="dream-sort"] .type{left:4%;width:51%;top:42%;transform:translateY(-50%) rotate(-8deg);filter:drop-shadow(0 1px #100d15)}
+[data-work="dream-sort"] .actor{top:auto;bottom:2%;right:1%;width:44%;height:94%;object-fit:contain;object-position:center bottom;transform:rotate(3deg);filter:drop-shadow(1px 1px 0 #100d15)}
+@media(max-width:800px){
+ [data-work="dream-sort"] .type{top:4%;left:5%;width:90%;height:32%;object-fit:contain;transform:rotate(-8deg)}
+ [data-work="dream-sort"] .actor{bottom:1%;right:2%;width:88%;height:62%}
+ [data-work="dream-sort"] .status{top:auto;left:auto;bottom:9px;right:6px}
+}

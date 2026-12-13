@@ -119,8 +119,8 @@ const catalog={
       "src": "https://aco-care.github.io/welfare-dx-90min/dream-sort/?v=4edb4bc5",
       "external": true,
       "skin": "comic",
-      "posterText": "DREAM SORT",
-      "character": "dream-lumina.webp",
+      "wordmark": "dream-sort.svg",
+      "character": "dream-princess.webp",
       "tags": [
         "HTML",
         "CSS",

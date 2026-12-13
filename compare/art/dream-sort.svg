@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 440 244" width="440" height="244" role="img" aria-label="DREAM SORT" stroke="#100b1b" stroke-width="6.4" stroke-linejoin="round" stroke-linecap="round" fill-rule="evenodd">
+<title>DREAM SORT</title>
+<defs>
+ <path id="d" d="M6 18Q7 2 30 2C64 -1 82 18 78 54C74 88 45 109 13 104Q0 102 1 84ZM34 33L32 73C49 69 56 29 34 33Z"/>
+ <path id="r" d="M4 19Q5 0 40 2C80 2 89 43 60 63C71 78 86 94 69 104C55 113 43 95 32 76C33 94 30 108 14 106C3 105 -1 99 1 77ZM34 27L33 48C52 44 53 24 34 27Z"/>
+ <path id="e" d="M3 26C4 6 7 2 47 1C75 0 76 27 54 30L35 31L34 40Q67 35 66 51Q67 66 33 66L33 76C49 76 73 68 71 88C70 103 56 106 20 106Q0 106 1 86Z"/>
+ <path id="a" d="M2 85C5 59 20 16 31 6Q39 -2 53 2C70 6 86 70 84 92C82 111 57 113 54 88L32 90C27 114 -3 113 2 85ZM38 64L50 63L45 38Z"/>
+ <path id="m" d="M1 85C2 64 6 15 16 6C29 -7 44 20 52 42C61 22 72 -4 87 4C100 10 103 76 102 89C101 111 74 112 73 91L72 63C58 99 45 104 31 63L30 92C27 112 -1 112 1 85Z"/>
+ <path id="s" d="M6 77C15 61 32 92 46 76C51 68 1 64 4 35C7 8 43 -7 70 7C94 20 73 42 61 33C53 28 41 28 39 35C38 43 85 48 80 78C74 114 20 121 3 98Q-3 89 6 77Z"/>
+ <path id="o" d="M2 57C4 24 25 -3 55 2C85 6 96 35 88 68C81 98 61 116 33 110C9 105 -1 86 2 57ZM37 56C32 90 49 83 54 60C63 22 41 28 37 56Z"/>
+ <path id="t" d="M4 14Q11 0 65 2C105 2 98 40 62 36L61 94C60 116 24 117 25 93L27 36C7 42 -4 30 4 14Z"/>
+ <g id="up">
+  <use xlink:href="#d" transform="translate(10 19) rotate(-7 40 50)"/>
+  <use xlink:href="#r" transform="translate(87 11) rotate(-4 40 50)"/>
+  <use xlink:href="#e" transform="translate(162 6) rotate(2 36 50)"/>
+  <use xlink:href="#a" transform="translate(234 9) rotate(-2 42 50)"/>
+  <use xlink:href="#m" transform="translate(321 15) rotate(6 51 50)"/>
+ </g>
+ <g id="down">
+  <use xlink:href="#s" transform="translate(49 113) rotate(-5 40 55)"/>
+  <use xlink:href="#o" transform="translate(132 119) rotate(-3 45 55)"/>
+  <use xlink:href="#r" transform="translate(226 116) scale(1.08 1.055) rotate(4 40 50)"/>
+  <use xlink:href="#t" transform="translate(304 113) rotate(3 45 54)"/>
+ </g>
+ <path id="star" d="M0 -31Q5 -4 23 0Q5 4 0 30Q-5 4 -23 0Q-5 -4 0 -31Z"/>
+</defs>
+<g fill="#100b1b" stroke-width="10">
+ <use xlink:href="#up" transform="translate(3 7)"/>
+ <use xlink:href="#down" transform="translate(3 7)"/>
+</g>
+<use xlink:href="#up" fill="#ffed1d"/>
+<use xlink:href="#down" fill="#36f6f5"/>
+<path fill="none" stroke="#fff" stroke-width="5" d="M24 40Q24 30 40 30 M100 35Q100 24 119 24 M175 29Q176 19 196 19 M265 41Q272 22 278 21 M342 50Q347 22 353 23 M394 35L397 31 M66 148Q72 132 91 129 M154 155Q163 138 177 136 M244 138Q249 129 266 130 M321 132Q326 126 344 126"/>
+<use xlink:href="#star" fill="white" transform="translate(28 158) rotate(7) scale(.91)"/>
+<use xlink:href="#star" fill="#ffed1d" transform="translate(399 191) rotate(9)"/>
+</svg>
