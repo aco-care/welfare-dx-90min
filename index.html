@@ -3,50 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>自動化のその先を考える 6問チェック</title>
+  <title>なんのために90分空ける？｜福祉・介護DX見学会 6問チェック</title>
   <style>
     /* =====================================================================
-       【デザイン差し替えエリア（スマホ専用・縦スクロールインフォグラフィック設計）】
-       配色・フォント・角丸・余白はすべて以下のCSS変数に集約しています。
-       色味や雰囲気を変えたい場合は、ここを数行書き換えるだけで全体が変わります。
+       【デザイン差し替えエリア（スマホ専用・クレイアニメ風コミック＆ウェーブ設計）】
+       配色・フォント・角丸・影はすべて以下のCSS変数に集約しています。
        ===================================================================== */
     :root {
       /* ベース配色 */
-      --bg-page: #F5F2EB;            /* ページ全体の背景色（あたたかみのある生成り） */
-      --bg-card: #FFFFFF;            /* カード背景色 */
-      --bg-subtle: #EDE8DC;          /* 補助エリア背景色 */
-      --border-soft: #DCD5C5;        /* 淡い枠線 */
+      --bg-page: #FFF9EC;            /* ページ背景（あたたかいクリーム） */
+      --bg-card: #FFFFFF;            /* カード背景 */
+      --ink: #232A31;                /* コミック調のくっきり文字・枠線色 */
+      --ink-soft: #4A5560;           /* 補足本文 */
+      --ink-muted: #6C7782;          /* 小ラベル */
 
-      /* 文字色 */
-      --text-main: #1F262C;          /* 本文・見出し */
-      --text-sub: #4D5863;           /* 補足・説明文 */
-      --text-muted: #707B86;         /* 小さなラベル */
+      /* ポップ＆あたたかいカラーブロック配色 */
+      --sunny: #FFD95A;              /* ヒーロー・ワクワクの黄色 */
+      --sunny-soft: #FFF4CC;         /* やわらかいクリーム黄 */
+      --teal: #1E7A72;               /* 主役カード帯の深ミント */
+      --teal-dark: #145751;
+      --teal-soft: #E3F6F3;          /* 主役カード本文の背景 */
+      --coral: #E86A3E;              /* 2枚目カード・強調のコーラル */
+      --coral-dark: #B54924;
+      --coral-soft: #FFF0E6;         /* 2枚目カード本文の背景 */
+      --navy: #1B3B48;               /* 具体例ポスター帯の濃いネイビーティール */
+      --sky: #2D7EB3;                /* 補助アクセントのスカイブルー */
+      --sky-dark: #1D577D;
+      --honey: #FFE1B0;              /* フィナーレ帯のあたたかいハニー */
 
-      /* メイン・アクセント配色 */
-      --primary: #1F6B64;            /* 主役カラー（深緑） */
-      --primary-dark: #15514B;       /* 主役カラー濃 */
-      --primary-light: #E6F3F1;      /* 主役カラーの淡い背景 */
-      --secondary: #567B77;          /* 2枚目カード用アクセント */
-      --accent: #C75D2C;             /* 最下部「一言」枠の強調カラー（テラコッタ） */
-      --accent-light: #FEF2EC;       /* 強調カラーの淡い背景 */
-      --accent-border: #E59B76;      /* 強調枠の線 */
+      /* うまく働くと／狭くなると */
+      --good-accent: #1B7A68;
+      --good-bg: #FFFFFF;
+      --narrow-accent: #C75B26;
+      --narrow-bg: #FFF9F2;
 
-      /* 縦積みボックス配色（うまく働くと／狭くなると） */
-      --good-bg: #ECF7F4;            /* 「うまく働くと」背景 */
-      --good-label: #17615A;         /* 「うまく働くと」見出し・アクセント線 */
-      --narrow-bg: #FDF4E8;          /* 「狭くなると」背景 */
-      --narrow-label: #A6561D;       /* 「狭くなると」見出し・アクセント線 */
-
-      /* フォント・角丸・影・レイアウト幅（スマホ最適化） */
-      --font-sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
-      --radius-xl: 20px;
+      /* フォント・角丸・立体影 */
+      --font-sans: "Hiragino Maru Gothic ProN", "Hiragino Sans", -apple-system, BlinkMacSystemFont, "Yu Gothic UI", "Meiryo", sans-serif;
+      --radius-xl: 22px;
       --radius-lg: 16px;
-      --radius-md: 12px;
-      --radius-sm: 9px;
-      --shadow-card: 0 4px 16px rgba(31, 38, 44, 0.07);
-      --max-width: 480px;            /* スマホ縦画面フル幅＋PC閲覧時の中央スマホ枠 */
-      --page-pad-x: 14px;
-      --page-pad-y: 14px;
+      --radius-md: 13px;
+      --radius-sm: 10px;
+      --ink-border: 2.5px solid var(--ink);
+      --comic-shadow: 0 5px 0 rgba(35, 42, 49, 0.16);
+      --comic-shadow-strong: 0 6px 0 var(--ink);
+      --max-width: 480px;
     }
 
     * {
@@ -64,64 +64,91 @@
       padding: 0;
       min-height: 100%;
       background: var(--bg-page);
-      color: var(--text-main);
+      color: var(--ink);
       font-family: var(--font-sans);
-      line-height: 1.6;
+      line-height: 1.55;
     }
 
     body {
       display: flex;
       justify-content: center;
-      padding: var(--page-pad-y) var(--page-pad-x) calc(28px + env(safe-area-inset-bottom, 0px));
+      background-color: #EFE8D8;
     }
 
     #app {
       width: 100%;
       max-width: var(--max-width);
+      min-height: 100dvh;
+      background: var(--bg-page);
       display: flex;
       flex-direction: column;
+      position: relative;
+      overflow-x: clip;
+      box-shadow: 0 0 36px rgba(35, 42, 49, 0.1);
     }
 
-    /* 画面共通ユーティリティ */
     .screen {
       display: none;
       flex-direction: column;
       width: 100%;
+      min-height: 100dvh;
     }
     .screen.active {
       display: flex;
     }
 
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-xl);
-      box-shadow: var(--shadow-card);
+    /* 手作り感のあるうっすらドット背景パターン */
+    .dot-pattern-sunny {
+      background-color: var(--sunny);
+      background-image: radial-gradient(rgba(35, 42, 49, 0.08) 1.4px, transparent 1.4px);
+      background-size: 16px 16px;
+    }
+    .dot-pattern-navy {
+      background-color: var(--navy);
+      background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1.3px, transparent 1.3px);
+      background-size: 18px 18px;
     }
 
-    .btn-ghost {
-      background: transparent;
-      border: none;
-      color: var(--text-sub);
+    /* フル幅SVGウェーブつなぎ */
+    .wave-sep {
+      display: block;
+      width: 100%;
+      height: 32px;
+      margin-top: -2px;
+      margin-bottom: -2px;
+      line-height: 0;
+      flex-shrink: 0;
+    }
+    .wave-sep svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* 小さなゴーストボタン */
+    .pill-mini-btn {
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid var(--ink);
+      color: var(--ink);
       font-family: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      padding: 8px 10px;
-      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      min-height: 40px;
+      box-shadow: 0 2px 0 rgba(35, 42, 49, 0.18);
+      transition: transform 0.08s ease;
     }
-    .btn-ghost:hover, .btn-ghost:active {
-      background: var(--bg-subtle);
-      color: var(--text-main);
+    .pill-mini-btn:active {
+      transform: translateY(2px);
+      box-shadow: none;
     }
 
     /* =====================================================================
-       0. 導入動画画面（ネイティブ全画面を使わないブラウザ内・横長シアター再生）
-       ※Android Chrome の「全画面表示を終了するには…」案内による字幕被りを根本回避
+       0. 導入動画画面（クレイポスター付き＆ネイティブ全画面なしの横向き再生）
        ===================================================================== */
     html.theater-lock,
     html.theater-lock body {
@@ -130,23 +157,55 @@
     }
 
     #screen-video {
-      min-height: calc(100dvh - 36px);
-      justify-content: space-between;
-      gap: 16px;
+      background: var(--bg-page);
+      justify-content: flex-start;
     }
 
-    .video-header {
+    .video-hero-band {
+      padding: 18px 18px 20px;
       display: flex;
       flex-direction: column;
       gap: 6px;
-      padding: 4px 2px 0;
+    }
+
+    .kicker-sticker {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
+      color: var(--teal-dark);
+      font-size: 11.5px;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 999px;
+      box-shadow: 0 2px 0 rgba(35, 42, 49, 0.14);
+      letter-spacing: 0.02em;
+    }
+
+    .video-title {
+      font-size: 24px;
+      font-weight: 900;
+      margin: 2px 0 0;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .video-main-area {
+      padding: 16px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+      justify-content: space-between;
     }
 
     .video-stage {
-      background: #12171B;
+      background: #14191D;
+      border: 3px solid var(--ink);
       border-radius: var(--radius-xl);
       overflow: hidden;
-      box-shadow: 0 8px 24px rgba(18, 23, 27, 0.2);
+      box-shadow: 0 7px 0 rgba(35, 42, 49, 0.2);
       display: flex;
       flex-direction: column;
     }
@@ -196,16 +255,16 @@
       background: #080B0E;
     }
 
-    /* インライン時の再生オーバーレイ（1タップでブラウザ内横長シアター起動） */
+    /* インライン時の再生オーバーレイ */
     .video-play-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(11, 15, 18, 0.24) 0%, rgba(11, 15, 18, 0.66) 100%);
+      background: linear-gradient(180deg, rgba(11, 15, 18, 0.14) 0%, rgba(11, 15, 18, 0.62) 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 9px;
       border: none;
       width: 100%;
       height: 100%;
@@ -225,28 +284,33 @@
       width: 68px;
       height: 68px;
       border-radius: 50%;
-      background: rgba(31, 107, 100, 0.94);
-      border: 3px solid rgba(255, 255, 255, 0.92);
+      background: var(--coral);
+      border: 3px solid #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 26px;
       padding-left: 4px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      animation: gentlePop 2.2s ease-in-out infinite;
+    }
+    @keyframes gentlePop {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
     }
     .play-overlay-label {
-      font-size: 16px;
-      font-weight: 800;
+      font-size: 16.5px;
+      font-weight: 900;
       letter-spacing: 0.02em;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.72);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
     }
     .play-overlay-sub {
-      font-size: 12.5px;
-      font-weight: 600;
-      background: rgba(0, 0, 0, 0.62);
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(14, 19, 24, 0.72);
       padding: 4px 12px;
       border-radius: 999px;
-      color: #E8F3F1;
+      color: #FFF4CC;
     }
 
     /* ブラウザ内シアター専用カスタムHUD（再生開始時は即非表示／タップ時は上下の字幕・場面名を避けて中央寄りに集約） */
@@ -288,7 +352,6 @@
       pointer-events: none;
     }
 
-    /* 上下の字幕・場面名（上24%・下23%）にかぶらない中央フローティング操作パネル */
     .theater-center-dock {
       pointer-events: auto;
       width: min(448px, calc(100% - 28px));
@@ -326,12 +389,10 @@
       align-items: center;
       justify-content: center;
     }
-    .theater-skip-btn:active {
-      transform: scale(0.94);
-    }
+    .theater-skip-btn:active { transform: scale(0.94); }
     .theater-play-btn {
       pointer-events: auto;
-      background: rgba(31, 107, 100, 0.94);
+      background: rgba(30, 122, 114, 0.94);
       border: 2px solid rgba(255, 255, 255, 0.92);
       color: #FFFFFF;
       font-family: inherit;
@@ -346,9 +407,7 @@
       justify-content: center;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
     }
-    .theater-play-btn:active {
-      transform: scale(0.95);
-    }
+    .theater-play-btn:active { transform: scale(0.95); }
 
     .theater-seek-row {
       display: flex;
@@ -425,32 +484,25 @@
       min-height: 32px;
       white-space: nowrap;
     }
-    .theater-pill-btn:active {
-      background: rgba(255, 255, 255, 0.26);
-    }
+    .theater-pill-btn:active { background: rgba(255, 255, 255, 0.26); }
     .theater-pill-btn.cta {
-      background: var(--accent);
+      background: var(--coral);
       border-color: rgba(255, 255, 255, 0.42);
     }
 
     .video-stage-bar {
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: #182026;
-      color: #E6EDF2;
+      padding: 10px 12px;
+      background: #1C242A;
     }
     .btn-landscape-fs {
       width: 100%;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1.5px solid rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.13);
+      border: 1.5px solid rgba(255, 255, 255, 0.36);
       color: #FFFFFF;
       border-radius: var(--radius-md);
-      padding: 12px 14px;
+      padding: 11px 14px;
       font-family: inherit;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
@@ -458,78 +510,70 @@
       justify-content: center;
       gap: 8px;
     }
-    .btn-landscape-fs:active {
-      background: rgba(255, 255, 255, 0.24);
-    }
+    .btn-landscape-fs:active { background: rgba(255, 255, 255, 0.24); }
 
-    .video-info-card {
-      padding: 18px 16px;
+    .video-info-box {
+      background: #FFFFFF;
+      border: var(--ink-border);
+      border-radius: var(--radius-xl);
+      padding: 15px 16px;
+      box-shadow: var(--comic-shadow);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .video-hint {
-      font-size: 14.5px;
-      color: var(--text-sub);
+      font-size: 14px;
+      color: var(--ink-soft);
       margin: 0;
-      line-height: 1.65;
+      line-height: 1.6;
+      font-weight: 600;
     }
 
     .btn-primary-cta {
       width: 100%;
-      background: var(--primary);
+      background: var(--teal);
       color: #FFFFFF;
-      border: none;
-      border-radius: var(--radius-md);
-      padding: 17px 16px;
+      border: 2.5px solid var(--ink);
+      border-radius: var(--radius-lg);
+      padding: 16px 16px;
       font-family: inherit;
-      font-size: 17px;
-      font-weight: 800;
+      font-size: 16.5px;
+      font-weight: 900;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(31, 107, 100, 0.22);
-      transition: background 0.15s ease, transform 0.08s ease;
+      box-shadow: 0 5px 0 var(--teal-dark);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
     }
     .btn-primary-cta:active {
-      transform: scale(0.99);
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--teal-dark);
     }
     .btn-primary-cta.highlight {
-      background: var(--accent);
-      box-shadow: 0 5px 16px rgba(199, 93, 44, 0.34);
+      background: var(--coral);
+      box-shadow: 0 5px 0 var(--coral-dark);
+      animation: gentlePop 1.6s ease-in-out infinite;
     }
 
-    /* スマホを物理的に横向きにしたとき、シアター未起動でも動画を画面いっぱいに自動展開 */
+    /* スマホを物理的に横向きにしたとき */
     @media (orientation: landscape) and (max-height: 540px) {
-      body.in-video-mode {
-        padding: 0;
-        background: #080B0E;
-      }
-      body.in-video-mode #app {
-        max-width: 100%;
-      }
-      body.in-video-mode #screen-video {
-        min-height: 100dvh;
-        gap: 0;
-        background: #080B0E;
-      }
-      body.in-video-mode .video-header,
+      body.in-video-mode #app { max-width: 100%; }
+      body.in-video-mode #screen-video { background: #080B0E; }
+      body.in-video-mode .video-hero-band,
+      body.in-video-mode .wave-sep,
       body.in-video-mode .video-stage-bar,
-      body.in-video-mode .video-hint {
-        display: none;
-      }
-      body.in-video-mode .video-stage {
-        border-radius: 0;
-        box-shadow: none;
-        flex: 1;
-      }
+      body.in-video-mode .video-hint { display: none; }
+      body.in-video-mode .video-main-area { padding: 0; gap: 0; }
+      body.in-video-mode .video-stage { border: none; border-radius: 0; box-shadow: none; }
       body.in-video-mode .video-theater-root:not(.is-theater) {
         aspect-ratio: auto;
         height: calc(100dvh - 54px);
       }
-      body.in-video-mode .video-info-card {
+      body.in-video-mode .video-info-box {
         background: #141A1F;
         border: none;
         border-radius: 0;
+        box-shadow: none;
         padding: 7px 14px;
       }
       body.in-video-mode .btn-primary-cta {
@@ -539,790 +583,862 @@
     }
 
     /* =====================================================================
-       1. スタート画面（縦にゆとりよく伸びるスマホ設計）
+       1. スタート画面（1画面にキャラ・吹き出し・全ボタンが気持ちよく収まる！）
        ===================================================================== */
     #screen-start {
-      min-height: calc(100dvh - 36px);
+      background: var(--teal-soft);
+      justify-content: flex-start;
     }
 
-    .start-card {
-      padding: 24px 18px 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      flex: 1;
-      justify-content: space-between;
-    }
-
-    .start-hero {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 12px;
-    }
-
-    .char-box-lg {
-      width: 92px;
-      height: 92px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--primary-light);
-      border: 3px solid var(--bg-card);
-      box-shadow: 0 4px 14px rgba(31, 107, 100, 0.16);
-      border-radius: 50%;
-      overflow: hidden;
-    }
-    .char-box-lg img, .char-box-lg svg {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .start-kicker {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--primary);
-      letter-spacing: 0.04em;
-      margin-bottom: 4px;
-    }
-
-    .start-title {
-      font-size: 25px;
-      font-weight: 900;
-      margin: 0;
-      line-height: 1.28;
-      letter-spacing: -0.01em;
-    }
-
-    .start-meta {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-sub);
-    }
-    .meta-pill {
-      background: var(--bg-subtle);
-      padding: 5px 12px;
-      border-radius: 999px;
-    }
-
-    .start-lead {
-      font-size: 16px;
-      color: var(--text-main);
-      margin: 0;
-      line-height: 1.75;
-      background: #FAF8F3;
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-md);
-      padding: 15px 16px;
-    }
-
-    .pre-section {
-      border-top: 1px solid var(--border-soft);
-      padding-top: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .pre-label {
-      font-size: 17px;
-      font-weight: 800;
-      margin: 0;
-      line-height: 1.4;
-    }
-    .pre-note {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin: 0 0 4px;
-      line-height: 1.5;
-    }
-
-    /* 横並びをやめて縦に伸びる大きなタップボタンへ */
-    .pre-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .pre-btn {
-      width: 100%;
-      background: var(--primary);
-      color: #FFFFFF;
-      border: none;
-      border-radius: var(--radius-md);
-      padding: 17px 18px;
-      font-family: inherit;
-      font-size: 17px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 3px 10px rgba(31, 107, 100, 0.16);
-      transition: transform 0.08s ease, background 0.12s ease;
-    }
-    .pre-btn::after {
-      content: "→";
-      font-size: 18px;
-      opacity: 0.9;
-    }
-    .pre-btn:active {
-      transform: scale(0.985);
-      background: var(--primary-dark);
-    }
-
-    .skip-btn {
-      margin-top: 2px;
-      width: 100%;
-      background: var(--bg-subtle);
-      color: var(--text-main);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-md);
-      padding: 15px 16px;
-      font-family: inherit;
-      font-size: 15.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .skip-btn:active {
-      background: var(--border-soft);
-    }
-
-    .video-link-bar {
-      display: flex;
-      justify-content: center;
-      padding-top: 14px;
-      border-top: 1px dashed var(--border-soft);
-    }
-    .btn-video-link {
-      width: 100%;
-      background: var(--primary-light);
-      border: 1.5px solid var(--primary);
-      color: var(--primary-dark);
-      font-family: inherit;
-      font-size: 15.5px;
-      font-weight: 800;
-      padding: 14px 16px;
-      border-radius: var(--radius-md);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-    .btn-video-link:active {
-      background: #D6ECE8;
-    }
-
-    /* =====================================================================
-       2. 質問画面（Q1〜Q6：縦にゆとりよく伸び、大きな文字・押しやすいカード）
-       ===================================================================== */
-    #screen-question {
-      min-height: calc(100dvh - 36px);
-      display: none;
-    }
-    #screen-question.active {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .q-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-
-    .q-counter {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--primary);
-      background: var(--primary-light);
-      padding: 5px 14px;
-      border-radius: 999px;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 8px;
-      background: var(--bg-subtle);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 16px;
-    }
-    .progress-fill {
-      height: 100%;
-      background: var(--primary);
-      border-radius: 999px;
-      transition: width 0.22s ease;
-    }
-
-    .q-card {
-      padding: 22px 18px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      flex: 1;
-    }
-
-    .q-axis {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--primary);
-      background: var(--primary-light);
-      align-self: flex-start;
-      padding: 5px 13px;
-      border-radius: 999px;
-    }
-
-    .q-text {
-      font-size: 20px;
-      font-weight: 800;
-      margin: 0;
-      line-height: 1.5;
-      color: var(--text-main);
-    }
-
-    .q-bridge {
-      font-size: 13.5px;
-      color: var(--text-sub);
-      background: #F6F3EC;
-      border-left: 3px solid var(--primary);
-      padding: 10px 12px;
-      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-      margin: 0;
-      line-height: 1.55;
-    }
-
-    .options-list {
+    .start-hero-band {
+      padding: 16px 16px 18px;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      margin-top: 4px;
-      flex: 1;
-      justify-content: center;
     }
 
-    .opt-btn {
-      width: 100%;
-      min-height: 74px;
-      text-align: left;
-      background: var(--bg-card);
-      border: 2px solid var(--border-soft);
-      border-radius: var(--radius-lg);
-      padding: 18px 16px;
-      font-family: inherit;
-      font-size: 16.5px;
-      font-weight: 700;
-      color: var(--text-main);
-      line-height: 1.5;
-      cursor: pointer;
+    .start-top-row {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       gap: 13px;
-      box-shadow: 0 2px 6px rgba(31, 38, 44, 0.04);
-      transition: border-color 0.1s ease, background-color 0.1s ease, transform 0.06s ease;
-    }
-    .opt-btn:hover {
-      border-color: var(--primary);
-      background: var(--primary-light);
-    }
-    .opt-btn:active, .opt-btn.selected {
-      border-color: var(--primary);
-      background: var(--primary-light);
-      transform: scale(0.985);
     }
 
-    .opt-badge {
+    .char-sticker {
+      width: 80px;
+      height: 80px;
       flex-shrink: 0;
-      width: 30px;
-      height: 30px;
       border-radius: 50%;
-      background: var(--bg-subtle);
-      color: var(--text-sub);
-      font-size: 14px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 1px;
-    }
-    .opt-btn.selected .opt-badge {
-      background: var(--primary);
-      color: #FFFFFF;
-    }
-
-    .q-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 14px;
-      padding: 0 4px;
-    }
-    .q-footer-hint {
-      font-size: 13px;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    /* =====================================================================
-       3. 結果画面（スマホ専用・下に降りていく縦長インフォグラフィック設計）
-       ===================================================================== */
-    .res-shell {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-      padding-bottom: 16px;
-    }
-
-    .res-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-      gap: 8px;
-    }
-
-    .res-context-pill {
-      font-size: 13px;
-      color: var(--primary-dark);
-      background: var(--primary-light);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-weight: 800;
-    }
-
-    .res-actions {
-      display: flex;
-      gap: 4px;
-    }
-
-    /* インフォグラフィック縦つなぎ矢印コネクタ */
-    .flow-connector {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 6px 0;
-      user-select: none;
-    }
-    .flow-line {
-      width: 3px;
-      height: 16px;
-      background: var(--border-soft);
-      border-radius: 999px;
-    }
-    .flow-arrow {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--bg-card);
-      border: 2px solid var(--border-soft);
-      color: var(--primary);
-      font-size: 14px;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: -2px 0;
-    }
-
-    /* HERO：キャラ＋今回の2つの窓（縦中央揃え） */
-    .res-hero {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-xl);
-      box-shadow: var(--shadow-card);
-      padding: 24px 20px 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 12px;
-    }
-
-    .char-box-res {
-      width: 92px;
-      height: 92px;
-      border-radius: 50%;
-      background: var(--primary-light);
-      border: 3px solid #FFFFFF;
-      box-shadow: 0 5px 16px rgba(31, 107, 100, 0.18);
+      background: #FFFFFF;
+      border: 3px solid var(--ink);
+      box-shadow: 0 5px 0 rgba(35, 42, 49, 0.2);
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      transform: rotate(-3deg);
     }
-    .char-box-res img, .char-box-res svg {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .res-hero-kicker {
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--primary);
-      letter-spacing: 0.06em;
-      background: var(--primary-light);
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-
-    .res-why-text {
-      font-size: 18.5px;
-      font-weight: 800;
-      color: var(--text-main);
-      margin: 0;
-      line-height: 1.55;
-    }
-    .res-why-highlight {
-      color: var(--primary-dark);
-      background: var(--primary-light);
-      padding: 1px 7px;
-      border-radius: 6px;
-      display: inline-block;
-    }
-
-    .scroll-cue {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    /* セクション共通ステップ見出し */
-    .step-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-    .step-num {
-      flex-shrink: 0;
-      background: var(--primary);
-      color: #FFFFFF;
-      font-size: 12px;
-      font-weight: 900;
-      letter-spacing: 0.05em;
-      padding: 4px 11px;
-      border-radius: 999px;
-    }
-    .step-num.secondary {
-      background: var(--secondary);
-    }
-    .step-num.future {
-      background: #2C6B8A;
-    }
-    .step-num.final {
-      background: var(--accent);
-    }
-    .step-sublabel {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--text-sub);
-    }
-
-    /* STEP 01 & 02：理論カード（完全縦積み・横並びゼロ） */
-    .theory-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-xl);
-      padding: 22px 18px 20px;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .theory-card.primary-card {
-      border-top: 6px solid var(--primary);
-    }
-    .theory-card.secondary-card {
-      border-top: 6px solid var(--secondary);
-    }
-
-    .tc-head {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .tc-title {
-      font-size: 22px;
-      font-weight: 900;
-      color: var(--text-main);
-      margin: 0;
-      line-height: 1.35;
-    }
-
-    .tc-theory {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--primary-dark);
-      background: var(--primary-light);
-      padding: 4px 12px;
-      border-radius: 6px;
-    }
-
-    .tc-desc {
-      font-size: 16px;
-      color: var(--text-sub);
-      margin: 0;
-      line-height: 1.72;
-    }
-
-    /* 「うまく働くと」「狭くなると」を横並びにせず縦に積む */
-    .tc-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 4px;
-    }
-
-    .tc-col {
-      border-radius: var(--radius-md);
-      padding: 16px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .tc-col.good {
-      background: var(--good-bg);
-      border-left: 5px solid var(--good-label);
-    }
-    .tc-col.narrow {
-      background: var(--narrow-bg);
-      border-left: 5px solid var(--narrow-label);
-    }
-
-    .tc-col-label {
-      font-size: 14px;
-      font-weight: 900;
-      letter-spacing: 0.02em;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .tc-col.good .tc-col-label { color: var(--good-label); }
-    .tc-col.narrow .tc-col-label { color: var(--narrow-label); }
-
-    .tc-col-body {
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--text-main);
-      margin: 0;
-      line-height: 1.65;
-    }
-
-    .tc-divider {
-      text-align: center;
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--text-muted);
-      letter-spacing: 0.04em;
-      margin: -2px 0;
-    }
-
-    /* STEP 03：自動化の先の具体例（イラストをフル幅でドーンと縦積み表示） */
-    .example-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-top: 6px solid #2C6B8A;
-      border-radius: var(--radius-xl);
-      padding: 22px 18px 20px;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .example-visual-btn {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      padding: 0;
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      background: var(--bg-subtle);
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(31, 38, 44, 0.12);
-    }
-    .example-visual-btn img {
+    .char-sticker img, .char-sticker svg {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-    .example-visual-btn::after {
-      content: "タップで拡大";
-      position: absolute;
-      right: 10px;
-      bottom: 10px;
-      background: rgba(18, 23, 27, 0.78);
-      color: #FFFFFF;
-      font-size: 12.5px;
+
+    .start-head-col {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .start-title {
+      font-size: 22px;
+      font-weight: 900;
+      margin: 0;
+      line-height: 1.24;
+      letter-spacing: -0.01em;
+    }
+
+    .start-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 2px;
+    }
+    .mini-chip {
+      font-size: 11px;
       font-weight: 800;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid var(--ink);
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: var(--ink);
+    }
+
+    /* キャラの吹き出し風リード（コンパクトに4行以内） */
+    .speech-lead {
+      position: relative;
+      background: #FFFFFF;
+      border: var(--ink-border);
+      border-radius: var(--radius-lg);
+      padding: 11px 14px;
+      font-size: 13.8px;
+      font-weight: 700;
+      line-height: 1.54;
+      color: var(--ink);
+      margin: 0;
+      box-shadow: 0 4px 0 rgba(35, 42, 49, 0.14);
+    }
+    .speech-lead::before {
+      content: "";
+      position: absolute;
+      top: -11px;
+      left: 34px;
+      width: 16px;
+      height: 16px;
+      background: #FFFFFF;
+      border-top: 2.5px solid var(--ink);
+      border-left: 2.5px solid var(--ink);
+      transform: rotate(45deg);
+    }
+
+    /* ウェーブ下：そのまま目に入るスタート操作エリア */
+    .start-action-band {
+      flex: 1;
+      padding: 12px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .start-cta-card {
+      background: #FFFFFF;
+      border: 2.5px solid var(--ink);
+      border-radius: var(--radius-xl);
+      padding: 18px 16px;
+      box-shadow: 0 5px 0 rgba(35, 42, 49, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: center;
+    }
+    .start-cta-note {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink-soft);
+      margin: 0;
+      line-height: 1.55;
+    }
+    .btn-start-main {
+      width: 100%;
+      background: var(--coral);
+      color: #FFFFFF;
+      border: 3px solid var(--ink);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      font-family: inherit;
+      font-size: 18.5px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 0 var(--coral-dark);
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .btn-start-main:active {
+      transform: translateY(3px);
+      box-shadow: 0 3px 0 var(--coral-dark);
+    }
+
+    .btn-video-link {
+      width: 100%;
+      background: var(--sunny-soft);
+      border: 2.5px solid var(--ink);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 900;
+      padding: 13px 14px;
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: 0 4px 0 rgba(35, 42, 49, 0.16);
+      transition: transform 0.08s ease;
+    }
+    .btn-video-link:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 rgba(35, 42, 49, 0.16);
+    }
+
+    /* =====================================================================
+       2. 質問画面（Q1〜Q6：問ごとに色が変わるボードゲーム風・無駄な余白ゼロ！）
+       ===================================================================== */
+    #screen-question {
+      padding: 12px 14px calc(18px + env(safe-area-inset-bottom, 0px));
+      transition: background-color 0.28s ease;
+      background-image: radial-gradient(rgba(35, 42, 49, 0.07) 1.3px, transparent 1.3px);
+      background-size: 16px 16px;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    #screen-question[data-q-theme="0"] { background-color: #FFE07D; }
+    #screen-question[data-q-theme="1"] { background-color: #FFB08E; }
+    #screen-question[data-q-theme="2"] { background-color: #8DE0D5; }
+    #screen-question[data-q-theme="3"] { background-color: #9BD1F8; }
+    #screen-question[data-q-theme="4"] { background-color: #FFC680; }
+    #screen-question[data-q-theme="5"] { background-color: #8FE0B4; }
+
+    .q-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* 6ステップのすごろく風ドット進行バー */
+    .q-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid var(--ink);
+      padding: 5px 10px;
+      border-radius: 999px;
+      box-shadow: 0 2px 0 rgba(35, 42, 49, 0.14);
+    }
+    .q-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #D8D2C5;
+      border: 1.5px solid var(--ink);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .q-dot.done {
+      background: var(--teal);
+    }
+    .q-dot.current {
+      background: var(--coral);
+      transform: scale(1.32);
+    }
+    .q-count-txt {
+      font-size: 12px;
+      font-weight: 900;
+      margin-left: 4px;
+      color: var(--ink);
+    }
+
+    /* コミック吹き出し風の質問ボックス */
+    .q-bubble-card {
+      position: relative;
+      background: #FFFFFF;
+      border: 3px solid var(--ink);
+      border-radius: var(--radius-xl);
+      padding: 13px 14px 12px;
+      box-shadow: 0 5px 0 rgba(35, 42, 49, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .q-axis {
+      align-self: flex-start;
+      font-size: 12px;
+      font-weight: 900;
+      color: #FFFFFF;
+      background: var(--ink);
+      padding: 3px 11px;
+      border-radius: 999px;
+      transform: rotate(-1deg);
+    }
+
+    .q-text {
+      font-size: 17.5px;
+      font-weight: 900;
+      margin: 0;
+      line-height: 1.42;
+      color: var(--ink);
+    }
+
+    .q-bridge {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      background: var(--sunny-soft);
+      border: 1.5px dashed var(--ink);
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* 回答欄：下の空間を無駄なく均等に使う立体タップカード4枚 */
+    .options-list {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      justify-content: stretch;
+    }
+
+    .opt-btn {
+      flex: 1;
+      min-height: 58px;
+      max-height: 108px;
+      width: 100%;
+      text-align: left;
+      background: #FFFFFF;
+      border: 2.5px solid var(--ink);
+      border-radius: var(--radius-lg);
+      padding: 11px 13px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.42;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 5px 0 rgba(35, 42, 49, 0.22);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
+    }
+    .opt-btn:active,
+    .opt-btn.selected {
+      background: var(--sunny-soft);
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(35, 42, 49, 0.22);
+    }
+
+    .opt-badge {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 0 rgba(35, 42, 49, 0.2);
+    }
+    .opt-btn[data-opt-idx="0"] .opt-badge { background: #E86A3E; }
+    .opt-btn[data-opt-idx="1"] .opt-badge { background: #1E7A72; }
+    .opt-btn[data-opt-idx="2"] .opt-badge { background: #2D7EB3; }
+    .opt-btn[data-opt-idx="3"] .opt-badge { background: #D4901A; }
+
+    .q-tap-note {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: rgba(35, 42, 49, 0.72);
+      margin-top: 2px;
+    }
+
+    /* =====================================================================
+       3. 診断結果画面（流れるフル幅カラー帯＋ウェーブ＋重なりステッカーの絵巻インフォグラフィック）
+       ===================================================================== */
+    #screen-result {
+      background: var(--bg-page);
+    }
+
+    .res-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+
+    /* BAND 0：ヒーロー（コンパクトにまとめ、画面下にBAND 1の波＆01バッジを必ず覗かせる！） */
+    .res-hero-band {
+      padding: 12px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      position: relative;
+    }
+
+    .res-topbar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .res-context-pill {
+      font-size: 11.5px;
+      font-weight: 900;
+      color: var(--ink);
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .res-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .res-char-wrap {
+      position: relative;
+      margin-top: 2px;
+    }
+    .char-box-res {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 3px solid var(--ink);
+      box-shadow: 0 6px 0 rgba(35, 42, 49, 0.22);
+      overflow: hidden;
+      transform: rotate(-3deg);
+    }
+    .char-box-res img, .char-box-res svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-speech-tag {
+      display: inline-block;
+      background: var(--ink);
+      color: var(--sunny);
+      font-size: 12.5px;
+      font-weight: 900;
+      padding: 4px 13px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-windows-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 2px 0;
+    }
+    .window-sticker {
+      font-size: 17px;
+      font-weight: 900;
+      color: #FFFFFF;
+      padding: 7px 14px;
+      border-radius: var(--radius-md);
+      border: 2.5px solid var(--ink);
+      box-shadow: 0 4px 0 rgba(35, 42, 49, 0.24);
+    }
+    .window-sticker.w1 {
+      background: var(--teal);
+      transform: rotate(-1.5deg);
+    }
+    .window-sticker.w2 {
+      background: var(--coral);
+      transform: rotate(1.5deg);
+    }
+    .window-x {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .res-hero-sub {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.48;
+      max-width: 340px;
+    }
+
+    /* 共通チャプター帯 */
+    .chapter-head-band {
+      padding: 20px 18px 18px;
+      color: #FFFFFF;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .chapter-head-band.theme-teal { background: var(--teal); }
+    .chapter-head-band.theme-coral { background: var(--coral); }
+
+    .chapter-stamp-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .chapter-num-circle {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--sunny);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      font-size: 18px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 0 rgba(35, 42, 49, 0.3);
+      transform: rotate(-6deg);
+    }
+    .chapter-kicker {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #FFF4CC;
+      letter-spacing: 0.03em;
+    }
+
+    .chapter-title {
+      font-size: 23px;
+      font-weight: 900;
+      margin: 0;
+      line-height: 1.32;
+      color: #FFFFFF;
+      text-shadow: 0 2px 0 rgba(35, 42, 49, 0.22);
+    }
+
+    .theory-sticker {
+      align-self: flex-start;
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      font-size: 13px;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 8px;
+      box-shadow: 0 3px 0 rgba(35, 42, 49, 0.24);
+      transform: rotate(-1deg);
+    }
+
+    /* チャプター本文帯（縦にスッと流れるコントラスト） */
+    .chapter-body-band {
+      padding: 18px 16px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .chapter-body-band.body-teal { background: var(--teal-soft); }
+    .chapter-body-band.body-coral { background: var(--coral-soft); }
+
+    .chapter-desc-bubble {
+      background: rgba(255, 255, 255, 0.84);
+      border: 2px dashed rgba(35, 42, 49, 0.38);
+      border-radius: var(--radius-lg);
+      padding: 13px 15px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    /* 「うまく働くと」→「狭くなると」縦積みコミック・コントラストカード */
+    .contrast-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contrast-card {
+      border: 2.5px solid var(--ink);
+      border-radius: var(--radius-lg);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      box-shadow: 0 5px 0 rgba(35, 42, 49, 0.14);
+    }
+    .contrast-card.is-good {
+      background: var(--good-bg);
+      border-left: 8px solid var(--good-accent);
+    }
+    .contrast-card.is-narrow {
+      background: var(--narrow-bg);
+      border-left: 8px solid var(--narrow-accent);
+    }
+
+    .contrast-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .contrast-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .contrast-card.is-good .contrast-icon { background: var(--good-accent); }
+    .contrast-card.is-narrow .contrast-icon { background: var(--narrow-accent); }
+
+    .contrast-label {
+      font-size: 15px;
+      font-weight: 900;
+    }
+    .contrast-card.is-good .contrast-label { color: var(--good-accent); }
+    .contrast-card.is-narrow .contrast-label { color: var(--narrow-accent); }
+
+    .contrast-body {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.62;
+    }
+
+    .contrast-turn {
+      align-self: center;
+      background: var(--sunny-soft);
+      border: 2px solid var(--ink);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 900;
+      padding: 3px 13px;
+      border-radius: 999px;
+      transform: rotate(1deg);
+    }
+
+    /* BAND 3：自動化の先の具体例（濃いストーリーブック背景＋ポラロイド風クレイポスター！） */
+    .future-band {
+      padding: 24px 18px 30px;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .future-ribbon {
+      align-self: flex-start;
+      background: var(--sunny);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      font-size: 13.5px;
+      font-weight: 900;
+      padding: 5px 14px;
+      border-radius: 999px;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.34);
+      transform: rotate(-1.5deg);
+    }
+
+    .poster-frame-btn {
+      position: relative;
+      width: 100%;
+      padding: 8px 8px 12px;
+      background: #FFFFFF;
+      border: 3px solid var(--ink);
+      border-radius: var(--radius-xl);
+      box-shadow: 0 9px 0 rgba(0, 0, 0, 0.32);
+      cursor: pointer;
+      transform: rotate(-0.8deg);
+      transition: transform 0.14s ease;
+    }
+    .poster-frame-btn:active {
+      transform: rotate(0deg) scale(0.985);
+    }
+    .poster-frame-btn img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+    }
+    .poster-zoom-chip {
+      position: absolute;
+      right: 16px;
+      bottom: 20px;
+      background: rgba(20, 26, 31, 0.85);
+      border: 1.5px solid #FFFFFF;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 900;
       padding: 5px 11px;
       border-radius: 999px;
-      line-height: 1.2;
     }
 
-    .example-title {
-      font-size: 20.5px;
+    .future-title {
+      font-size: 21px;
       font-weight: 900;
-      color: var(--text-main);
+      color: var(--sunny);
       margin: 2px 0 0;
-      line-height: 1.4;
+      line-height: 1.38;
     }
 
-    .example-body {
-      font-size: 16px;
-      color: var(--text-sub);
+    .future-body {
+      font-size: 15.8px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.94);
       margin: 0;
-      line-height: 1.75;
+      line-height: 1.72;
     }
 
-    /* STEP 04：最下部・最も目立つ「質疑で聞いてみたい一言」 */
-    .takeaway-box {
-      background: var(--accent-light);
-      border: 2.5px solid var(--accent);
+    /* BAND 4：フィナーレ（大きな吹き出し一言＋下部アクション） */
+    .final-band {
+      background: var(--honey);
+      padding: 24px 16px calc(28px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .final-stamp {
+      align-self: center;
+      background: var(--coral);
+      color: #FFFFFF;
+      border: 2.5px solid var(--ink);
+      font-size: 13.5px;
+      font-weight: 900;
+      padding: 5px 16px;
+      border-radius: 999px;
+      box-shadow: 0 4px 0 var(--coral-dark);
+      transform: rotate(1deg);
+    }
+
+    .takeaway-bubble {
+      position: relative;
+      background: #FFFFFF;
+      border: 3px solid var(--ink);
       border-radius: var(--radius-xl);
-      padding: 24px 20px 22px;
-      box-shadow: 0 6px 20px rgba(199, 93, 44, 0.14);
+      padding: 24px 18px 20px;
+      box-shadow: 0 7px 0 var(--coral);
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    .takeaway-text {
+    .quote-mark {
+      position: absolute;
+      top: -16px;
+      left: 16px;
+      background: var(--sunny);
+      border: 2.5px solid var(--ink);
+      color: var(--ink);
       font-size: 20px;
       font-weight: 900;
-      color: var(--text-main);
-      margin: 0;
-      line-height: 1.6;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .takeaway-note {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--accent);
-      margin: 0;
+    .takeaway-text {
+      font-size: 19.5px;
+      font-weight: 900;
+      color: var(--ink);
+      margin: 4px 0 0;
+      line-height: 1.58;
     }
 
-    /* 結果下部の大きな操作ボタン群 */
+    .screenshot-sticker {
+      align-self: flex-end;
+      background: var(--sunny-soft);
+      border: 2px solid var(--ink);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 900;
+      padding: 4px 11px;
+      border-radius: 999px;
+      transform: rotate(-1.5deg);
+    }
+
     .res-bottom-actions {
-      margin-top: 20px;
+      margin-top: 6px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
     .res-action-btn {
       width: 100%;
-      background: var(--bg-card);
-      border: 1.5px solid var(--border-soft);
-      color: var(--text-main);
-      border-radius: var(--radius-md);
-      padding: 15px 16px;
+      background: #FFFFFF;
+      border: 2.5px solid var(--ink);
+      color: var(--ink);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
       font-family: inherit;
-      font-size: 15.5px;
-      font-weight: 800;
+      font-size: 15px;
+      font-weight: 900;
       cursor: pointer;
+      box-shadow: 0 4px 0 rgba(35, 42, 49, 0.2);
+      transition: transform 0.08s ease;
     }
     .res-action-btn:active {
-      background: var(--bg-subtle);
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 rgba(35, 42, 49, 0.2);
     }
     .res-action-btn.video-btn {
-      background: var(--primary-light);
-      border-color: var(--primary);
-      color: var(--primary-dark);
+      background: var(--teal);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 var(--teal-dark);
     }
 
-    /* 平坦判定時も完全縦積みインフォグラフィック */
-    .flat-section-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-top: 6px solid var(--primary);
-      border-radius: var(--radius-xl);
-      padding: 22px 18px 20px;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .flat-stack {
+    /* 平坦判定時の4窓コミックカード＆4ポスター */
+    .flat-cards-stack {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
-    .flat-item {
-      background: #FAF8F3;
-      border: 1px solid var(--border-soft);
-      border-left: 5px solid var(--primary);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
+    .flat-comic-item {
+      background: #FFFFFF;
+      border: 2.5px solid var(--ink);
+      border-left: 8px solid var(--teal);
+      border-radius: var(--radius-lg);
+      padding: 14px 15px;
+      box-shadow: 0 4px 0 rgba(35, 42, 49, 0.14);
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
+    .flat-comic-item:nth-child(2) { border-left-color: var(--coral); }
+    .flat-comic-item:nth-child(3) { border-left-color: var(--sky); }
+    .flat-comic-item:nth-child(4) { border-left-color: #D4901A; }
     .flat-item-name {
-      font-size: 17.5px;
+      font-size: 17px;
       font-weight: 900;
-      color: var(--primary-dark);
+      color: var(--ink);
     }
     .flat-item-desc {
-      font-size: 15px;
-      color: var(--text-sub);
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
       margin: 0;
-      line-height: 1.6;
+      line-height: 1.55;
     }
 
-    .flat-examples-stack {
+    .flat-posters-stack {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      margin-top: 4px;
+      gap: 16px;
     }
-    .flat-ex-card {
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      background: #FAF8F3;
-      padding: 0;
+    .flat-poster-btn {
+      width: 100%;
+      padding: 8px 8px 12px;
+      background: #FFFFFF;
+      border: 3px solid var(--ink);
+      border-radius: var(--radius-xl);
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.28);
       text-align: left;
       cursor: pointer;
       font-family: inherit;
       display: flex;
       flex-direction: column;
+      gap: 8px;
     }
-    .flat-ex-card img {
+    .flat-poster-btn img {
       width: 100%;
       aspect-ratio: 4 / 3;
       object-fit: cover;
+      border-radius: 12px;
       display: block;
     }
-    .flat-ex-caption {
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+    .flat-poster-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--ink);
+      padding: 0 6px;
     }
-    .flat-ex-title {
-      font-size: 16.5px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-    .flat-ex-tap {
+    .flat-poster-tap {
       font-size: 12.5px;
-      font-weight: 700;
-      color: var(--primary);
+      font-weight: 800;
+      color: var(--teal);
+      padding: 0 6px;
     }
 
     /* イラスト拡大モーダル */
@@ -1340,13 +1456,14 @@
       display: flex;
     }
     .zoom-card {
-      background: var(--bg-card);
+      background: #FFFFFF;
+      border: 3px solid var(--ink);
       border-radius: var(--radius-xl);
       max-width: 460px;
       width: 100%;
       max-height: 92dvh;
       overflow-y: auto;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
     }
     .zoom-card img {
       width: 100%;
@@ -1367,186 +1484,193 @@
     }
     .zoom-body {
       font-size: 15.5px;
-      color: var(--text-sub);
+      font-weight: 600;
+      color: var(--ink-soft);
       margin: 0;
       line-height: 1.7;
     }
     .zoom-close {
       margin-top: 6px;
       width: 100%;
-      background: var(--primary);
+      background: var(--teal);
       color: #FFFFFF;
-      border: none;
+      border: 2.5px solid var(--ink);
       border-radius: var(--radius-md);
-      padding: 14px 16px;
+      padding: 13px 16px;
       font-family: inherit;
-      font-size: 16px;
-      font-weight: 800;
+      font-size: 15.5px;
+      font-weight: 900;
       cursor: pointer;
+      box-shadow: 0 4px 0 var(--teal-dark);
     }
   </style>
 </head>
 <body>
   <main id="app" aria-live="polite">
-    <!-- 0. 導入動画画面（?mode=video でスマホ1台完結／ブラウザ内・横長シアター再生） -->
+    <!-- 0. 導入動画画面（?mode=video でスマホ1台完結／クレイポスター＋中央HUDシアター） -->
     <section id="screen-video" class="screen" aria-label="導入動画">
-      <div class="video-header">
-        <div class="start-kicker">福祉・介護DX見学会｜導入動画（約1分17秒）</div>
-        <h1 class="start-title" style="font-size:23px;">なんのために90分空ける？</h1>
+      <div class="video-hero-band dot-pattern-sunny">
+        <span class="kicker-sticker">福祉・介護DX見学会｜導入動画（約1分17秒）</span>
+        <h1 class="video-title">なんのために90分空ける？</h1>
+      </div>
+      <div class="wave-sep" aria-hidden="true" style="background:var(--bg-page);">
+        <svg viewBox="0 0 480 30" preserveAspectRatio="none"><path d="M0,0 L480,0 L480,10 Q360,34 240,14 T0,18 Z" fill="#FFD95A"/></svg>
       </div>
 
-      <div class="video-stage">
-        <div class="video-theater-root" id="video-theater-root">
-          <div class="video-theater-stage" id="video-theater-stage">
-            <video
-              id="intro-video-el"
-              playsinline
-              webkit-playsinline
-              preload="metadata"
-              controlsList="nofullscreen"
-              disablePictureInPicture
-            >
-              <source src="./intro_video.mp4?v=theater77#t=0.001" type="video/mp4" />
-              お使いのブラウザは動画再生に対応していません。
-            </video>
+      <div class="video-main-area">
+        <div class="video-stage">
+          <div class="video-theater-root" id="video-theater-root">
+            <div class="video-theater-stage" id="video-theater-stage">
+              <video
+                id="intro-video-el"
+                playsinline
+                webkit-playsinline
+                preload="metadata"
+                poster="data:image/webp;base64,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"
+                controlsList="nofullscreen"
+                disablePictureInPicture
+              >
+                <source src="./intro_video.mp4?v=theater77#t=0.001" type="video/mp4" />
+                お使いのブラウザは動画再生に対応していません。
+              </video>
 
-            <!-- インライン時の再生オーバーレイ -->
-            <button
-              type="button"
-              class="video-play-overlay"
-              id="btn-video-overlay-play"
-              aria-label="横向きで大きく動画を再生する"
-            >
-              <span class="play-circle" aria-hidden="true">▶</span>
-              <span class="play-overlay-label" id="video-overlay-label">横向きで大きく再生する</span>
-              <span class="play-overlay-sub">音が出せないときは字幕だけでも見られます</span>
-            </button>
+              <button
+                type="button"
+                class="video-play-overlay"
+                id="btn-video-overlay-play"
+                aria-label="横向きで大きく動画を再生する"
+              >
+                <span class="play-circle" aria-hidden="true">▶</span>
+                <span class="play-overlay-label" id="video-overlay-label">横向きで大きく再生する</span>
+                <span class="play-overlay-sub">音が出せないときは字幕だけでも見られます</span>
+              </button>
 
-            <!-- シアター内のタップ領域（必要なときだけ操作パネルを呼ぶ） -->
-            <button
-              type="button"
-              class="theater-tap-area"
-              id="theater-tap-area"
-              aria-label="操作ボタンの表示を切り替え"
-            ></button>
+              <button
+                type="button"
+                class="theater-tap-area"
+                id="theater-tap-area"
+                aria-label="操作ボタンの表示を切り替え"
+              ></button>
 
-            <!-- 中央フローティング操作パネル（上下の字幕・場面名にかぶらない配置／重複タイトルなし） -->
-            <div class="theater-hud" id="theater-hud">
-              <div class="theater-center-dock">
-                <div class="theater-center-controls">
-                  <button type="button" class="theater-skip-btn" id="btn-theater-rew" aria-label="10秒戻す">-10秒</button>
-                  <button type="button" class="theater-play-btn" id="btn-theater-playpause" aria-label="再生・一時停止">⏸</button>
-                  <button type="button" class="theater-skip-btn" id="btn-theater-fwd" aria-label="10秒進める">+10秒</button>
-                </div>
+              <!-- 中央フローティング操作パネル（上下の字幕・場面名にかぶらない配置／重複タイトルなし） -->
+              <div class="theater-hud" id="theater-hud">
+                <div class="theater-center-dock">
+                  <div class="theater-center-controls">
+                    <button type="button" class="theater-skip-btn" id="btn-theater-rew" aria-label="10秒戻す">-10秒</button>
+                    <button type="button" class="theater-play-btn" id="btn-theater-playpause" aria-label="再生・一時停止">⏸</button>
+                    <button type="button" class="theater-skip-btn" id="btn-theater-fwd" aria-label="10秒進める">+10秒</button>
+                  </div>
 
-                <div class="theater-seek-row">
-                  <span class="theater-time" id="theater-time">0:00 / 1:17</span>
-                  <div
-                    class="theater-seek-track"
-                    id="theater-seek-track"
-                    role="slider"
-                    aria-label="再生位置"
-                    aria-valuemin="0"
-                    aria-valuemax="77"
-                    aria-valuenow="0"
-                  >
-                    <div class="theater-seek-rail">
-                      <div class="theater-seek-fill" id="theater-seek-fill">
-                        <span class="theater-seek-thumb"></span>
+                  <div class="theater-seek-row">
+                    <span class="theater-time" id="theater-time">0:00 / 1:17</span>
+                    <div
+                      class="theater-seek-track"
+                      id="theater-seek-track"
+                      role="slider"
+                      aria-label="再生位置"
+                      aria-valuemin="0"
+                      aria-valuemax="77"
+                      aria-valuenow="0"
+                    >
+                      <div class="theater-seek-rail">
+                        <div class="theater-seek-fill" id="theater-seek-fill">
+                          <span class="theater-seek-thumb"></span>
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
 
-                <div class="theater-actions-row">
-                  <button type="button" class="theater-pill-btn" id="btn-theater-close">← 戻る</button>
-                  <button type="button" class="theater-pill-btn" id="btn-theater-mute" aria-label="音声のオン・オフ切替">🔊 音声</button>
-                  <button type="button" class="theater-pill-btn" id="btn-theater-rotate" aria-label="縦向き・横向き表示の切替">縦で見る</button>
-                  <button type="button" class="theater-pill-btn cta" id="btn-theater-to-quiz">6問へ →</button>
+                  <div class="theater-actions-row">
+                    <button type="button" class="theater-pill-btn" id="btn-theater-close">← 戻る</button>
+                    <button type="button" class="theater-pill-btn" id="btn-theater-mute" aria-label="音声のオン・オフ切替">音声 ON</button>
+                    <button type="button" class="theater-pill-btn" id="btn-theater-rotate" aria-label="縦向き・横向き表示の切替">縦で見る</button>
+                    <button type="button" class="theater-pill-btn cta" id="btn-theater-to-quiz">6問へ →</button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
+
+          <div class="video-stage-bar">
+            <button type="button" class="btn-landscape-fs" id="btn-video-landscape">
+              ↔ 横向きで大きく見る
+            </button>
+          </div>
         </div>
 
-        <div class="video-stage-bar">
-          <button type="button" class="btn-landscape-fs" id="btn-video-landscape">
-            ↔ 横向きで大きく見る
+        <div class="video-info-box">
+          <p class="video-hint" id="video-status-hint">
+            再生中に画面をタップすると、一時停止や早送りができます。音が出せないときは無音のまま字幕だけでもご覧いただけます。
+          </p>
+          <button type="button" class="btn-primary-cta" id="btn-video-to-quiz">
+            見終えたら「6問チェック」へ進む →
           </button>
         </div>
       </div>
+    </section>
 
-      <div class="card video-info-card">
-        <p class="video-hint" id="video-status-hint">
-          再生中に画面をタップすると、一時停止や早送りができます。音が出せないときは無音のまま字幕だけでもご覧いただけます。
-        </p>
-        <button type="button" class="btn-primary-cta" id="btn-video-to-quiz">
-          見終えたら「6問チェック」へ進む →
+    <!-- ① スタート画面（スクロール迷いゼロ：1画面内に全ボタンが見える構成） -->
+    <section id="screen-start" class="screen active">
+      <div class="start-hero-band dot-pattern-sunny">
+        <div class="start-top-row">
+          <div id="start-char" class="char-sticker" aria-hidden="true"></div>
+          <div class="start-head-col">
+            <span class="kicker-sticker" id="ui-kicker"></span>
+            <h1 class="start-title" id="ui-title"></h1>
+            <div class="start-badges">
+              <span class="mini-chip">全6問</span>
+              <span class="mini-chip">約2分</span>
+              <span class="mini-chip">記名なし</span>
+            </div>
+          </div>
+        </div>
+        <p class="speech-lead" id="ui-lead"></p>
+      </div>
+
+      <div class="wave-sep" aria-hidden="true" style="background:var(--teal-soft);">
+        <svg viewBox="0 0 480 30" preserveAspectRatio="none"><path d="M0,0 L480,0 L480,12 Q360,34 240,14 T0,20 Z" fill="#FFD95A"/></svg>
+      </div>
+
+      <div class="start-action-band">
+        <div class="start-cta-card">
+          <p class="start-cta-note">
+            利用者さん・家族・目の前の相手を思い浮かべながら、<br>ピンとくる答えを6問タップするだけです。
+          </p>
+          <button type="button" class="btn-start-main" id="btn-start-quiz">
+            6問チェックをはじめる →
+          </button>
+        </div>
+
+        <button type="button" class="btn-video-link" id="btn-open-video">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.8v10.4L13.2 8 4 2.8z"/></svg>
+          <span>導入動画（約1分17秒）を横向きで見る</span>
         </button>
       </div>
     </section>
 
-    <!-- ① スタート画面（任意の前置き1タップ） -->
-    <section id="screen-start" class="screen active">
-      <div class="card start-card">
-        <div class="start-hero">
-          <div id="start-char" class="char-box-lg" aria-hidden="true"></div>
-          <div>
-            <div class="start-kicker" id="ui-kicker"></div>
-            <h1 class="start-title" id="ui-title"></h1>
-          </div>
-          <div class="start-meta">
-            <span class="meta-pill">全6問・単一タップ</span>
-            <span class="meta-pill">約2分で完了</span>
-            <span class="meta-pill">ログイン・記名なし</span>
-          </div>
-        </div>
-
-        <p class="start-lead" id="ui-lead"></p>
-
-        <div class="pre-section">
-          <p class="pre-label">いま思い浮かべている相手は？（任意・1タップ）</p>
-          <p class="pre-note">※結果の文面の主語だけ切り替わります。採点には影響しません。</p>
-          <div class="pre-stack">
-            <button type="button" class="pre-btn" data-target="user">利用者さんを思い浮かべる</button>
-            <button type="button" class="pre-btn" data-target="family">自分の家族を思い浮かべる</button>
-            <button type="button" class="pre-btn" data-target="both">両方を思い浮かべる</button>
-          </div>
-          <button type="button" class="skip-btn" data-target="skip">選ばずにすぐ始める（スキップ）</button>
-        </div>
-
-        <div class="video-link-bar">
-          <button type="button" class="btn-video-link" id="btn-open-video">
-            ▶ 導入動画（約1分17秒）を横向きで見る
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ② 質問画面（Q1〜Q6） -->
-    <section id="screen-question" class="screen">
+    <!-- ② 質問画面（Q1〜Q6：色が変わるボードゲーム風＋下まで無駄なく使える4択） -->
+    <section id="screen-question" class="screen" data-q-theme="0">
       <div class="q-topbar">
-        <button type="button" class="btn-ghost" id="btn-back">← 1つ戻る</button>
-        <span class="q-counter" id="q-counter">Q1 / 6</span>
-      </div>
-      <div class="progress-track">
-        <div class="progress-fill" id="progress-fill" style="width: 16.6%;"></div>
+        <button type="button" class="pill-mini-btn" id="btn-back">← 戻る</button>
+        <div class="q-dots" id="q-dots" aria-label="進み具合">
+          <span class="q-dot"></span><span class="q-dot"></span><span class="q-dot"></span>
+          <span class="q-dot"></span><span class="q-dot"></span><span class="q-dot"></span>
+          <span class="q-count-txt" id="q-counter">Q1/6</span>
+        </div>
+        <button type="button" class="pill-mini-btn" id="btn-restart-q">最初へ</button>
       </div>
 
-      <div class="card q-card">
+      <div class="q-bubble-card">
         <span class="q-axis" id="q-axis"></span>
         <h2 class="q-text" id="q-text"></h2>
         <p class="q-bridge" id="q-bridge" style="display:none;"></p>
-        <div class="options-list" id="options-list"></div>
       </div>
 
-      <div class="q-footer">
-        <span class="q-footer-hint">タップすると次の質問へ進みます</span>
-        <button type="button" class="btn-ghost" id="btn-restart-q">最初からやり直す</button>
-      </div>
+      <div class="options-list" id="options-list"></div>
+      <div class="q-tap-note">ピンとくるものを1つタップ！</div>
     </section>
 
-    <!-- ③ 結果画面（スマホ専用・縦長インフォグラフィック） -->
+    <!-- ③ 結果画面（フル幅カラー帯＋ウェーブで自然に下へ読み進めたくなる絵巻インフォグラフィック） -->
     <section id="screen-result" class="screen">
       <div class="res-shell" id="result-mount"></div>
     </section>
@@ -1616,14 +1740,11 @@
     const APP_CONFIG = {
       kicker: "福祉・介護DX見学会｜5分チェック",
       title: "なんのために90分空ける？",
-      lead: "40名規模の福祉施設の食堂で、食後の片付けや記録を1人あたり5分ぶん機械に任せられたら、40人でおよそ200分の短縮（実務を差し引いても約90分）が生まれます。軽度〜重度まで様々な40人と職員を「ひとつのチーム」と考え、自動化を進める前から何をしたいか確かめる6問です。",
+      lead: "40人の食堂で片付けや記録を1人5分ぶん機械に任せると、約200分（実務を引いても約90分）が生まれます。様々な40人と職員を「ひとつのチーム」と考える6問です。",
 
-      /* 任意の前置き選択に応じた主語（文面のみ切替・採点には影響しません） */
+      /* 共通主語（利用者さん・家族どちらを思い浮かべても自然な表現） */
       targetLabels: {
-        user:   { pill: "想定：利用者さん", subject: "利用者さん", short: "ご本人" },
-        family: { pill: "想定：自分の家族", subject: "ご家族",     short: "ご家族" },
-        both:   { pill: "想定：利用者さんと家族", subject: "目の前の相手", short: "ご本人" },
-        skip:   { pill: "想定：現場の日常", subject: "目の前の相手", short: "ご本人" }
+        default: { subject: "目の前の相手", short: "本人" }
       },
 
       /* 4ファミリー定義（平坦時表示にも使用） */
@@ -1643,8 +1764,8 @@
           text: "ロボットが食器を運び、記録や発注もタブレットで自動完了。片付けや記録を1人5分ぶん機械に任せた積み重ねで、現場に約90分が空きました。最初に浮かぶ感覚は？",
           bridge: "※検査の準備、排泄ケア、個別支援計画など、ご自身の職種の「いつもの段取り」に置き換えて選べます。",
           options: [
-            { text: "バタバタせず、{subject}の隣で息を合わせる時間がようやく取れる", pF: "F1", pC: "C2", sF: "F3", sC: "C6" },
-            { text: "「今日はどうしたい？」と、{short}の希望を確かめるやり取りに回せそうだ", pF: "F2", pC: "C3", sF: "F1", sC: "C1" },
+            { text: "バタバタせず、相手の隣で息を合わせる時間がようやく取れる", pF: "F1", pC: "C2", sF: "F3", sC: "C6" },
+            { text: "「今日はどうしたい？」と、本人の希望を確かめるやり取りに回せそうだ", pF: "F2", pC: "C3", sF: "F1", sC: "C1" },
             { text: "浮いた時間と道具で、食べる以外の楽しい参加や役割も広げられそうだ", pF: "F3", pC: "C5", sF: "F4", sC: "C8" },
             { text: "他の職種や同僚にも、この楽になった仕組みをすぐ共有して広げたい", pF: "F4", pC: "C8", sF: "F2", sC: "C4" }
           ]
@@ -1655,16 +1776,16 @@
           text: "食事の進め方や段取りで意見が割れたとき、まず最初に気になりやすいのはどこですか？",
           bridge: "",
           options: [
-            { text: "{subject}ならではの好みや、これまでの暮らしの流れに合っているか", pF: "F1", pC: "C1", sF: "F2", sC: "C4" },
-            { text: "こちらの正解を押しつけず、{short}の納得を一緒に探れているか", pF: "F2", pC: "C3", sF: "F4", sC: "C7" },
-            { text: "急かされたり驚いたりして、{short}が安心を失っていないか", pF: "F3", pC: "C6", sF: "F1", sC: "C2" },
+            { text: "その人ならではの好みや、これまでの暮らしの流れに合っているか", pF: "F1", pC: "C1", sF: "F2", sC: "C4" },
+            { text: "こちらの正解を押しつけず、本人の納得を一緒に探れているか", pF: "F2", pC: "C3", sF: "F4", sC: "C7" },
+            { text: "急かされたり驚いたりして、本人が安心を失っていないか", pF: "F3", pC: "C6", sF: "F1", sC: "C2" },
             { text: "看護・介護・栄養・医療技術や家族など、関わる側にも無理がないか", pF: "F4", pC: "C8", sF: "F3", sC: "C5" }
           ]
         },
         {
           id: "Q3",
           axis: "3. ゆっくりでも自分でできるとき",
-          text: "{subject}が自分で選ぶ・口に運ぶ・合図を出すのに時間がかかる場面。次の予定が迫るとき、まず浮かぶ動きは？",
+          text: "目の前の相手が自分で選ぶ・口に運ぶ・合図を出すのに時間がかかる場面。次の予定が迫るとき、まず浮かぶ動きは？",
           bridge: "",
           options: [
             { text: "急かさず同じ空間にいて、まずは今のペースをそのまま見守る", pF: "F1", pC: "C2", sF: "F2", sC: "C3" },
@@ -1676,11 +1797,11 @@
         {
           id: "Q4",
           axis: "4. 数値・アラート vs 部屋の空気",
-          text: "AIが「摂取量・バイタル異常なし」と表示した日。でも、なぜか食卓の空気や{subject}の様子が引っかかるときは？",
+          text: "AIが「摂取量・バイタル異常なし」と表示した日。でも、なぜか食卓の空気や相手の表情・様子が引っかかるときは？",
           bridge: "",
           options: [
             { text: "普段のその人らしい表情やリズムと照らし合わせて、小さな違いを拾う", pF: "F1", pC: "C1", sF: "F4", sC: "C7" },
-            { text: "すぐに先回りして介入せず、{short}がどう動くかを少し待って見る", pF: "F2", pC: "C4", sF: "F3", sC: "C5" },
+            { text: "すぐに先回りして介入せず、相手がどう動くかを少し待って見る", pF: "F2", pC: "C4", sF: "F3", sC: "C5" },
             { text: "音や光、声かけの速さなど、場の空気が負担になっていないか探る", pF: "F3", pC: "C6", sF: "F1", sC: "C2" },
             { text: "機械の「異常なし」をうのみにせず、自分の目と耳でもう一度確かめる", pF: "F4", pC: "C7", sF: "F2", sC: "C3" }
           ]
@@ -1691,7 +1812,7 @@
           text: "「いつもと違う場所で味わいたい」「自分で盛り付けたい」など、少し手間や心配がある希望が出たときは？",
           bridge: "",
           options: [
-            { text: "なぜそれを望んだのか、{subject}にとっての意味や背景をまず聴く", pF: "F1", pC: "C1", sF: "F2", sC: "C3" },
+            { text: "なぜそれを望んだのか、その人にとっての意味や背景をまず聴く", pF: "F1", pC: "C1", sF: "F2", sC: "C3" },
             { text: "危ないからと即却下せず、条件を整えて小さく試す道を探す", pF: "F2", pC: "C4", sF: "F3", sC: "C5" },
             { text: "無理に止めず、怖さや失敗感で傷つかない安全策を先に考える", pF: "F3", pC: "C6", sF: "F4", sC: "C7" },
             { text: "一人で判断を抱えず、他職種やチームに相談してやり方を一緒に組む", pF: "F4", pC: "C8", sF: "F1", sC: "C2" }
@@ -1703,7 +1824,7 @@
           text: "軽度〜重度まで様々な40人と職員を「ひとつのチーム」と考えたら、この90分をどう使いますか？まず動かしたい方向は？",
           bridge: "",
           options: [
-            { text: "何かをさせるのでなく、{subject}のそばで落ち着いて過ごす時間にする", pF: "F1", pC: "C2", sF: "F3", sC: "C6" },
+            { text: "何かをさせるのでなく、相手のそばで落ち着いて過ごす時間にする", pF: "F1", pC: "C2", sF: "F3", sC: "C6" },
             { text: "「今日はこうしたい・何もしない」を一緒に確かめ合う時間にする", pF: "F2", pC: "C3", sF: "F1", sC: "C1" },
             { text: "地域や外の世界とつながる小さな役割・道具づくりの種をまく", pF: "F3", pC: "C5", sF: "F4", sC: "C8" },
             { text: "自動化された手順や記録を点検し、人が見るべき所を見直す", pF: "F4", pC: "C7", sF: "F2", sC: "C4" }
@@ -1803,10 +1924,10 @@
         }
       },
 
-      /* 点差がほぼ平坦だったとき（4ファミリー最高点−最低点≦2点）の固定表示 */
+      /* 4ファミリーが均等に反応したとき（最高点−最低点≦2点）の診断表示 */
       flatResult: {
-        why: "4つの視点がバランスよく並んでいます（点差がほぼ平坦のため、無理に2枚へ絞り込んでいません）。",
-        note: "自動化の先の形は、目の前の相手やその日の体調で変わります。特定の1案に決めつけず、4つの窓を行き来する感覚をそのまま持ち帰ってください。",
+        why: "4つの窓すべてが均等に反応しました。どれか1つに偏らず、状況に合わせて視点を切り替えられるバランス結果です。",
+        note: "4つの窓をバランスよく持つあなたに向けて、場面や体調に合わせて選べる代表的な4つの実践例をまとめました。気になる絵をタップすると詳しい内容が開きます。",
         takeaway: "「現場でDXを進める中、効率化と『人が残す関わり』のバランスに迷った場面はありますか？」"
       }
     };
@@ -1836,7 +1957,7 @@
     }
 
     function applySubject(text) {
-      const t = APP_CONFIG.targetLabels[state.targetKey] || APP_CONFIG.targetLabels.skip;
+      const t = APP_CONFIG.targetLabels.default;
       return text.replace(/\{subject\}/g, t.subject).replace(/\{short\}/g, t.short);
     }
 
@@ -1845,6 +1966,9 @@
         document.getElementById("screen-" + s).classList.toggle("active", s === name);
       });
       document.body.classList.toggle("in-video-mode", name === "video");
+      document.body.classList.toggle("in-start-mode", name === "start");
+      document.body.classList.toggle("in-question-mode", name === "question");
+      document.body.classList.toggle("in-result-mode", name === "result");
       window.scrollTo(0, 0);
     }
 
@@ -1913,10 +2037,28 @@
       };
     }
 
+    function waveSvg(topColor, bottomColor, flip) {
+      const path = flip
+        ? "M0,0 L480,0 L480,18 Q360,2 240,18 T0,10 Z"
+        : "M0,0 L480,0 L480,10 Q360,30 240,14 T0,20 Z";
+      return `<div class="wave-sep" aria-hidden="true" style="background:${bottomColor};"><svg viewBox="0 0 480 30" preserveAspectRatio="none"><path d="${path}" fill="${topColor}"/></svg></div>`;
+    }
+
     function renderQuestion() {
       const q = APP_CONFIG.questions[state.step];
-      document.getElementById("q-counter").textContent = `Q${state.step + 1} / ${APP_CONFIG.questions.length}`;
-      document.getElementById("progress-fill").style.width = `${((state.step + 1) / APP_CONFIG.questions.length) * 100}%`;
+      const qScreen = document.getElementById("screen-question");
+      if (qScreen) qScreen.setAttribute("data-q-theme", String(state.step % 6));
+
+      document.getElementById("q-counter").textContent = `Q${state.step + 1}/${APP_CONFIG.questions.length}`;
+      const dotsWrap = document.getElementById("q-dots");
+      if (dotsWrap) {
+        const dots = dotsWrap.querySelectorAll(".q-dot");
+        dots.forEach((d, i) => {
+          d.classList.toggle("done", i < state.step);
+          d.classList.toggle("current", i === state.step);
+        });
+      }
+
       document.getElementById("q-axis").textContent = q.axis;
       document.getElementById("q-text").textContent = applySubject(q.text);
 
@@ -1936,6 +2078,7 @@
       q.options.forEach((opt, idx) => {
         const btn = document.createElement("button");
         btn.type = "button";
+        btn.setAttribute("data-opt-idx", String(idx));
         btn.className = "opt-btn" + (state.answers[state.step] === idx ? " selected" : "");
         btn.innerHTML = `<span class="opt-badge">${labels[idx]}</span><span>${applySubject(opt.text)}</span>`;
         btn.addEventListener("click", () => {
@@ -1958,49 +2101,43 @@
       });
     }
 
-    function flowConnectorHtml() {
-      return `
-        <div class="flow-connector" aria-hidden="true">
-          <div class="flow-line"></div>
-          <div class="flow-arrow">↓</div>
-          <div class="flow-line"></div>
-        </div>
-      `;
-    }
-
     function renderResult() {
       const res = computeResult(state.answers);
-      const targetMeta = APP_CONFIG.targetLabels[state.targetKey] || APP_CONFIG.targetLabels.skip;
       const mount = document.getElementById("result-mount");
+
+      const topBarHtml = `
+        <div class="res-topbar">
+          <button type="button" class="pill-mini-btn" id="btn-res-back">← 戻る</button>
+          <button type="button" class="pill-mini-btn" id="btn-res-reset">やり直す</button>
+        </div>
+      `;
 
       if (res.isFlat) {
         const f = APP_CONFIG.families;
         mount.innerHTML = `
-          <div class="res-topbar">
-            <span class="res-context-pill">${targetMeta.pill}</span>
-            <div class="res-actions">
-              <button type="button" class="btn-ghost" id="btn-res-back">← 戻る</button>
-              <button type="button" class="btn-ghost" id="btn-res-reset">やり直す</button>
+          <section class="res-hero-band dot-pattern-sunny">
+            ${topBarHtml}
+            <div class="res-char-wrap">
+              <div id="res-char" class="char-box-res" aria-hidden="true"></div>
             </div>
-          </div>
-
-          <section class="res-hero">
-            <div id="res-char" class="char-box-res" aria-hidden="true"></div>
-            <span class="res-hero-kicker">YOUR BALANCE｜4つの窓</span>
-            <p class="res-why-text">${APP_CONFIG.flatResult.why}</p>
-            <span class="scroll-cue">↓ 下へスクロールして見ていく</span>
+            <span class="hero-speech-tag">＼ 4つの窓すべてが均等に反応！ ／</span>
+            <p class="res-hero-sub">${APP_CONFIG.flatResult.why}</p>
           </section>
 
-          ${flowConnectorHtml()}
+          ${waveSvg("#FFD95A", "#1E7A72", false)}
 
-          <section class="flat-section-card">
-            <div class="step-header">
-              <span class="step-num">STEP 01</span>
-              <span class="step-sublabel">バランスよく並んだ4つの窓</span>
+          <section class="chapter-head-band theme-teal">
+            <div class="chapter-stamp-row">
+              <span class="chapter-num-circle">01</span>
+              <span class="chapter-kicker">今回の診断結果</span>
             </div>
-            <div class="flat-stack">
+            <h2 class="chapter-title">4つの窓を自在に行き来できるバランス</h2>
+          </section>
+          ${waveSvg("#1E7A72", "#E3F6F3", true)}
+          <section class="chapter-body-band body-teal">
+            <div class="flat-cards-stack">
               ${["F1", "F2", "F3", "F4"].map((fid, i) => `
-                <div class="flat-item">
+                <div class="flat-comic-item">
                   <div class="flat-item-name">0${i + 1}. ${f[fid].name}</div>
                   <p class="flat-item-desc">${f[fid].summary}</p>
                 </div>
@@ -2008,136 +2145,130 @@
             </div>
           </section>
 
-          ${flowConnectorHtml()}
+          ${waveSvg("#E3F6F3", "#1B3B48", false)}
 
-          <section class="example-box">
-            <div class="step-header">
-              <span class="step-num future">STEP 02</span>
-              <span class="step-sublabel">自動化の先のヒント（4つの例）</span>
-            </div>
-            <p class="example-body">${APP_CONFIG.flatResult.note}</p>
-            <div class="flat-examples-stack" aria-label="自動化の先の具体例イラスト（タップで拡大）">
+          <section class="future-band dot-pattern-navy">
+            <span class="future-ribbon">02｜90分の余白でひらける4つの実践例</span>
+            <p class="future-body">${APP_CONFIG.flatResult.note}</p>
+            <div class="flat-posters-stack" aria-label="自動化の先の具体例イラスト（タップで拡大）">
               ${["C2", "C3", "C5", "C7"].map((cid) => `
-                <button type="button" class="flat-ex-card" data-zoom-card="${cid}" aria-label="${APP_CONFIG.cards[cid].exampleTitle}を詳しく見る">
+                <button type="button" class="flat-poster-btn" data-zoom-card="${cid}" aria-label="${APP_CONFIG.cards[cid].exampleTitle}を詳しく見る">
                   <img src="${EXAMPLE_IMAGES[cid] || ''}" alt="${APP_CONFIG.cards[cid].exampleTitle}" />
-                  <div class="flat-ex-caption">
-                    <span class="flat-ex-title">${APP_CONFIG.cards[cid].exampleTitle}</span>
-                    <span class="flat-ex-tap">タップして詳しい説明を見る →</span>
-                  </div>
+                  <span class="flat-poster-title">${APP_CONFIG.cards[cid].exampleTitle}</span>
+                  <span class="flat-poster-tap">タップして詳しい説明を見る →</span>
                 </button>
               `).join("")}
             </div>
           </section>
 
-          ${flowConnectorHtml()}
+          ${waveSvg("#1B3B48", "#FFE1B0", true)}
 
-          <section class="takeaway-box">
-            <div class="step-header" style="margin-bottom:0;">
-              <span class="step-num final">FINAL</span>
-              <span class="step-sublabel" style="color:var(--accent);">このあとの質疑で聞いてみたい一言</span>
+          <section class="final-band">
+            <span class="final-stamp">FINAL｜このあとの質疑で聞いてみたい一言</span>
+            <div class="takeaway-bubble">
+              <span class="quote-mark" aria-hidden="true">“</span>
+              <p class="takeaway-text">${APP_CONFIG.flatResult.takeaway}</p>
+              <span class="screenshot-sticker">スクショして持ち帰りOK</span>
             </div>
-            <p class="takeaway-text">${APP_CONFIG.flatResult.takeaway}</p>
-            <p class="takeaway-note">※そのままスクリーンショットして持ち帰りOK</p>
+            <div class="res-bottom-actions">
+              <button type="button" class="res-action-btn" id="btn-res-back-bottom">← 最後の質問を見直す</button>
+              <button type="button" class="res-action-btn" id="btn-res-reset-bottom">最初からやり直す</button>
+              <button type="button" class="res-action-btn video-btn" id="btn-res-video">▶ 導入動画を横向きでもう一度見る</button>
+            </div>
           </section>
-
-          <div class="res-bottom-actions">
-            <button type="button" class="res-action-btn" id="btn-res-back-bottom">← 最後の質問を見直す</button>
-            <button type="button" class="res-action-btn" id="btn-res-reset-bottom">最初からやり直す</button>
-            <button type="button" class="res-action-btn video-btn" id="btn-res-video">▶ 導入動画を横画面でもう一度見る</button>
-          </div>
         `;
       } else {
         const c1 = APP_CONFIG.cards[res.primaryCardId];
         const c2 = APP_CONFIG.cards[res.secondaryCardId];
         const f1Name = APP_CONFIG.families[res.top1F].name;
         const f2Name = APP_CONFIG.families[res.top2F].name;
-        const whyHtml = `${targetMeta.subject}を思い浮かべた選択では、<br><span class="res-why-highlight">「${f1Name}」</span> と <span class="res-why-highlight">「${f2Name}」</span><br>の2つの窓が強く反応しました。`;
 
-        function cardHtml(card, cls, stepLabel, numCls, subLabel) {
+        function chapterBandHtml(card, num, kicker, headTheme, bodyTheme, nextBg, flip) {
           return `
-            <article class="theory-card ${cls}">
-              <div class="step-header" style="margin-bottom:0;">
-                <span class="step-num ${numCls}">${stepLabel}</span>
-                <span class="step-sublabel">${subLabel}</span>
+            <section class="chapter-head-band ${headTheme}">
+              <div class="chapter-stamp-row">
+                <span class="chapter-num-circle">${num}</span>
+                <span class="chapter-kicker">${kicker}</span>
               </div>
-              <div class="tc-head">
-                <h2 class="tc-title">${card.title}</h2>
-                <span class="tc-theory">${card.theory}</span>
-              </div>
-              <p class="tc-desc">${card.desc}</p>
-              <div class="tc-stack">
-                <div class="tc-col good">
-                  <span class="tc-col-label">＋ うまく働くと</span>
-                  <p class="tc-col-body">${card.good}</p>
+              <h2 class="chapter-title">${card.title}</h2>
+              <span class="theory-sticker">${card.theory}</span>
+            </section>
+            ${waveSvg(headTheme === "theme-teal" ? "#1E7A72" : "#E86A3E", bodyTheme === "body-teal" ? "#E3F6F3" : "#FFF0E6", !flip)}
+            <section class="chapter-body-band ${bodyTheme}">
+              <p class="chapter-desc-bubble">${card.desc}</p>
+              <div class="contrast-stack">
+                <div class="contrast-card is-good">
+                  <div class="contrast-head">
+                    <span class="contrast-icon" aria-hidden="true">＋</span>
+                    <span class="contrast-label">うまく働くと</span>
+                  </div>
+                  <p class="contrast-body">${card.good}</p>
                 </div>
-                <div class="tc-divider">↕ もう一方の面</div>
-                <div class="tc-col narrow">
-                  <span class="tc-col-label">△ 狭くなると</span>
-                  <p class="tc-col-body">${card.narrow}</p>
+                <span class="contrast-turn">でも、行きすぎると…</span>
+                <div class="contrast-card is-narrow">
+                  <div class="contrast-head">
+                    <span class="contrast-icon" aria-hidden="true">△</span>
+                    <span class="contrast-label">狭くなると</span>
+                  </div>
+                  <p class="contrast-body">${card.narrow}</p>
                 </div>
               </div>
-            </article>
+            </section>
+            ${waveSvg(bodyTheme === "body-teal" ? "#E3F6F3" : "#FFF0E6", nextBg, flip)}
           `;
         }
 
         mount.innerHTML = `
-          <div class="res-topbar">
-            <span class="res-context-pill">${targetMeta.pill}</span>
-            <div class="res-actions">
-              <button type="button" class="btn-ghost" id="btn-res-back">← 戻る</button>
-              <button type="button" class="btn-ghost" id="btn-res-reset">やり直す</button>
+          <section class="res-hero-band dot-pattern-sunny">
+            ${topBarHtml}
+            <div class="res-char-wrap">
+              <div id="res-char" class="char-box-res" aria-hidden="true"></div>
             </div>
-          </div>
-
-          <section class="res-hero">
-            <div id="res-char" class="char-box-res" aria-hidden="true"></div>
-            <span class="res-hero-kicker">YOUR 2 LENSES｜今回の2つの窓</span>
-            <p class="res-why-text">${whyHtml}</p>
-            <span class="scroll-cue">↓ 下へスクロールして見ていく</span>
+            <span class="hero-speech-tag">＼ この2つの窓が強く反応！ ／</span>
+            <div class="hero-windows-row">
+              <span class="window-sticker w1">${f1Name}</span>
+              <span class="window-x" aria-hidden="true">×</span>
+              <span class="window-sticker w2">${f2Name}</span>
+            </div>
+            <p class="res-hero-sub">6つの選択から見えた、あなたの2つのレンズです。</p>
           </section>
 
-          ${flowConnectorHtml()}
+          ${waveSvg("#FFD95A", "#1E7A72", false)}
 
-          ${cardHtml(c1, "primary-card", "STEP 01", "", "いちばん強く反応した視点")}
+          ${chapterBandHtml(c1, "01", "いちばん強く反応した窓", "theme-teal", "body-teal", "#E86A3E", false)}
 
-          ${flowConnectorHtml()}
+          ${chapterBandHtml(c2, "02", "あわせて効いていた窓", "theme-coral", "body-coral", "#1B3B48", true)}
 
-          ${cardHtml(c2, "secondary-card", "STEP 02", "secondary", "あわせて効いていた視点")}
-
-          ${flowConnectorHtml()}
-
-          <section class="example-box">
-            <div class="step-header" style="margin-bottom:0;">
-              <span class="step-num future">STEP 03</span>
-              <span class="step-sublabel">自動化の先の具体例（1枚目とつながる一歩）</span>
-            </div>
-            <button type="button" class="example-visual-btn" data-zoom-card="${res.primaryCardId}" aria-label="具体例のイラストを拡大表示">
+          <section class="future-band dot-pattern-navy">
+            <span class="future-ribbon">03｜90分の余白でひらける一歩！</span>
+            <button type="button" class="poster-frame-btn" data-zoom-card="${res.primaryCardId}" aria-label="具体例のイラストを拡大表示">
               <img src="${EXAMPLE_IMAGES[res.primaryCardId] || ''}" alt="${c1.exampleTitle}" />
+              <span class="poster-zoom-chip">タップで拡大</span>
             </button>
-            <h3 class="example-title">${c1.exampleTitle}</h3>
-            <p class="example-body">${c1.exampleBody}</p>
+            <h3 class="future-title">${c1.exampleTitle}</h3>
+            <p class="future-body">${c1.exampleBody}</p>
           </section>
 
-          ${flowConnectorHtml()}
+          ${waveSvg("#1B3B48", "#FFE1B0", false)}
 
-          <section class="takeaway-box">
-            <div class="step-header" style="margin-bottom:0;">
-              <span class="step-num final">FINAL</span>
-              <span class="step-sublabel" style="color:var(--accent);">このあとの質疑で聞いてみたい一言</span>
+          <section class="final-band">
+            <span class="final-stamp">FINAL｜このあとの質疑で聞いてみたい一言</span>
+            <div class="takeaway-bubble">
+              <span class="quote-mark" aria-hidden="true">“</span>
+              <p class="takeaway-text">${c1.takeaway}</p>
+              <span class="screenshot-sticker">スクショして持ち帰りOK</span>
             </div>
-            <p class="takeaway-text">${c1.takeaway}</p>
-            <p class="takeaway-note">※そのままスクリーンショットして持ち帰りOK</p>
+            <div class="res-bottom-actions">
+              <button type="button" class="res-action-btn" id="btn-res-back-bottom">← 最後の質問を見直す</button>
+              <button type="button" class="res-action-btn" id="btn-res-reset-bottom">最初からやり直す</button>
+              <button type="button" class="res-action-btn video-btn" id="btn-res-video">▶ 導入動画を横向きでもう一度見る</button>
+            </div>
           </section>
-
-          <div class="res-bottom-actions">
-            <button type="button" class="res-action-btn" id="btn-res-back-bottom">← 最後の質問を見直す</button>
-            <button type="button" class="res-action-btn" id="btn-res-reset-bottom">最初からやり直す</button>
-            <button type="button" class="res-action-btn video-btn" id="btn-res-video">▶ 導入動画を横画面でもう一度見る</button>
-          </div>
         `;
       }
 
       renderCharacter("res-char");
+
       mount.querySelectorAll("[data-zoom-card]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const cid = btn.getAttribute("data-zoom-card");
@@ -2292,7 +2423,7 @@
           btnPlayPause.setAttribute("aria-label", paused ? "再生" : "一時停止");
         }
         if (btnMute) {
-          btnMute.textContent = videoEl.muted ? "🔇 無音" : "🔊 音声";
+          btnMute.textContent = videoEl.muted ? "無音" : "音声 ON";
         }
         if (overlayLabelEl && !theaterState.open) {
           if (videoEl.ended) {
@@ -2543,15 +2674,15 @@
 
       const theater = createTheaterController();
 
-      document.querySelectorAll("[data-target]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.targetKey = btn.getAttribute("data-target");
+      const btnStartQuiz = document.getElementById("btn-start-quiz");
+      if (btnStartQuiz) {
+        btnStartQuiz.addEventListener("click", () => {
           state.step = 0;
           state.answers = [];
           renderQuestion();
           showScreen("question");
         });
-      });
+      }
 
       document.getElementById("btn-back").addEventListener("click", () => {
         if (state.step > 0) {
@@ -2595,7 +2726,7 @@
             btnVideoToQuiz.textContent = "動画終了！このまま「6問チェック」へ進む →";
           }
           if (hintEl) {
-            hintEl.textContent = "ご視聴ありがとうございました。下のボタンから縦画面の6問チェックへお進みください。";
+            hintEl.textContent = "ご視聴ありがとうございました。下のボタンから6問チェックへお進みください。";
           }
           theater.syncControls();
         });
@@ -2605,6 +2736,8 @@
       if (params.get("mode") === "video") {
         showScreen("video");
         theater.syncControls();
+      } else {
+        document.body.classList.add("in-start-mode");
       }
     })();
   </script>
