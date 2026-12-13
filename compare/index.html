@@ -1,41 +1,48 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffdb45">
-<title>午後がまるごと空いたら？｜福祉・介護DX くらべる試写室</title>
-<meta name="description" content="昼食の準備や記録が自動化されたら、空いた時間で何をしたい？ 3つの短編動画と6問の診断をスマホで体験できます。">
-<meta property="og:title" content="午後がまるごと空いたら？｜くらべる試写室">
-<meta property="og:description" content="福祉・介護DX。同じテーマから生まれた3つの動画と診断を体験。">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
+<meta name="theme-color" content="#100d15">
+<title>AI SHOWCASE｜CHAOS LAND</title>
+<meta name="description" content="同じお題を、いろんなAIで。動画や診断を試して、作品ごとの表現と技術を見比べよう。">
+<meta property="og:title" content="CHAOS LAND｜AI SHOWCASE">
+<meta property="og:description" content="福祉・介護DX見学会。空いた午後の使い方を、3つの動画と6問の診断で考える。">
+<link rel="icon" href="art/char-boss.webp">
+<link rel="stylesheet" href="style.css?v=pop1">
+</head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-7-7 7 7-7 7" /></symbol>
 <symbol id="done" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
 <symbol id="movie" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke-width="1.5"/></symbol>
 <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
 <symbol id="reveal" viewBox="0 0 24 24"><path d="M2 12Q12-2 22 12 12 26 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="filter-icon" viewBox="0 0 24 24"><path d="M2 7h3m6 0h11M2 17h11m6 0h3"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.25"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4Q5 1 8 3L21 11Q23 12 21 13L8 21Q5 23 5 20Z"/></symbol>
 </defs></svg>
+
 <main id="home">
+<nav><div class="wrap bar">
+<img class="brand" src="art/logo-chaos-land.webp" width="720" height="240" alt="CHAOS LAND">
+<div class="tools"><button id="filter"><svg class="ic" aria-hidden="true"><use href="#filter-icon"/></svg>絞り込み</button>
+<button class="share" id="share"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="6" height="6"/><rect x="15" y="3" width="6" height="6"/><rect x="3" y="15" width="6" height="6"/><path d="M15 15h2v2h4v4h-2m-4 0h.1M21 13h.1"/></svg>共有</button></div></div></nav>
 <header>
-<div class="wrap">
-<nav><div class="brand"><svg viewBox="0 0 36 32" aria-hidden="true"><g stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path fill="#fffefa" d="M3 12h30v17H3z"/><path fill="currentColor" d="M2 7 31 1l1 5-29 6Z"/><path d="m9 6 4 4m5-6 4 4m4-6 4 4" stroke="#ffdb45" stroke-width="3"/><path fill="currentColor" d="m15 17 6 3.5-6 3.5Z"/></g></svg>くらべる試写室</div>
-<button class="share" id="share"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="6" height="6"/><rect x="15" y="3" width="6" height="6"/><rect x="3" y="15" width="6" height="6"/><path d="M15 15h2v2h4v4h-2m-4 0h.1M21 13h.1"/></svg>共有</button></nav>
-<div class="hero"><div class="heading"><div class="label">福祉・介護DX 見学会</div>
-<h1>午後が<span>まるごと</span><br>空いたら？</h1>
-<p>昼食の準備や記録が自動化されたら、<br>生まれた時間をどう使いますか？</p></div>
-<img class="heroArt" src="bowl.svg" alt="" width="320" height="247"></div>
-</div>
-</header>
+<div class="cover">
+<div class="word">
+<h1><img src="art/ai.svg" alt="AI"><img src="art/showcase.svg" alt="SHOWCASE"></h1>
+<p>同じお題を、いろんなAIで。</p></div>
+<img class="captain" src="art/char-boss.webp" alt="">
+<img class="crab" src="art/crab-pink.webp" alt="">
+<svg class="spark left" aria-hidden="true" viewBox="0 0 58 66"><path d="M29 2Q31 29 56 33 31 35 29 64 24 36 2 33 24 28 29 2Z"/></svg>
+<svg class="spark right" aria-hidden="true" viewBox="0 0 58 66"><path d="M29 2Q31 29 56 33 31 35 29 64 24 36 2 33 24 28 29 2Z"/></svg>
+</div></header>
 <div class="wrap library">
-<div class="row"><h2>3つの作品を体験</h2><div id="progress" aria-live="polite"></div></div>
-<p class="hint">好きな作品から、動画と6問の診断をお試しください。</p>
+<div id="summary" aria-live="polite" hidden></div>
 <div id="cards"></div>
-<noscript>診断を体験するには、ブラウザでJavaScriptを有効にしてください。</noscript>
-<div class="actions"><button id="authors" class="outline"><svg class="ic" aria-hidden="true"><use href="#reveal"/></svg>つくったAIを見る</button></div>
-<footer>ログイン不要<span>・</span>回答は送信されません<br><button id="reset" hidden>体験をリセット</button></footer>
+<noscript>作品を体験するには、ブラウザのJavaScriptを有効にしてください。</noscript>
+<div class="actions"><button class="outline" id="authors"><svg class="ic" aria-hidden="true"><use href="#info"/></svg>制作の詳細を見比べる</button></div>
+<footer>ログイン不要　／　診断の回答は送信されません<br><button id="reset" hidden>体験をリセット</button></footer>
 </div>
 </main>
 <section id="viewer" hidden aria-label="作品の体験">
@@ -46,5 +53,6 @@
 <form method="dialog"><button class="exit" aria-label="閉じる"><svg class="ic"><use href="#close"/></svg></button></form>
 <h2 id="dTitle"></h2><div id="inside"></div>
 </dialog>
-<script src="app.js"></script>
+<script src="catalog.js?v=pop1"></script>
+<script src="app.js?v=pop1"></script>
 </body></html>

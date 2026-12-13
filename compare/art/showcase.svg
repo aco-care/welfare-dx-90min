@@ -1,0 +1,15 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="568" height="131" viewBox="-4 -4 568 131" role="img" aria-label="SHOWCASE" fill-rule="evenodd" stroke="#100b1b" stroke-width="1.8" stroke-linejoin="round">
+  <title>SHOWCASE</title>
+  <defs><g id="letters">
+    <path transform="translate(-1 9) scale(1 0.98) rotate(-5 35 56)" d="M62 6 C81 18 52 31 34 44 C29 48 48 49 60 56 C84 70 66 94 45 105 C26 115 -3 113 1 96 C3 86 18 85 34 75 C39 71 20 73 9 63 C-6 50 7 24 28 12 C38 6 53 0 62 6Z"/>
+    <path transform="translate(64 4) scale(1.06 0.99) rotate(-8 35 56)" d="M7 25 C9 4 29 1 31 17 C32 25 29 36 29 47 L42 43 C43 25 45 4 57 2 C73 -1 69 26 68 42 C67 69 76 104 60 108 C44 112 46 86 43 66 L30 70 C31 89 35 110 20 112 C2 115 4 83 3 64 C3 51 4 38 7 25Z"/>
+    <path transform="translate(134 -1) scale(1 1.04) rotate(-2 35 56)" d="M41 3 C65 1 74 27 72 54 C69 85 55 113 32 111 C12 110 -2 89 2 54 C6 23 19 5 41 3Z M40 34 C30 30 24 80 33 81 C42 82 49 36 40 34Z"/>
+    <path transform="translate(202 4) scale(1.03 0.97) rotate(3 35 56)" d="M2 25 C2 7 18 -2 23 14 C26 24 24 42 30 62 C36 40 36 23 47 22 C60 21 58 45 64 60 C70 43 67 7 81 4 C103 -1 90 64 83 84 C72 116 56 113 46 81 C31 120 18 113 9 85 C4 67 1 44 2 25Z"/>
+    <path transform="translate(292 1) scale(1 0.98) rotate(-5 35 56)" d="M70 19 C72 42 46 33 44 26 C32 29 15 87 39 82 C51 79 59 61 69 70 C82 82 59 110 35 111 C7 113 -3 83 3 53 C10 18 34 -3 55 2 C64 4 70 11 70 19Z"/>
+    <path transform="translate(354 1) scale(1.04 1) rotate(-5 35 56)" d="M1 89 C4 65 14 8 33 4 C51 0 61 26 67 59 C72 88 81 109 66 112 C55 115 50 100 47 89 L26 92 C24 107 18 116 8 112 C0 109 -1 101 1 89Z M37 41 C32 46 29 63 30 67 L42 65 C43 61 39 43 37 41Z"/>
+    <path transform="translate(425 9) scale(1 0.96) rotate(3 35 56)" d="M66 13 C73 29 29 37 31 46 C32 51 70 48 69 71 C69 89 38 111 16 109 C1 108 -6 96 9 86 C16 81 29 78 35 73 C37 71 16 69 8 60 C-5 46 6 26 28 13 C44 3 61 2 66 13Z"/>
+    <path transform="translate(490 7) scale(0.96 1) rotate(5 35 56)" d="M2 17 C6 6 56 -6 65 11 C72 25 49 30 29 33 L29 45 C44 43 57 39 61 48 C66 59 49 65 29 69 L29 84 C52 83 70 74 71 89 C72 103 37 113 16 109 C-2 106 1 79 2 59 C2 44 0 23 2 17Z"/>
+  </g></defs>
+  <use xlink:href="#letters" transform="translate(2 3.8)" fill="#100b1b"/>
+  <use xlink:href="#letters" fill="#ff38a0"/>
+</svg>

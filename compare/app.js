@@ -1,50 +1,80 @@
 'use strict';
-// 作品を入れ替える場合は、動画付き入口と結果表示の目印をここに指定。
-const works = [
- {id:'clay',name:'クレイアニメ',by:'Antigravity',time:'1分17秒',src:'../?mode=video',result:'#screen-result.active'},
- {id:'ink',name:'レトロな版画',by:'Codex',time:'1分33秒',src:'ink/#movie',result:'.result'},
- {id:'clock',name:'モノクロ漫画',by:'firstmate',time:'1分10秒',src:'clock/',result:'.res'}
-];
 const $=id=>document.getElementById(id);
-const icon=n=>'<svg aria-hidden="true" class="ic"><use href="#'+n+'"/></svg>';
+const icon=n=>'<svg class="ic" aria-hidden="true"><use href="#'+n+'"/></svg>';
 const url=new URL('./',location.href).href;
-const letter=i=>'ABC'[i];
-let active=-1, originY=0, seen=new Set(), revealed=false;
-const frames=new Map();
+const {makers,themes}=catalog;
+const works=catalog.works.map(w=>({...w,...{ai:makers[w.maker]}}));
+const frames=new Map(),seen=new Set();
+let company='',tool='',theme='',visible=[],active=-1,originY=0;
 function shuffle(){
  for(let i=works.length-1;i>0;i--){
   const j=Math.floor(Math.random()*(i+1));
   [works[i],works[j]]=[works[j],works[i]];
  }
 }
+function meta(w){
+ return [w.time&&'動画 '+w.time,w.questions&&'診断 '+w.questions+'問',w.format].filter(Boolean).join('　/　');
+}
+const provider=w=>w.ai.company+(w.ai.name!==w.ai.tool?' · '+w.ai.tool:'');
+function poster(i){
+ const w=works[i],finished=seen.has(i);
+ return `<article class="poster ${w.skin||'ink'}">
+ <button class="work" data-index="${i}" aria-label="${w.ai.name}・${w.name}を開く　${meta(w)}${finished?'　体験済み':''}">
+ <span class="art" aria-hidden="true">
+ ${w.wordmark?'<img class="type" src="art/'+w.wordmark+'" alt="">':'<b class="altType">'+(w.posterText||w.ai.name)+'</b>'}
+ <img class="actor" src="art/${w.character||'char-boss.webp'}" alt="">
+ <span class="go">${icon(w.external?'arrow':'play')}</span>
+ </span>
+ <span class="copy"><span class="maker">${w.ai.name}</span><span class="provider">${provider(w)}</span>
+ <strong>${w.name}</strong><span class="meta">${meta(w)}</span></span>
+ </button>
+ <button class="detail" data-about="${i}" aria-label="${w.ai.name}・${w.name}の制作詳細">制作詳細 ${icon('arrow')}</button>
+ ${finished?'<span class="status">'+icon('done')+'体験済み</span>':''}</article>`;
+}
 function cards(){
- $('cards').innerHTML=works.map((w,i)=>`<button class="work" data-index="${i}" aria-label="作品${letter(i)}　${w.name}　動画${w.time}と6問の診断${seen.has(i)?'　診断済み':''}">
- <img class="pic" src="${w.id}.jpg" alt=""><span class="letter">${letter(i)}</span>
- <span class="detail"><strong>${w.name}</strong><span class="meta">${icon('movie')}${w.time}<em></em>6問</span></span>
- <span class="go">${icon('arrow')}</span>${seen.has(i)?'<span class="status">'+icon('done')+'診断済み</span>':''}</button>`).join('');
- $('progress').innerHTML=works.map((w,i)=>'<i aria-hidden="true" class="'+(i<seen.size?'on':'')+'"></i>').join('')+'<b>'+seen.size+' / 3 診断済み</b>';
- $('home').classList.toggle('complete',seen.size===3);
- $('reset').hidden=!frames.size&&!revealed;
+ visible=[];
+ $('cards').innerHTML=Object.entries(themes).map(([key,t])=>{
+  const group=works.map((w,i)=>i).filter(i=>{
+   const w=works[i];
+   return w.theme===key&&(!theme||key===theme)&&(!company||w.ai.company===company)&&(!tool||w.ai.tool===tool);
+  });
+  if(!group.length)return '';
+  visible.push(...group);
+  const count=group.filter(i=>seen.has(i)).length;
+  return `<section class="collection">
+   <div class="topic"><span class="tag">${t.title}</span><span class="progress">${count} / ${group.length} 体験済み</span></div>
+   <h2>${t.question}</h2><p class="intro">${t.intro.split('、').map((line,k,all)=>'<span>'+line+(k<all.length-1?'、':'')+'</span>').join('')}</p>
+   <div class="grid">${group.map(poster).join('')}</div>
+   </section>`;
+ }).join('')||'<p>条件に合う作品がありません。</p>';
+ $('summary').hidden=!(company||tool||theme);
+ $('summary').innerHTML=[company,tool,themes[theme]?.title,visible.length+'作品'].filter(Boolean).join(' / ')+' <button id="remove">絞り込み解除 ×</button>';
+ $('remove').onclick=()=>{company=tool=theme='';cards()};
+ $('filter').classList.toggle('chosen',!$('summary').hidden);
+ $('authors').hidden=!visible.length;
+ $('reset').hidden=!frames.size&&!seen.size;
 }
 function nextIndex(){
- for(let n=1;n<=3;n++){const i=(active+n)%3;if(i!==active&&!seen.has(i))return i}
+ const current=visible.indexOf(active);
+ for(let n=1;n<visible.length;n++){
+  const i=visible[(current+n)%visible.length];if(!seen.has(i))return i;
+ }
  return -1;
 }
 function nav(){
- $('which').textContent='作品 '+letter(active);
- $('next').innerHTML=(seen.size===3?'AIを見る':(nextIndex()<0?'一覧へ':'次の作品'))+icon('arrow');
+ $('which').textContent=works[active].ai.name;
+ $('next').innerHTML=(nextIndex()<0?'制作詳細':'次の作品')+icon('arrow');
 }
 function pause(frame){
  try{frame.contentDocument.querySelectorAll('video,audio').forEach(v=>v.pause())}catch{}
 }
 function hideCurrent(){
- if(active<0)return;
  const pane=frames.get(active);
  if(pane){pause(pane.frame);pane.el.hidden=true}
 }
 function mount(i){
  const w=works[i],el=document.createElement('div'),frame=document.createElement('iframe');
- frame.title='作品 '+letter(i)+' '+w.name;
+ frame.title=w.ai.name+' '+w.name;
  frame.allow='fullscreen';frame.allowFullscreen=true;
  const load=document.createElement('div');
  load.className='load';load.textContent='作品を読み込んでいます…';
@@ -59,25 +89,23 @@ function mount(i){
  frame.onload=()=>{
   clearTimeout(pane.timer);
   const d=frame.contentDocument;
-  if(!d?.querySelector('video'))return fail();
+  if(!d?.body||(w.time&&!d.querySelector('video')))return fail();
   load.hidden=true;
-  if(w.id==='clay'){
-   // 再生後もボタンの位置を安定させる。元の公開ページには影響しない。
+  if(w.adapter==='clay'){
    const style=d.createElement('style');
    style.textContent='#btn-video-to-quiz.highlight{animation:none}';
    d.head.append(style);
   }
-  // 作品内の結果表示だけを判定。回答・カードの内容は取得しない。
+  // 結果画面の有無だけを判定。回答は収集しない。
   const observe=()=>{
-   if(!seen.has(i)&&d.querySelector(w.result)){
+   if(!seen.has(i)&&(!w.result||d.querySelector(w.result))){
     seen.add(i);if(active>=0)nav();cards();pane.observer.disconnect();
    }
   };
   pane.observer=new MutationObserver(observe);
   pane.observer.observe(d.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
   observe();
-  // 作品内の画面切替でブラウザの履歴を増やさない。
-  if(w.id==='ink')d.addEventListener('click',e=>{
+  if(w.adapter==='ink')d.addEventListener('click',e=>{
    const a=e.target.closest('a[href^="#"]');if(!a)return;
    e.preventDefault();frame.contentWindow.location.replace(a.href);
   });
@@ -90,10 +118,12 @@ function destroy(i){
 }
 function openWork(i){
  if($('sheet').open)$('sheet').close();
- if(active<0){
-  originY=window.scrollY;
-  history.pushState({view:true},'',location.href);
- }else hideCurrent();
+ const w=works[i];
+ if(w.external){
+  window.open(w.src,'_blank','noopener,noreferrer');seen.add(i);cards();if(active>=0)nav();return;
+ }
+ if(active<0){originY=window.scrollY;history.pushState({view:true},'',location.href)}
+ else hideCurrent();
  active=i;$('home').hidden=true;$('viewer').hidden=false;document.body.classList.add('playing');
  nav();
  if(!frames.has(i))mount(i);else frames.get(i).el.hidden=false;
@@ -104,33 +134,59 @@ function library(){
  const prev=active;
  hideCurrent();active=-1;
  $('viewer').hidden=true;$('home').hidden=false;document.body.classList.remove('playing');cards();
- window.scrollTo(0,originY);$('cards').children[prev].focus({preventScroll:true});
+ window.scrollTo(0,originY);document.querySelector('.work[data-index="'+prev+'"]')?.focus({preventScroll:true});
 }
 function back(){if(history.state?.view)history.back();else library()}
 if(history.state?.view)history.replaceState(null,'',location.href);
 window.onpopstate=()=>{if($('sheet').open)$('sheet').close();library()};
 $('back').onclick=back;
-$('next').onclick=()=>{if(seen.size===3)return authors();const i=nextIndex();if(i<0)back();else openWork(i)};
-$('cards').onclick=e=>{const b=e.target.closest('.work');if(b)openWork(+b.dataset.index)};
+$('next').onclick=()=>{const i=nextIndex();if(i<0)details(active);else openWork(i)};
+$('cards').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-about'))details(+b.dataset.about);
+ else if(b.hasAttribute('data-index'))openWork(+b.dataset.index);
+};
 function dialog(title,content){
  if(active>=0)pause(frames.get(active).frame);
  $('dTitle').textContent=title;$('inside').innerHTML=content;
  if(!$('sheet').open)$('sheet').showModal();
+ $('sheet').scrollTop=0;
 }
-function credits(){
- revealed=true;$('reset').hidden=false;
- dialog('作品をつくったAI',works.map((w,i)=>`<button class="credit" data-index="${i}"><img alt="" src="${w.id}.jpg"><span><small>${letter(i)}　${w.name}</small><b>${w.by}</b></span>${icon('arrow')}</button>`).join('')+'<p>作品をタップすると、もう一度開けます。</p>');
- document.querySelectorAll('.credit').forEach(b=>b.onclick=()=>openWork(+b.dataset.index));
+function details(index){
+ const w=works[index];
+ dialog('制作の詳細',`<div class="tabs">${visible.map(i=>`<button data-tab="${i}" aria-pressed="${i===index}">${works[i].ai.name}</button>`).join('')}</div>
+  <div class="bio">${w.still?'<img src="'+w.still+'" alt="">':''}<div><small>${provider(w)}</small><h3>${w.name}</h3><p>${meta(w)}</p></div></div>
+  <p class="specs">${w.specs||''}</p>
+  <dl>${(w.notes||[]).map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')}</dl>
+  <button id="try" class="solid">${active===index?'作品に戻る':w.ai.name+'の作品を開く'} ${icon('arrow')}</button>`);
+ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{details(+b.dataset.tab);document.querySelector('[aria-pressed="true"]').focus({preventScroll:true})});
+ $('try').onclick=()=>active===index?$('sheet').close():openWork(index);
 }
-function authors(){
- if(revealed||seen.size===3)return credits();
- dialog('つくったAIを表示しますか？','<p>3つの作品を先に試すと、作者を知らずに<br>見比べることができます。</p><button class="solid" id="show">今すぐ見る</button><button id="later" style="min-height:44px;margin-top:8px">あとで見る</button>');
- $('show').onclick=credits;$('later').onclick=()=>$('sheet').close();
-}
-$('authors').onclick=authors;
+$('authors').onclick=()=>details(visible[0]);
+$('filter').onclick=()=>{
+ const list=(items,val,title)=>'<option value="">'+title+'</option>'+[...new Set(items)].map(v=>'<option '+(v===val?'selected':'')+'>'+v+'</option>').join('');
+ dialog('作品を絞り込む',`<div class="filters"><label>会社<select id="org">${list(works.map(w=>w.ai.company),company,'すべての会社')}</select></label>
+ <label>制作ツール<select id="tool"></select></label>
+ <label ${Object.keys(themes).length<2?'hidden':''}>お題<select id="theme"><option value="">すべてのお題</option>${Object.entries(themes).map(([k,v])=>'<option value="'+k+'" '+(theme===k?'selected':'')+'>'+v.title+'</option>').join('')}</select></label>
+ <button class="solid" id="apply"></button><button id="all">すべての作品を表示</button></div>`);
+ const byOrg=()=>works.filter(w=>(!$('org').value||w.ai.company===$('org').value)&&(!$('theme').value||w.theme===$('theme').value));
+ function count(){const n=byOrg().filter(w=>!$('tool').value||w.ai.tool===$('tool').value).length;$('apply').disabled=!n;$('apply').textContent=n?n+'作品を表示':'該当する作品がありません'}
+ const refresh=val=>{
+  $('tool').innerHTML=list(byOrg().map(w=>w.ai.tool),val,'すべてのツール');
+  for(const option of [...$('tool').options].slice(1)){
+   const key=option.value;
+   const aliases=[...new Set(byOrg().filter(w=>w.ai.tool===key&&w.ai.name!==key).map(w=>w.ai.name))];
+   if(aliases.length){option.value=key;option.textContent=key+'（'+aliases.join('・')+'）'}
+  }
+  count();
+ };
+ refresh(tool);$('org').onchange=$('theme').onchange=()=>refresh('');$('tool').onchange=count;
+ $('apply').onclick=()=>{company=$('org').value;tool=$('tool').value;theme=$('theme').value;cards();$('sheet').close()};
+ $('all').onclick=()=>{$('remove').click();$('sheet').close()};
+};
 $('reset').onclick=()=>{
- dialog('最初から体験しますか？','<p>開いている3作品の回答と結果を消して、<br>作品の並びをシャッフルします。</p><button id="clear" class="solid">リセットする</button>');
- $('clear').onclick=()=>{[...frames.keys()].forEach(destroy);revealed=false;seen.clear();shuffle();cards();$('sheet').close();window.scrollTo(0,0)};
+ dialog('最初から体験しますか？','<p>開いている作品の回答と結果を消して、作品の順番をシャッフルします。</p><button id="clear" class="solid">リセットする</button>');
+ $('clear').onclick=()=>{[...frames.keys()].forEach(destroy);seen.clear();shuffle();cards();$('sheet').close();window.scrollTo(0,0)};
 };
 $('share').onclick=()=>{
  dialog('スマホで開く・共有する','<img class="qr" src="qr.png" alt="この比較ページのQRコード"><input id="addr" readonly aria-label="共有URL"><button id="copy" class="solid" aria-live="polite">リンクをコピー</button><p style="margin-top:12px">作品の並びは開くたびに変わります。</p>');

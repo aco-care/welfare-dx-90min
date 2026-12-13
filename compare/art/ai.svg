@@ -1,0 +1,9 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="125" height="124" viewBox="-7 -3 125 124" role="img" aria-label="AI" fill-rule="evenodd" stroke="#100b1b" stroke-width="1.8" stroke-linejoin="round">
+  <title>AI</title>
+  <defs><g id="letters">
+    <path transform="translate(1 1) scale(1.02 0.99) rotate(4 35 56)" d="M1 89 C4 65 14 8 33 4 C51 0 61 26 67 59 C72 88 81 109 66 112 C55 115 50 100 47 89 L26 92 C24 107 18 116 8 112 C0 109 -1 101 1 89Z M37 41 C32 46 29 63 30 67 L42 65 C43 61 39 43 37 41Z"/>
+    <path transform="translate(73 -3) scale(1.08 1.02) rotate(7 35 56)" d="M5 22 C8 -2 30 1 31 19 C33 41 34 89 29 102 C23 119 5 110 3 94 C0 75 2 40 5 22Z"/>
+  </g></defs>
+  <use xlink:href="#letters" transform="translate(2 3.8)" fill="#100b1b"/>
+  <use xlink:href="#letters" fill="#fff21b"/>
+</svg>

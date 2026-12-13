@@ -1,0 +1,12 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="347" height="135" viewBox="-2 -9 347 135" role="img" aria-label="COMIC" fill-rule="evenodd" stroke="#100b1b" stroke-width="1.8" stroke-linejoin="round">
+  <title>COMIC</title>
+  <defs><g id="letters">
+    <path transform="translate(-1 9) scale(1 0.95) rotate(-8 35 56)" d="M70 19 C72 42 46 33 44 26 C32 29 15 87 39 82 C51 79 59 61 69 70 C82 82 59 110 35 111 C7 113 -3 83 3 53 C10 18 34 -3 55 2 C64 4 70 11 70 19Z"/>
+    <path transform="translate(63 2) scale(0.97 1.04) rotate(-1 35 56)" d="M41 3 C65 1 74 27 72 54 C69 85 55 113 32 111 C12 110 -2 89 2 54 C6 23 19 5 41 3Z M40 34 C30 30 24 80 33 81 C42 82 49 36 40 34Z"/>
+    <path transform="translate(129 -6) scale(1 1.06) rotate(-3 35 56)" d="M2 77 C4 52 6 5 20 4 C32 3 40 38 47 54 C55 37 63 -1 79 4 C90 8 92 38 95 63 C98 88 98 114 82 111 C71 109 72 85 70 63 C54 113 43 119 26 66 C26 91 23 113 11 111 C-2 108 1 92 2 77Z"/>
+    <path transform="translate(223 2) scale(1.1 1.03) rotate(3 35 56)" d="M5 22 C8 -2 30 1 31 19 C33 41 34 89 29 102 C23 119 5 110 3 94 C0 75 2 40 5 22Z"/>
+    <path transform="translate(260 8) scale(1.03 0.96) rotate(7 35 56)" d="M59 3 C75 11 78 35 64 39 C52 43 50 24 44 29 C25 45 22 85 34 85 C46 85 55 64 66 73 C78 84 57 111 36 112 C13 113 -1 97 3 60 C7 25 34 -7 59 3Z"/>
+  </g></defs>
+  <use xlink:href="#letters" transform="translate(2 3.8)" fill="#100b1b"/>
+  <use xlink:href="#letters" fill="#beff26"/>
+</svg>

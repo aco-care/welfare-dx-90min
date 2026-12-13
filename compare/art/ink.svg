@@ -1,0 +1,10 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="204" height="132" viewBox="-2 -8 204 132" role="img" aria-label="INK" fill-rule="evenodd" stroke="#100b1b" stroke-width="1.8" stroke-linejoin="round">
+  <title>INK</title>
+  <defs><g id="letters">
+    <path transform="translate(0 6) scale(1.14 0.98) rotate(-5 35 56)" d="M5 22 C8 -2 30 1 31 19 C33 41 34 89 29 102 C23 119 5 110 3 94 C0 75 2 40 5 22Z"/>
+    <path transform="translate(36 3) scale(1.04 0.96) rotate(-2 35 56)" d="M4 86 C4 52 -3 6 13 4 C27 2 36 29 49 54 C52 21 47 7 59 4 C80 -2 74 44 75 66 C75 94 73 111 62 112 C48 114 39 87 28 62 C26 86 33 109 18 111 C7 113 4 99 4 86Z"/>
+    <path transform="translate(111 -5) scale(1.03 1.03) rotate(7 35 56)" d="M6 18 C13 -4 33 -3 31 22 L29 44 C46 23 59 -4 73 7 C87 18 64 41 47 57 C67 76 91 103 71 110 C58 114 38 89 29 76 C29 94 29 109 16 111 C-1 114 2 81 2 58 C2 40 3 26 6 18Z"/>
+  </g></defs>
+  <use xlink:href="#letters" transform="translate(2 3.8)" fill="#100b1b"/>
+  <use xlink:href="#letters" fill="#ffea22"/>
+</svg>
