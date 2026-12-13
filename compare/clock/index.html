@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>空いた半日のゆくえ診断</title>
+<meta name="claude:search" content="福祉・介護の現場向けの短いスマホ診断です。昼ごはんの6つの場面を1タップずつ選ぶと、ケアの見方を表す理論カード2枚と、自動化の先の具体例1つ（絵つき）、質疑で聞ける一言が縦に並んで出ます。名前の入力は不要で、回答は端末の中だけで計算します。">
+<style>
+/* ==========================================================
+   ★デザイン設定（ここだけ変えれば、色や雰囲気を一括で変更できます）
+   ========================================================== */
+:root{
+  --ink:#20262E;            /* 線と文字の色 */
+  --sub:#5B6470;            /* 補助の文字色 */
+  --paper:#FFFFFF;          /* カードの色 */
+  --yellow:#FFD95A;         /* はじめ・結果の頭の背景 */
+  --cream:#FFF1CF;          /* 最後の一言の背景 */
+  --mint:#E3F4F1;           /* 本文の背景 */
+  --navy:#1E3A4A;           /* 「ひらける一歩」の背景 */
+  --accent:#E96B3F;         /* 目立たせる色（ボタン） */
+  --fam1:#E96B3F;           /* ファミリー①その人を見る */
+  --fam2:#1F7A6E;           /* ファミリー②選ぶ・残す */
+  --fam3:#2F7FB8;           /* ファミリー③周囲・地域と安全 */
+  --fam4:#7A58B0;           /* ファミリー④自動化の罠・チームの壁 */
+  --font:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI","Meiryo",system-ui,sans-serif;
+  --r:22px;                 /* 角の丸み */
+  --max:460px;              /* 画面の最大幅 */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font);color:var(--ink);background:var(--mint);line-height:1.6;line-break:strict;overflow-wrap:anywhere}
+button{font-family:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;border:none;background:none}
+img{display:block;max-width:100%}
+.p{display:inline-block}                     /* 文節のかたまり（途中で改行させない） */
+#app{max-width:var(--max);margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.dots{background-image:radial-gradient(rgba(32,38,46,.10) 1.5px,transparent 1.6px);background-size:18px 18px}
+.box{background:var(--paper);border:3px solid var(--ink);border-radius:var(--r);box-shadow:0 6px 0 rgba(32,38,46,.22)}
+.chip{display:inline-block;background:var(--paper);border:2.5px solid var(--ink);border-radius:999px;padding:3px 14px;font-weight:700;font-size:14px;line-height:1.5}
+.pill{background:var(--paper);border:2.5px solid var(--ink);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;box-shadow:0 3px 0 rgba(32,38,46,.22)}
+.wave{display:block;width:100%;height:24px}
+.pop{animation:pop .35s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{transform:translateY(14px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.pop,.bob{animation:none!important}}
+
+/* ---- はじめの画面 ---- */
+.start{flex:1;display:flex;flex-direction:column}
+.hero{background-color:var(--yellow);padding:18px 18px 8px}
+.herotop{display:flex;gap:14px;align-items:center}
+.face{flex:none;width:104px;height:104px;border-radius:50%;background:#FFF8E0;border:3px solid var(--ink);box-shadow:0 5px 0 rgba(32,38,46,.22);overflow:hidden;display:flex;align-items:flex-start;justify-content:center}
+.face img{width:98px;max-width:none;margin-top:5px}
+.bob{animation:bob 2.4s ease-in-out infinite}
+.hero h1{font-size:25px;line-height:1.25;margin:8px 0 6px;text-wrap:balance}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags .chip{background:#FFF8E0;font-size:13px;padding:1px 11px}
+.bubble{position:relative;margin-top:16px;padding:14px 16px;font-size:16px;font-weight:700;line-height:1.65;text-wrap:pretty}
+.bubble::before{content:"";position:absolute;left:38px;top:-13px;width:20px;height:20px;background:var(--paper);border-left:3px solid var(--ink);border-top:3px solid var(--ink);transform:rotate(45deg)}
+.bubble em{font-style:normal;background:linear-gradient(transparent 62%,#FFD95A 62%)}
+.startbody{flex:1;padding:10px 18px 22px;display:flex;flex-direction:column;gap:14px}
+.startcard{padding:16px;text-align:center}
+.startcard p{font-size:14.5px;color:var(--sub);margin-bottom:12px;text-wrap:pretty}
+.cta{display:block;width:100%;background:var(--accent);color:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:0 7px 0 #B94E29;font-size:20px;font-weight:800;padding:15px 10px;transition:transform .08s,box-shadow .08s}
+.cta:active{transform:translateY(5px);box-shadow:0 2px 0 #B94E29}
+.note{font-size:12px;color:var(--sub);text-align:center}
+.scenes{display:flex;flex-wrap:wrap;gap:8px 6px;justify-content:center}
+.scenes b{flex-basis:100%;text-align:center;font-size:14px;color:var(--sub)}
+.scenes .chip{font-size:13.5px;padding:2px 12px}
+.sub2{display:block;width:100%;background:#FFF4C4;border:3px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 rgba(32,38,46,.22);font-size:16px;font-weight:700;padding:12px}
+
+/* ---- 質問の画面 ---- */
+.q{flex:1;display:flex;flex-direction:column;padding:12px 14px 16px;gap:12px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.prog{display:flex;align-items:center;gap:6px}
+.prog i{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink);background:#F3EAD3}
+.prog i.done{background:var(--fam2)}
+.prog i.now{background:var(--accent);transform:scale(1.25)}
+.prog b{margin-left:4px;font-size:14px}
+.qcard{position:relative;padding:16px 16px 16px}
+.qtag{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:3px 14px;font-size:14px;font-weight:700;transform:rotate(-1.5deg);margin-bottom:8px}
+.qsit{font-size:16.5px;line-height:1.6;text-wrap:pretty}
+.qsit span.s{display:block}
+.qask{margin-top:8px;clear:both;font-size:22px;font-weight:800;line-height:1.4;text-wrap:balance}
+.qask .mk{background:linear-gradient(transparent 60%,var(--yellow) 60%)}
+.peek{float:right;width:66px;margin:-8px -6px 0 8px;pointer-events:none;transform:rotate(7deg);shape-outside:inset(0)}
+.opts{display:flex;flex-direction:column;gap:11px;flex:1;max-height:470px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;width:100%;flex:1;min-height:66px;font-size:17px;font-weight:700;line-height:1.45;text-wrap:pretty;transition:transform .08s,box-shadow .08s}
+.opt:active,.opt.on{transform:translateY(4px);box-shadow:0 2px 0 rgba(32,38,46,.22)}
+.opt.on{background:#FFF4C4}
+.badge{flex:none;width:36px;height:36px;border-radius:50%;border:2.5px solid var(--ink);color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 0 rgba(32,38,46,.25)}
+.hint{text-align:center;font-size:13px;font-weight:700;color:rgba(32,38,46,.7)}
+
+/* ---- 結果の画面（縦にスクロール） ---- */
+.res{flex:1}
+.rhero{background-color:var(--yellow);padding:12px 16px 6px;text-align:center}
+.rnav{display:flex;justify-content:space-between;margin-bottom:6px}
+.rhero .face{margin:0 auto;width:112px;height:112px}
+.rhero .face img{width:104px}
+.shout{display:inline-block;background:var(--ink);color:var(--yellow);border-radius:999px;padding:4px 16px;font-weight:800;font-size:15px;margin:10px 0}
+.pair{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.pair span.f{color:#fff;border:3px solid var(--ink);border-radius:14px;padding:6px 14px;font-weight:800;font-size:18px;box-shadow:0 4px 0 rgba(32,38,46,.25)}
+.pair b{font-size:20px}
+.rhero p{font-size:14px;margin-top:10px;text-wrap:balance}
+.band{color:#fff;padding:14px 18px 10px}
+.band .lab{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;opacity:.95}
+.num{flex:none;width:42px;height:42px;border-radius:50%;background:var(--yellow);color:var(--ink);border:2.5px solid var(--ink);font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.band h2{font-size:23px;line-height:1.35;margin:8px 0 8px;text-wrap:balance}
+.band .chip{font-size:13px;color:var(--ink);transform:rotate(-1deg)}
+.sec{padding:14px 16px 18px;display:flex;flex-direction:column;gap:12px}
+.one{border:2.5px dashed #9AA3AD;border-radius:16px;background:#fff;padding:12px 14px;font-size:15.5px;font-weight:600;text-wrap:pretty}
+.gn{padding:12px 14px;border-left-width:9px}
+.gn .t{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;margin-bottom:4px}
+.gn .ic{width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:800}
+.gn p{font-size:16px;font-weight:700;line-height:1.55;text-wrap:pretty}
+.good{border-left-color:var(--fam2)} .good .t{color:var(--fam2)} .good .ic{background:var(--fam2)}
+.narrow{border-left-color:#C8622B;background:#FFF8EE} .narrow .t{color:#B4541F} .narrow .ic{background:#C8622B}
+.but{align-self:center;background:#FFF4C4;border:2px solid var(--ink);border-radius:999px;padding:1px 14px;font-size:13px;font-weight:700;margin:-4px 0}
+.step{background-color:var(--navy);color:#fff;padding:16px 16px 22px}
+.step .chip{background:var(--yellow);color:var(--ink);transform:rotate(-1.5deg);margin-bottom:12px}
+.pic{position:relative;padding:8px;background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:0 7px 0 rgba(0,0,0,.3);transform:rotate(-.6deg);width:100%}
+.pic img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:13px;background:#ddd}
+.pic small{position:absolute;right:16px;bottom:16px;background:rgba(32,38,46,.86);color:#fff;border-radius:999px;padding:2px 12px;font-size:12px;font-weight:700}
+.step h3{color:var(--yellow);font-size:21px;line-height:1.35;margin:16px 0 6px;text-wrap:balance}
+.step p{font-size:15.5px;line-height:1.75;text-wrap:pretty}
+.fin{background-color:var(--cream);padding:18px 16px 26px;display:flex;flex-direction:column;gap:12px}
+.fin .ft{align-self:center;background:var(--accent);color:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:4px 16px;font-weight:800;font-size:14px;transform:rotate(1deg);box-shadow:0 4px 0 #B94E29}
+.quote{position:relative;padding:22px 16px 14px;box-shadow:0 7px 0 var(--accent);margin-top:8px}
+.quote::before{content:"“";position:absolute;left:14px;top:-22px;width:42px;height:42px;border-radius:50%;background:var(--yellow);border:2.5px solid var(--ink);font-size:30px;font-weight:800;line-height:50px;text-align:center}
+.quote p{font-size:20px;font-weight:800;line-height:1.5;text-wrap:balance}
+.quote .keep{display:block;width:fit-content;margin:10px 0 0 auto;background:#FFF4C4;border:2px solid var(--ink);border-radius:999px;padding:1px 12px;font-size:12.5px;font-weight:700;transform:rotate(-1.5deg)}
+.btn{display:block;width:100%;padding:12px;font-size:16px;font-weight:700;text-align:center}
+.more{padding:12px 14px}
+.more summary{font-weight:800;font-size:16px;cursor:pointer;list-style:none;text-align:center}
+.more summary::-webkit-details-marker{display:none}
+.more .g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.more figure{border:2.5px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff}
+.more figure img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.more figcaption{font-size:12.5px;font-weight:700;line-height:1.35;padding:5px 7px}
+.famlist{display:flex;flex-direction:column;gap:10px}
+.famrow{padding:10px 14px;border-left-width:9px}
+.famrow b{display:block;font-size:17px}
+.famrow>span{display:block;font-size:15px;font-weight:700}
+.zoom{position:fixed;inset:0;background:rgba(20,24,30,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:9;padding:12px;overflow-y:auto}
+.zoom .zc{width:100%;max-width:560px;background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 rgba(0,0,0,.45);overflow:hidden;margin:auto 0 0}
+.zoom .zc img{display:block;width:100%;border-bottom:3px solid var(--ink)}
+.zoom .zb{padding:12px 16px 16px;text-align:left}
+.zoom .zf{display:inline-block;color:#fff;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 11px;margin-bottom:6px}
+.zoom h3{font-size:19px;line-height:1.4;margin:0 0 6px}
+.zoom .zt{font-size:15px;line-height:1.75;margin:0}
+.zoom .zv{font-size:13.5px;line-height:1.6;margin:10px 0 0;padding:8px 11px;border-radius:12px;background:var(--cream,#fff3cf);font-weight:600}
+.zoom>button{color:#fff;font-weight:700;font-size:16px;border:2px solid #fff;border-radius:999px;padding:7px 26px;margin:0 0 auto}
+.more .g figure,.g figure{cursor:pointer}
+.taphint{font-size:12.5px;font-weight:700;text-align:center;margin:0 0 8px;opacity:.75}
+.sim{padding:14px;font-size:13px;background:#fff;flex:1}
+.sim table{border-collapse:collapse;width:100%;margin:8px 0}
+.sim th,.sim td{border:1px solid #ccc;padding:4px 6px;text-align:right}
+.sim th:first-child,.sim td:first-child{text-align:left}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ==========================================================
+   ★キャラクター（チクタ）の絵。ファイル名を変えると差し替わります。
+   ========================================================== */
+const IMG = "img/";   // 絵を置いたフォルダ
+const CHARA = {
+  start:  "c-ex-bigjoy.png",
+  result: "c-sit-cards-1.png",
+  flat:   "c-ex-thinking.png",
+  // 質問1〜6でのぞく顔
+  peek: ["c-ex-surprised.png","c-ex-thinking.png","c-ex-worried.png","c-tilt-2.png","c-ex-bashful.png","c-ex-smile.png"]
+};
+const EX_IMG = c => IMG + "ex-" + c + ".jpg";   // 「自動化の先の例」8枚の絵
+
+/* ==========================================================
+   ★文言設定（事業所ごとに書き換えるのは主にここです）
+   ========================================================== */
+const TEXT = {
+  event: "福祉・介護DX見学会｜2分チェック",
+  title: "空いた半日のゆくえ",
+  tags: ["全6問","約2分","名前いらず"],
+  // ↓チクタの吹き出し。<em>〜</em> は黄色のマーカーになります
+  bubble: "献立から片付けまで自動になると、40人の食堂で<em>200分</em>あきます。その時間、<em>どこへ行く？</em>",
+  // ↓他の職種が自分ごとにできるようにする補助線
+  bridge: "昼ごはんの6場面を、直感でタップするだけ。検査・服薬・送迎・事務など、あなたの仕事に置きかえても大丈夫です。",
+  cta: "6問チェックをはじめる →",
+  scenes: "出てくる6つの場面",
+  privacy: "回答はこの端末の中だけで計算され、どこにも送られません。",
+  back: "← 戻る",
+  restart: "最初へ",
+  hint: "ピンとくるものを1つタップ！",
+  shout: "＼ この2つの見方が強く出ました ／",
+  why: "6つの選択から見えた、今日のあなたの2つの見方です。",
+  firstLabel: "いちばん多く選んだ見方",
+  secondLabel: "あわせて効いていた見方",
+  goodLabel: "うまく働くと",
+  butLabel: "でも、行きすぎると…",
+  narrowLabel: "狭くなると",
+  exampleLabel: "03｜空いた時間でひらける一歩",
+  zoomLabel: "タップで拡大",
+  zoomView: "もとの見方：",
+  tapHint: "絵をタップすると、どんな例かが読めます",
+  // ↓見学会での配置に合わせて変える（質疑の前なら「質疑で聞いてみたい一言」、最後なら「持ち帰る一言」）
+  takeawayLabel: "FINAL｜このあとの質疑で聞いてみたい一言",
+  keep: "スクショして持ち帰りOK",
+  reviewLast: "← 最後の質問を見直す",
+  again: "最初からやり直す",
+  moreLabel: "ほかの例も見る（全8つ）",
+  // ↓点差がほぼ平坦だったときの固定表示
+  flatShout: "＼ 4つの見方が、ほぼ同じ重さ ／",
+  flatWhy: "今日の答えは、いくつもの見方にほぼ同じ重さで分かれました。どれか1つに決めず、4つの入口をそのまま並べます。",
+  flatExamplesLabel: "03｜気になる一歩を1つ",
+  flatTakeaway: "自動化で浮いた時間は、いま何に使われていますか？"
+};
+// 質問カードの上に付く短い見出し（質問1〜6）
+const QTAGS = ["200分あいたら","意見が割れたら","40分か、15分か","数字は正常、でも","「自分でいれたい」","半日あいたら"];
+// 質問ごとの背景色
+const QBG = ["#FFE08A","#FFB89A","#BFE6DC","#BBD9F2","#D9C8F0","#FFD95A"];
+// 選択肢を画面に並べる順（上から）。どのファミリーも同じ位置に偏らないよう、総当たりで決めた順です。採点には影響しません。
+const ORDER = [[1,0,2,3],[1,3,0,2],[2,1,3,0],[3,0,2,1],[0,3,2,1],[0,3,2,1]];
+const BADGE = ["#E96B3F","#1F7A6E","#2F7FB8","#D9931A"];
+
+/* ==========================================================
+   ★ファミリー（4つ）と理論カード（8枚）
+   good / narrow は各40字以内。narrow は人ではなく「状態」を主語にします。
+   ========================================================== */
+const FAMILIES = {
+  "1": { name: "その人を見る",           color: "var(--color-fam1)" },
+  "2": { name: "選ぶ・残す",             color: "var(--color-fam2)" },
+  "3": { name: "周囲・地域と安全",       color: "var(--color-fam3)" },
+  "4": { name: "自動化の罠・チームの壁", color: "var(--color-fam4)" }
+};
+const CARDS = {
+  "1a": { headline: "「できる」から見はじめる", theory: "ストレングス視点",
+    one: "困りごとより先に、その人の得意・好き・できていることを見る見方です。",
+    good: "任せられる出番が見つかり、本人の役割が一つ増える。",
+    narrow: "できること探しが目的になり、できない日の居場所が減る。" },
+  "1b": { headline: "何もせず、そばにいる", theory: "ケアの倫理（「する」と「いる」）",
+    one: "処置は機械に渡せても、同じ場に「いる」ことは人に残る、という見方です。",
+    good: "反応を求めない時間ができ、安心がゆっくり積もる。",
+    narrow: "「いるだけ」が続き、必要な手当てや確認が後ろに回る。" },
+  "2a": { headline: "一緒に確かめて決める", theory: "意思決定支援（共同意思決定）",
+    one: "専門職の知識と本人の思いをすり合わせ、決める場に本人がいるようにします。",
+    good: "見えた事実、こちらの解釈、確かめた意思を分けて話せる。",
+    narrow: "急ぐ場面で、表情ひとつが「本人の意思」として扱われる。" },
+  "2b": { headline: "少し危なくても「自分で」", theory: "リスクの尊厳（手を出しすぎない）",
+    one: "安全のために代わりにやりすぎず、本人が試す余地を残す見方です。",
+    good: "残っている力が使われ、「自分でやれた」が一日に一つ残る。",
+    narrow: "「本人の希望だから」で話が止まり、備えや見守りが薄くなる。" },
+  "3a": { headline: "環境の側をひらく", theory: "ICF「活動と参加」",
+    one: "できなさを本人でなく環境との間に見て、道具やAIを参加を広げる環境として使います。",
+    good: "道具や段取りを変えるだけで、参加できる場面が増える。",
+    narrow: "参加の回数が目標になり、本人が望まない外出や役割が増える。" },
+  "3b": { headline: "驚かせない、急がせない", theory: "トラウマインフォームドケア",
+    one: "困った行動の奥に怖さがあるかもしれないと考え、安心を先につくる見方です。",
+    good: "予告と選べる余地が増え、拒否やこわばりが減っていく。",
+    narrow: "慎重さが重なって、新しいことを試す機会まで減っていく。" },
+  "4a": { headline: "機械の答えを一度うたがう", theory: "自動化バイアス（倫理的なAI利用）",
+    one: "機械の提案や数字を信じすぎていないか、人が確かめて決める余地を残します。",
+    good: "数字と自分の目の両方で見て、ずれに早く気づける。",
+    narrow: "確かめ直しが増えすぎて、せっかく浮いた時間がまた消える。" },
+  "4b": { headline: "作ったら、となりに見せる", theory: "多職種連携・暗黙知の共有",
+    one: "一人の工夫や気づきを、職種をこえて言葉にし、チームのものにする見方です。",
+    good: "一人の工夫が他の職種に渡り、同じ苦労が一つ減る。",
+    narrow: "共有の会議や報告が増えて、本人のそばにいる時間が減る。" }
+};
+
+/* ==========================================================
+   ★「自動化の先の具体例」8個（理論カードと1対1。本文は80〜100字）
+   ========================================================== */
+const EXAMPLES = {
+  "1a": { title: "みんなの修理・改造工房",
+    text: "壊れた家電や車椅子を持ち込める場をつくり、利用者が「直せる人」になる。工具を握る人も、直す順番を目で選ぶ人も、同じ工房の一員。まずは施設の備品1つから始められる。" },
+  "1b": { title: "何もしなくていいオンライン縁側",
+    text: "離れた友人や家族、なじみの店と映像と音でゆるくつなぎ、反応を求めずに同じ時間を過ごす。話さなくても、途中で抜けても、それで参加。タブレット1台あれば明日から試せる。" },
+  "2a": { title: "感覚で選ぶ「今日のメニュー」",
+    text: "匂い・温度・食感を一つずつ試して、今日のおやつや誰かに渡すお菓子を一緒に決める。調理は職員。見えた反応とこちらの解釈は分けて残し、「選ばない」も選択肢に入れる。" },
+  "2b": { title: "育てて、作って、誰かに渡す",
+    text: "プランターで育てた野菜を自分で切って料理し、誰かに渡すところまでやってみる。包丁や火は、危なさの幅を本人と決めてから。スイッチで水やりをする係も、大事な役割になる。" },
+  "3a": { title: "まちのお店の季節メニュー企画室",
+    text: "近所のパン屋や洋菓子店と、季節限定の商品を一緒に企画する。色や組み合わせを選ぶのは利用者。視線やスイッチで選ぶ人も企画会議の一員になる。まずは近所の1店、1品から。" },
+  "3b": { title: "「静かな避難所」を一緒に設計",
+    text: "音・光・匂い・声かけの速さなど、落ち着く条件を本人と探して、しんどい時に逃げ込める静かな場所とルールをつくる。地域の子どもや疲れた家族、職員も使える場所にする。" },
+  "4a": { title: "「使いにくい」当事者テスト隊",
+    text: "新しく入れるAIや見守り機器、検査の説明文、支援計画の案内を、利用者が最初に試してダメ出しする。直すのは職員とAI。元手はゼロで、明日の案内文1枚から始められる。" },
+  "4b": { title: "本人が先生の「待つ授業」",
+    text: "学生や新人が、言葉を急がず相手のペースに合わせる時間を、本人から学ぶ。関わり方のコツは本人や家族と教材にして、職種をこえて共有する。支援者が替わっても、その人の伝え方は残る。" }
+};
+
+/* ==========================================================
+   ★結果画面のいちばん下に出す一言（1枚目のカードごとに1つ）
+   ========================================================== */
+const TAKEAWAYS = {
+  "1a": "自動化で浮いた時間で、利用者さんの「出番」が増えた場面はありますか？",
+  "1b": "記録が自動になって、何もせず一緒にいる時間は増えましたか？",
+  "2a": "機械の提案と本人の希望が違ったとき、どうやって決めていますか？",
+  "2b": "見守りの機械が入って、本人が「自分でやる」場面は増えましたか？",
+  "3a": "このツールで、利用者さんが施設の外とつながった例はありますか？",
+  "3b": "アラートや機械の音で、利用者さんが驚かない工夫はありますか？",
+  "4a": "機械の数字と現場の感覚がずれたとき、どちらを優先していますか？",
+  "4b": "作ったツールを、他の職種にどうやって渡していますか？"
+};
+
+/* ==========================================================
+   ★質問6問（各選択肢の card が、点が入る理論カードです。1タップ＝1点）
+   どの質問にも4ファミリーが1つずつ入り、8枚のカードは3回ずつ登場します。
+   ========================================================== */
+const QUESTIONS = [
+  { text: "献立から片付けまで自動になった。1人5分、40人で200分あいた。最初に浮かぶのは？",
+    options: [
+      { label: "隣に座って、食べる時間を一緒に過ごす",       card: "1b" },
+      { label: "溜まった仕事を先に。他の職種と段取りを整える", card: "4b" },
+      { label: "本人に、今日食べたいものを聞いてみる",       card: "2a" },
+      { label: "食堂の外の誰かと食べる機会を考える",         card: "3a" } ] },
+  { text: "食べる形をめぐって意見が割れた。機械の提案、家族の心配、本人の様子。最初に目が行くのは？",
+    options: [
+      { label: "機械の提案が、何を根拠にしているか",   card: "4a" },
+      { label: "本人が怖がらず、安心して食べられるか", card: "3b" },
+      { label: "本人がいま食べられている形・得意",     card: "1a" },
+      { label: "本人の望みを、どう確かめるか",         card: "2a" } ] },
+  { text: "自分で食べると40分、介助なら15分。午後の予定は詰まっている。今日はどうする？",
+    options: [
+      { label: "40分かかっても、自分で食べるのを支える",   card: "2b" },
+      { label: "自分でできる部分だけ任せ、残りは手伝う",   card: "1a" },
+      { label: "「15分」の目安は誰の数字か、確かめる",     card: "4a" },
+      { label: "予定や席、道具の方を変えられないか動く",   card: "3a" } ] },
+  { text: "食事量は100％、アラートもなし。でも今日は食堂がなんとなく静か。どうする？",
+    options: [
+      { label: "何か怖いこと・嫌なことがなかったか振り返る", card: "3b" },
+      { label: "数字は正常。次へ進み、違和感は申し送りへ",   card: "4b" },
+      { label: "数字は置いて、しばらく一緒に座る",           card: "1b" },
+      { label: "本人に「今日はどう？」と確かめる",           card: "2a" } ] },
+  { text: "「熱いお茶を自分でいれたい」と希望が出た。少し危なく、時間もかかる。どう動く？",
+    options: [
+      { label: "できそうな工程を見つけ、まず一つ任せる",       card: "1a" },
+      { label: "今日は代わりに。驚かせないよう理由を伝える",   card: "3b" },
+      { label: "危なさを本人と確かめ、やれる形を探す",         card: "2b" },
+      { label: "「危ない」の見立てを、自分の目で確かめ直す",   card: "4a" } ] },
+  { text: "いずれ、半日がまるごとあくようになった。次の仕事は待てるとして、行き先は？",
+    options: [
+      { label: "外の人や地域とつながる準備に使う",   card: "3a" },
+      { label: "何もせず、同じ場所に一緒にいる",     card: "1b" },
+      { label: "作った工夫を、他の職種に見せに行く", card: "4b" },
+      { label: "本人が自分でやる時間にまわす",       card: "2b" } ] }
+];
+
+/* ==========================================================
+   ★採点の決まり（ランダムは使いません。同じ答えなら、いつも同じ結果です）
+   - 1タップ＝そのカードに1点。ファミリーの点＝2枚の合計（どのファミリーも最大6点）。
+   - 点の高い順に上位2ファミリーを選ぶ。1枚目＝1位、2枚目＝2位。
+   - ファミリー同士が同点のときは、下の優先順で「先に出てくる質問」で選んだ方。
+   - 2位のファミリーが0点のとき（6問とも同じファミリーを選んだとき）は、次の番号のファミリー。
+   - ファミリー内は点の多いカード。同点なら同じ優先順で決める。
+     ただし BALANCE に載っている答えの組み合わせでは、もう片方のカードにする。
+     （全4,096通りで8枚のカードがちょうど同じ割合になるよう、総当たりで割りふった表です）
+   - 上位3ファミリーが同点で並んだら「平坦」として固定の画面を出す。
+   ========================================================== */
+const TIE_PRIORITY = [5, 1, 6, 2, 4, 3];
+// 答えの組み合わせ（各質問で選んだ選択肢の番号 0〜3 を6つ並べたもの）。[1枚目用, 2枚目用]
+const BALANCE = [new Set("000002 000100 001101 001202 002003 003003 003302 010002 010103 011001 011202 011301 012300 012303 020001 020200 020301 022001 022202 022301 023200 023203 030100 031101 031203 032000 032100 033002 033103 100001 103203 110001 110202 111201 112301 120201 123201 131201 132200 133200 133203 200200 202001 203101 203202 210101 211201 212200 212203 213202 222201 232001 233101 300101 300202 301201 302301 310101 311201 320201 323201 331201 332101 332203 333101 002313 003320 003322 012320 012322 013333 023322 030313 030321 030333 031120 032020 032022 032120 032323 033033 033121 033222 101320 111320 111322 113303 121313 122320 123321 130303 130320 130322 131020 131022 131213 131323 132220 133003 133121 133221 133323 200321 201020 201022 201220 202021 202323 203121 203221 203323 210321 211022 211121 211222 212021 212220 212222 213121 213323 220321 221022 221323 222021 222120 222323 223120 223122 223323 230021 230120 230122 230221 230323 231123 232023 232223 233123 301320 301322 302321 311322 321322 322320 322322 330303 330320 330322 331022 331121 331222 331323 332103 332220 332222 333121 333323 000210 001310 003113 003311 013110 013310 023010 023312 032110 032310 033112 033212 101310 103213 113210 120110 121310 123010 123311 123313 131210 132210 133211 133213 201110 201310 203111 203212 213110 213310 222110 222310 223112 223312 232210 233212 300111 300213 301010 301311 301313 302311 303012 310210 311110 312110 312310 313112 313211 313311 313313 320112 320212 321113 322010 322311 322313 323013 330111 331111 331113 332010 332211 332311 333012 001132 010032 010133 010332 012132 013332 022132 023332 031032 032132 033131 033232 100130 100133 101032 101131 101332 103032 103133 103332 110231 110331 111330 111333 112131 112232 113331 120031 120330 121330 122131 122232 123233 123333 130230 131033 131330 132131 132232 133230 133233 201132 210131 211130 211133 212132 213232 221032 222132 223131 223232 231130 233131 301132 310131 311332 320032 320133 320332 322132 323332 331032 331131 331332 333131".split(" ")), new Set("001013 001112 001132 001320 011010 011020 011113 011310 011323 020022 020110 020130 020322 022010 022033 022130 022310 022332 023013 023110 023133 023322 031012 031032 031123 031320 031333 101111 101213 101230 101331 111131 111220 111233 111331 120031 122021 122121 123011 123311 131011 131131 131213 131232 201021 201210 201223 201311 211111 211212 211230 211331 220111 220321 222031 222321 223121 231021 231121 231222 231233 231331 301210 301222 301233 311011 311111 311213 311230 311331 320121 322011 322321 323021 323121 331031 331131 331222 331233 000332 020330 030110 100302 120300 130032 130212 200200 202133 210110 211203 220002 220231 223113 310311 330002 330201 010200 021000 110130 120020 210120 220030 301003 310232 311323 320022 331001 000012 000322 001202 001302 003222 003322 012103 012121 012222 022002 022101 022113 022212 022312 032100 032111 032123 100001 100021 100201 100303 100321 101010 101200 101211 101310 103000 103013 103210 103301 103323 112011 112201 112223 112311 122001 122023 122203 122301 122323 132011 132201 132223 132321 200022 200302 201012 201312 203202 203322 212101 212121 212212 212322 222100 222111 222123 232002 232103 232121 232222 232322 300212 301012 301302 303012 303222 312012 312103 312113 312222 322012 322110 322121 322302 332012 332103 332121 332222".split(" "))];
+
+/* ====================== ここから下は仕組み（通常は触りません） ====================== */
+function judge(answers){ // answers: 各質問で選んだ選択肢の番号（0〜3）
+  const rank = {}; TIE_PRIORITY.forEach((q,i)=>{ rank[q-1]=i; });
+  const fs={"1":0,"2":0,"3":0,"4":0}, cs={}, bf={}, bc={};
+  Object.keys(CARDS).forEach(c=>{ cs[c]=0; });
+  answers.forEach((a,qi)=>{
+    const c=QUESTIONS[qi].options[a].card, f=c[0];
+    fs[f]++; cs[c]++;
+    bf[f]=Math.min(bf[f]??9, rank[qi]); bc[c]=Math.min(bc[c]??9, rank[qi]);
+  });
+  const fams=Object.keys(fs).sort((x,y)=> (fs[y]-fs[x]) || ((bf[x]??9)-(bf[y]??9)) || (x<y?-1:1));
+  const flat = fs[fams[0]]===fs[fams[2]];
+  if(fs[fams[1]]===0) fams[1]=String(Number(fams[0])%4+1);
+  const key=answers.join("");
+  const pick=(f,role)=>{ const a=f+"a", b=f+"b";
+    if(cs[a]!==cs[b]) return cs[a]>cs[b]?a:b;
+    const r=(bc[a]??9)<=(bc[b]??9)?a:b;
+    return BALANCE[role].has(key) ? (r===a?b:a) : r; };
+  return { flat, first: pick(fams[0],0), second: pick(fams[1],1), familyScores: fs };
+}
+
+function simulate(){ // 全4,096通りの総当たり
+  const first={}, any={}; Object.keys(CARDS).forEach(c=>{first[c]=0;any[c]=0;});
+  let flat=0, n=0; const a=[0,0,0,0,0,0];
+  (function rec(i){
+    if(i===6){ n++; const r=judge(a); if(r.flat){flat++;return;} first[r.first]++; any[r.first]++; any[r.second]++; return; }
+    for(let k=0;k<4;k++){ a[i]=k; rec(i+1); }
+  })(0);
+  return { n, flat, first, any };
+}
+
+/* ====================== 画面（通常は触りません） ====================== */
+const app=document.getElementById("app");
+const state={ answers:[] };
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+// 文節ごとのかたまりに分けて、言葉の途中で改行しないようにする（機種によらず同じ結果になる決まり）
+//  ・ひらがなや句読点のあとに、漢字・カタカナ・数字・「 が来たら、そこで区切る
+//  ・「、」「。」「・」などのあとでも区切る
+//  ・KEEP に並べた言葉は、途中で区切らない
+const KEEP=["申し送り","持ち込","組み合わせ","落ち着","逃げ込","すり合わせ","確かめ直","振り返","お茶","お菓子","お店","おやつ","ご家族","見つけ","見つか","何も","一緒にいる","そばにいる","食べたいもの","ひとつ","行き先","関わり方","伝え方"];
+function ph(s){
+  const no=new Set();
+  KEEP.forEach(w=>{ let k=-1; while((k=s.indexOf(w,k+1))>=0) for(let m=1;m<w.length;m++) no.add(k+m); });
+  const cls=c=>/[ぁ-ゖ]/.test(c)?"H":/[、。？！!?」』）)・…％%〜]/.test(c)?"P":/[「『（(＼]/.test(c)?"O":/\s/.test(c)?"S":c==="ー"?"L":"X";
+  const out=[]; let cur="", prev="";
+  for(let k=0;k<s.length;k++){
+    const c=s[k]; let k1=cls(c); if(k1==="L") k1=prev||"X";
+    const brk = cur!=="" && !no.has(k) && prev!=="O" && (
+      ((prev==="H"||prev==="P") && (k1==="X"||k1==="O")) ||
+      (/[、。？！!?・]/.test(s[k-1]) && k1!=="P") || prev==="S");
+    if(brk){ out.push(cur); cur=""; }
+    cur+=c; prev=k1;
+  }
+  if(cur) out.push(cur);
+  return out.map(x=>`<span class="p">${esc(x)}</span>`).join("");
+}
+const wave=(fill,bg,flip)=>`<div style="background:${bg};line-height:0"><svg class="wave" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true"${flip?' style="transform:scaleY(-1)"':''}><path d="M0 26V10C50 0 90 0 140 9S250 22 300 12s70-10 100-4V26Z" fill="${fill}"/></svg></div>`;
+const phm=s=>s.split(/(<em>.*?<\/em>)/).map(x=>x.startsWith("<em>")?`<em>${ph(x.slice(4,-5))}</em>`:ph(x)).join("");
+const chara=(f,cls="")=>`<img class="${cls}" src="${IMG+f}" alt="">`;
+const famColor=f=>`var(--fam${f})`;
+function toTop(){ window.scrollTo(0,0); }
+
+function showStart(){
+  state.answers=[];
+  app.innerHTML=`<section class="start">
+    <div class="hero dots">
+      <div class="herotop">
+        <div class="face">${chara(CHARA.start,"bob")}</div>
+        <div><span class="chip" style="font-size:12.5px">${esc(TEXT.event)}</span>
+          <h1>${ph(TEXT.title)}</h1>
+          <div class="tags">${TEXT.tags.map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</div></div>
+      </div>
+      <div class="bubble box pop">${phm(TEXT.bubble)}</div>
+    </div>
+    ${wave("var(--mint)","var(--yellow)")}
+    <div class="startbody">
+      <div class="startcard box"><p>${ph(TEXT.bridge)}</p>
+        <button class="cta" id="go">${esc(TEXT.cta)}</button></div>
+      <div class="scenes"><b>${esc(TEXT.scenes)}</b>${QTAGS.map((t,k)=>`<span class="chip" style="transform:rotate(${[-2,1.5,-1,2,-1.5,1][k]}deg);background:${QBG[k]}">${k+1}. ${esc(t)}</span>`).join("")}</div>
+      ${typeof START_EXTRA==="string"?START_EXTRA:""}
+      <p class="note">${esc(TEXT.privacy)}</p>
+    </div></section>`;
+  document.getElementById("go").onclick=()=>showQuestion(0);
+  if(typeof onStart==="function") onStart();
+  toTop();
+}
+
+function showQuestion(i){
+  const q=QUESTIONS[i];
+  const parts=q.text.split(/(?<=[。])/); const ask=parts.pop();
+  app.innerHTML=`<section class="q dots" style="background-color:${QBG[i]}">
+    <div class="qtop"><button class="pill" id="back">${esc(TEXT.back)}</button>
+      <div class="pill prog">${QUESTIONS.map((_,k)=>`<i class="${k<i?"done":k===i?"now":""}"></i>`).join("")}<b>Q${i+1}/${QUESTIONS.length}</b></div>
+      <button class="pill" id="restart">${esc(TEXT.restart)}</button></div>
+    <div class="qcard box pop">${chara(CHARA.peek[i],"peek")}
+      <span class="qtag">${i+1}. ${esc(QTAGS[i])}</span>
+      <p class="qsit">${parts.map(s=>`<span class="s">${ph(s)}</span>`).join("")}</p>
+      <p class="qask"><span class="mk">${ph(ask)}</span></p></div>
+    <div class="opts">${ORDER[i].map((oi,k)=>`<button class="opt box pop" style="animation-delay:${60+k*50}ms" data-k="${oi}">
+      <span class="badge" style="background:${BADGE[k]}">${"ABCD"[k]}</span><span>${ph(q.options[oi].label)}</span></button>`).join("")}</div>
+    <p class="hint">${esc(TEXT.hint)}</p></section>`;
+  if(state.answers[i]!==undefined){ const b=app.querySelector(`[data-k="${state.answers[i]}"]`); if(b) b.classList.add("on"); }
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    app.querySelectorAll(".opt").forEach(x=>x.classList.remove("on")); b.classList.add("on");
+    state.answers[i]=Number(b.dataset.k); state.answers.length=i+1;
+    setTimeout(()=> i+1<QUESTIONS.length?showQuestion(i+1):showResult(), 170);
+  });
+  document.getElementById("back").onclick=()=> i===0?showStart():showQuestion(i-1);
+  document.getElementById("restart").onclick=showStart;
+  toTop();
+}
+
+function cardSection(c,n,label){
+  const k=CARDS[c], col=famColor(c[0]);
+  return `<div class="band dots" style="background-color:${col}">
+      <div class="lab"><span class="num">${n}</span><span>${esc(label)}</span></div>
+      <h2>${ph(k.headline)}</h2><span class="chip">${esc(k.theory)}</span></div>
+    ${wave(col,"var(--mint)",true)}
+    <div class="sec">
+      <p class="one">${ph(k.one)}</p>
+      <div class="gn good box"><div class="t"><span class="ic">＋</span>${esc(TEXT.goodLabel)}</div><p>${ph(k.good)}</p></div>
+      <span class="but">${esc(TEXT.butLabel)}</span>
+      <div class="gn narrow box"><div class="t"><span class="ic">△</span>${esc(TEXT.narrowLabel)}</div><p>${ph(k.narrow)}</p></div>
+    </div>`;
+}
+const moreHtml=()=>`<details class="more box"><summary>${esc(TEXT.moreLabel)}</summary><p class="taphint">${esc(TEXT.tapHint)}</p><div class="g">${Object.keys(EXAMPLES).map(c=>
+  `<figure data-zoom="${c}"><img loading="lazy" src="${EX_IMG(c)}" alt=""><figcaption>${ph(EXAMPLES[c].title)}</figcaption></figure>`).join("")}</div></details>`;
+function finHtml(text){
+  return `${wave("var(--cream)","var(--navy)")}<div class="fin dots">
+      <span class="ft">${esc(TEXT.takeawayLabel)}</span>
+      <div class="quote box"><p>${ph(text)}</p><span class="keep">${esc(TEXT.keep)}</span></div>
+      ${moreHtml()}
+      <button class="btn box" id="back">${esc(TEXT.reviewLast)}</button>
+      <button class="btn box" id="restart2">${esc(TEXT.again)}</button>
+      ${typeof RESULT_EXTRA==="string"?RESULT_EXTRA:""}
+    </div>`;
+}
+function showResult(){
+  const r=judge(state.answers);
+  const nav=`<div class="rnav"><button class="pill" id="back0">${esc(TEXT.back)}</button><button class="pill" id="restart">${esc(TEXT.again)}</button></div>`;
+  if(r.flat){
+    app.innerHTML=`<section class="res">
+      <div class="rhero dots">${nav}<div class="face">${chara(CHARA.flat,"bob")}</div>
+        <span class="shout">${esc(TEXT.flatShout)}</span><p>${ph(TEXT.flatWhy)}</p></div>
+      ${wave("var(--mint)","var(--yellow)")}
+      <div class="sec famlist" style="background:var(--mint)">${Object.keys(FAMILIES).map(f=>`<div class="famrow box" style="border-left-color:${famColor(f)}">
+        <b style="color:${famColor(f)}">${esc(FAMILIES[f].name)}</b><span>${ph(CARDS[f+"a"].headline)}</span><span>${ph(CARDS[f+"b"].headline)}</span></div>`).join("")}</div>
+      ${wave("var(--navy)","var(--mint)")}
+      <div class="step dots"><span class="chip">${esc(TEXT.flatExamplesLabel)}</span>
+        <div class="more" style="padding:0"><div class="g" style="margin-top:0">${Object.keys(EXAMPLES).map(c=>
+          `<figure data-zoom="${c}"><img loading="lazy" src="${EX_IMG(c)}" alt=""><figcaption style="color:var(--ink)">${ph(EXAMPLES[c].title)}</figcaption></figure>`).join("")}</div></div></div>
+      ${finHtml(TEXT.flatTakeaway).replace(/<details[\s\S]*?<\/details>/,"")}</section>`;
+    app.querySelector(".res").style.background="var(--cream)";
+  }else{
+    const ex=EXAMPLES[r.first], f1=r.first[0], f2=r.second[0];
+    app.innerHTML=`<section class="res">
+      <div class="rhero dots">${nav}<div class="face">${chara(CHARA.result,"bob")}</div>
+        <span class="shout">${esc(TEXT.shout)}</span>
+        <div class="pair"><span class="f" style="background:${famColor(f1)}">${esc(FAMILIES[f1].name)}</span><b>×</b><span class="f" style="background:${famColor(f2)}">${esc(FAMILIES[f2].name)}</span></div>
+        <p>${ph(TEXT.why)}</p></div>
+      ${cardSection(r.first,"01",TEXT.firstLabel)}
+      ${cardSection(r.second,"02",TEXT.secondLabel)}
+      ${wave("var(--navy)","var(--mint)")}
+      <div class="step dots"><span class="chip">${esc(TEXT.exampleLabel)}</span>
+        <button class="pic" data-zoom="${r.first}"><img src="${EX_IMG(r.first)}" alt="${esc(ex.title)}"><small>${esc(TEXT.zoomLabel)}</small></button>
+        <h3>${ph(ex.title)}</h3><p>${ph(ex.text)}</p></div>
+      ${finHtml(TAKEAWAYS[r.first])}</section>`;
+    app.querySelector(".res").style.background="var(--mint)";
+  }
+  const last=()=>showQuestion(QUESTIONS.length-1);
+  document.getElementById("back0").onclick=last; document.getElementById("back").onclick=last;
+  document.getElementById("restart").onclick=showStart; document.getElementById("restart2").onclick=showStart;
+  app.querySelectorAll("[data-zoom]").forEach(el=>el.onclick=()=>{
+    const c=el.dataset.zoom, z=document.createElement("div"); z.className="zoom";
+    z.innerHTML=`<div class="zc"><img src="${EX_IMG(c)}" alt=""><div class="zb"><span class="zf" style="background:${famColor(c[0])}">${esc(FAMILIES[c[0]].name)}</span><h3>${ph(EXAMPLES[c].title)}</h3><p class="zt">${ph(EXAMPLES[c].text)}</p><p class="zv">${esc(TEXT.zoomView)}${ph(CARDS[c].headline)}</p></div></div><button>とじる</button>`;
+    z.onclick=()=>z.remove(); document.body.appendChild(z);
+  });
+  if(typeof onResult==="function") onResult();
+  toTop();
+}
+
+function showSim(){ // アドレスの末尾に #sim を付けて開くと、出現率の検証表が出ます
+  const s=simulate(), pct=x=>(100*x/(s.n-s.flat)).toFixed(1)+"%";
+  app.innerHTML=`<section class="sim"><h2>出現率の検証（全${s.n.toLocaleString()}通り）</h2>
+    <table><tr><th>カード</th><th>1枚目</th><th>1枚目＋2枚目</th></tr>
+    ${Object.keys(CARDS).map(c=>`<tr><td>${c} ${esc(CARDS[c].theory)}</td><td>${pct(s.first[c])}</td><td>${pct(s.any[c])}</td></tr>`).join("")}
+    <tr><td>平坦の画面</td><td colspan="2">${(100*s.flat/s.n).toFixed(1)}%</td></tr></table>
+    <button class="pill" onclick="location.hash='';location.reload()">診断に戻る</button></section>`;
+}
+
+/* ---- 動画つき版 ---- */
+const START_EXTRA='<button class="sub2" id="tovideo">▶ 導入動画（70秒）をもう一度見る</button>';
+const RESULT_EXTRA='<button class="btn box" id="tovideo" style="background:var(--fam2);color:#fff">▶ 導入動画をもう一度見る</button>';
+function onStart(){ const b=document.getElementById("tovideo"); if(b) b.onclick=showVideo; }
+function onResult(){ const b=document.getElementById("tovideo"); if(b) b.onclick=showVideo; }
+function showVideo(){
+  app.innerHTML=`<section class="start" style="background:var(--yellow)"><div class="hero dots" style="flex:1;display:flex;flex-direction:column;gap:14px;justify-content:center;padding-bottom:22px">
+    <div class="herotop"><div class="face">${chara(CHARA.start,"bob")}</div>
+      <div><span class="chip" style="font-size:12.5px">${esc(TEXT.event)}</span><h1>${ph("まず、70秒の動画をどうぞ")}</h1></div></div>
+    <video src="douga.mp4" poster="douga.jpg" controls playsinline preload="metadata" style="width:100%;aspect-ratio:3/2;border:3px solid var(--ink);border-radius:18px;background:#000;box-shadow:0 6px 0 rgba(32,38,46,.22)"></video>
+    <p class="note" style="font-size:14px;font-weight:700;color:var(--ink)">音が出ます。再生ボタンを押してください。</p>
+    <button class="cta" id="go" style="background:#fff;color:var(--ink);box-shadow:0 7px 0 rgba(32,38,46,.22)">診断へ進む →</button>
+    <p class="note">見終わるとボタンの色が変わります。先に進むこともできます。</p></div></section>`;
+  const v=app.querySelector("video"), b=document.getElementById("go");
+  v.addEventListener("ended",()=>{ b.style.background="var(--accent)"; b.style.color="#fff"; b.style.boxShadow="0 7px 0 #B94E29"; });
+  b.onclick=()=>{ v.pause(); showStart(); };
+  toTop();
+}
+(location.hash==="#sim")?showSim():(location.hash==="#shindan"?showStart():showVideo());
+</script>
+</body>
+</html>

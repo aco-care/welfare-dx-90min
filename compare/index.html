@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffdb45">
+<title>午後がまるごと空いたら？｜福祉・介護DX くらべる試写室</title>
+<meta name="description" content="昼食の準備や記録が自動化されたら、空いた時間で何をしたい？ 3つの短編動画と6問の診断をスマホで体験できます。">
+<meta property="og:title" content="午後がまるごと空いたら？｜くらべる試写室">
+<meta property="og:description" content="福祉・介護DX。同じテーマから生まれた3つの動画と診断を体験。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-7-7 7 7-7 7" /></symbol>
+<symbol id="done" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="movie" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke-width="1.5"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="reveal" viewBox="0 0 24 24"><path d="M2 12Q12-2 22 12 12 26 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+</defs></svg>
+<main id="home">
+<header>
+<div class="wrap">
+<nav><div class="brand"><svg viewBox="0 0 36 32" aria-hidden="true"><g stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path fill="#fffefa" d="M3 12h30v17H3z"/><path fill="currentColor" d="M2 7 31 1l1 5-29 6Z"/><path d="m9 6 4 4m5-6 4 4m4-6 4 4" stroke="#ffdb45" stroke-width="3"/><path fill="currentColor" d="m15 17 6 3.5-6 3.5Z"/></g></svg>くらべる試写室</div>
+<button class="share" id="share"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="6" height="6"/><rect x="15" y="3" width="6" height="6"/><rect x="3" y="15" width="6" height="6"/><path d="M15 15h2v2h4v4h-2m-4 0h.1M21 13h.1"/></svg>共有</button></nav>
+<div class="hero"><div class="heading"><div class="label">福祉・介護DX 見学会</div>
+<h1>午後が<span>まるごと</span><br>空いたら？</h1>
+<p>昼食の準備や記録が自動化されたら、<br>生まれた時間をどう使いますか？</p></div>
+<img class="heroArt" src="bowl.svg" alt="" width="320" height="247"></div>
+</div>
+</header>
+<div class="wrap library">
+<div class="row"><h2>3つの作品を体験</h2><div id="progress" aria-live="polite"></div></div>
+<p class="hint">好きな作品から、動画と6問の診断をお試しください。</p>
+<div id="cards"></div>
+<noscript>診断を体験するには、ブラウザでJavaScriptを有効にしてください。</noscript>
+<div class="actions"><button id="authors" class="outline"><svg class="ic" aria-hidden="true"><use href="#reveal"/></svg>つくったAIを見る</button></div>
+<footer>ログイン不要<span>・</span>回答は送信されません<br><button id="reset" hidden>体験をリセット</button></footer>
+</div>
+</main>
+<section id="viewer" hidden aria-label="作品の体験">
+<div class="toolbar"><button id="back"><svg class="ic back" aria-hidden="true"><use href="#arrow"/></svg>一覧</button><strong id="which"></strong><button id="next"></button></div>
+<div id="films"></div>
+</section>
+<dialog id="sheet" aria-labelledby="dTitle">
+<form method="dialog"><button class="exit" aria-label="閉じる"><svg class="ic"><use href="#close"/></svg></button></form>
+<h2 id="dTitle"></h2><div id="inside"></div>
+</dialog>
+<script src="app.js"></script>
+</body></html>
