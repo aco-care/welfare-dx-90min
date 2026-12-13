@@ -4,7 +4,6 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <title>DREAM SORT — ゆめいろクリスタル王国</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff79c6'/%3E%3Cstop offset='50%25' stop-color='%239b6dff'/%3E%3Cstop offset='100%25' stop-color='%235ce1ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M32 10 L42 28 L32 54 L22 28 Z' fill='%23fff' fill-opacity='0.92'/%3E%3Ccircle cx='32' cy='28' r='6' fill='%23ff79c6'/%3E%3C/svg%3E" />
 <style>
 :root {
   --bg-deep: #140826;
@@ -1902,7 +1901,7 @@ function openSettingsModal() {
       <div class="setting-label">${t("グラスのかたち", "グラスのデザイン")}</div>
       <div class="glass-select-grid">${glassOpts.map(g => `<button class="glass-opt-btn ${s.glassOverride === g.id ? "active" : ""}" data-glass="${g.id}" type="button">${g.label}</button>`).join("")}</div>
     </div>
-    <button id="btnResetHold" class="reset-hold-btn" type="button"><div id="resetHoldBar" class="reset-hold-bar"></div><span style="position:relative;z-index:2;">${t("データリセット（2びょう ながおし）", "データ初期化（2秒長押し）")}</span></button>`);
+    <button id="btnResetHold" class="reset-hold-btn" type="button"><div id="resetHoldBar" class="reset-hold-bar"></div><span style="position:relative;z-index:2;">${t("はじめからあそぶ（2びょう ながおし）", "はじめから遊ぶ（2秒長押し）")}</span></button>`);
 
   document.getElementById("mClose").onclick = closeModal;
   document.querySelectorAll("[data-set]").forEach(btn => {
@@ -1922,7 +1921,7 @@ function openSettingsModal() {
     holdTimer = setInterval(() => {
       const pct = Math.min(100, ((Date.now() - holdStart) / 2000) * 100);
       rBar.style.width = pct + "%";
-      if (pct >= 100) { clearInterval(holdTimer); localStorage.removeItem(SAVE_KEY); save = createDefaultSave(); persistSave(); closeModal(); startStage(1); }
+      if (pct >= 100) { clearInterval(holdTimer); save = createDefaultSave(); persistSave(); closeModal(); startStage(1); }
     }, 40);
   };
   const cancelHold = () => { clearInterval(holdTimer); rBar.style.width = "0%"; };
